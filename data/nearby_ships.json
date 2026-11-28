@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T17:35:48Z",
+ "generated_utc": "2026-11-28T18:10:51Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,19 +7,6 @@
  ],
  "radius_nm": 30.0,
  "ships": [
-  {
-   "mmsi": "232052594",
-   "name": "STENA EVOLUTION",
-   "type": "other",
-   "type_code": 90,
-   "lat": 28.1396,
-   "lon": -15.40813,
-   "cog": 128.8,
-   "sog": 0.0,
-   "heading": 1,
-   "t": "2026-11-28T15:42:53Z",
-   "nm": 1.1
-  },
   {
    "mmsi": "538071196",
    "name": "HOME",
@@ -32,6 +19,19 @@
    "heading": 219,
    "t": "2026-11-28T16:20:09Z",
    "nm": 19.1
+  },
+  {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.15242,
+   "lon": -15.79069,
+   "cog": 311.7,
+   "sog": null,
+   "heading": 313,
+   "t": "2026-11-28T18:09:55Z",
+   "nm": 19.2
   },
   {
    "mmsi": "224131000",
@@ -48,6 +48,11 @@
   }
  ],
  "known": {
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-11-28T18:10:51Z",
+   "type_code": 40
+  },
   "255917220": {
    "name": "MILAGREEN",
    "t": "2026-11-28T17:35:48Z"
@@ -70,11 +75,6 @@
    "name": "VILLA DE TAZACORTE",
    "type_code": 70,
    "t": "2026-11-28T13:22:22Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-11-28T13:08:01Z",
-   "type_code": 40
   },
   "538010616": {
    "name": "SSI DISCOVERY",
