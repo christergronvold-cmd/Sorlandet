@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T18:14:48Z",
+ "generated_utc": "2026-11-28T19:47:00Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -21,17 +21,17 @@
    "nm": 1.6
   },
   {
-   "mmsi": "538071196",
-   "name": "HOME",
-   "type": null,
-   "type_code": null,
-   "lat": 27.87118,
-   "lon": -15.24791,
-   "cog": 219.9,
-   "sog": 11.2,
-   "heading": 219,
-   "t": "2026-11-28T16:20:09Z",
-   "nm": 19.1
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.26836,
+   "lon": -15.59637,
+   "cog": 294.1,
+   "sog": null,
+   "heading": 294,
+   "t": "2026-11-28T19:44:33Z",
+   "nm": 11.6
   },
   {
    "mmsi": "224388000",
@@ -45,19 +45,6 @@
    "heading": 310,
    "t": "2026-11-28T18:14:06Z",
    "nm": 20.9
-  },
-  {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.21819,
-   "lon": -15.89054,
-   "cog": 310.6,
-   "sog": null,
-   "heading": 308,
-   "t": "2026-11-28T16:20:35Z",
-   "nm": 24.9
   },
   {
    "mmsi": "538008911",
@@ -74,6 +61,15 @@
   }
  ],
  "known": {
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-11-28T19:47:00Z"
+  },
+  "255805603": {
+   "name": "FERDINANDA S",
+   "t": "2026-11-28T19:47:00Z"
+  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-11-28T18:14:48Z",
@@ -140,11 +136,6 @@
   "636026541": {
    "name": "HORIZON LEDA",
    "t": "2026-11-28T09:19:51Z"
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-11-28T08:47:23Z"
   },
   "255806143": {
    "name": "AVILA",
@@ -2919,11 +2910,6 @@
    "name": "ASTRA NOMEN",
    "type_code": 36,
    "t": "2026-11-22T12:44:31Z"
-  },
-  "533134016": {
-   "name": "SAO JORGE",
-   "t": "2026-11-22T12:44:31Z",
-   "type_code": 36
   }
  }
 }
