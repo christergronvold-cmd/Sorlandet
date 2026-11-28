@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T21:02:20Z",
+ "generated_utc": "2026-11-28T21:07:34Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "431704520",
+   "name": "CHOKYU MARU NO.7",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14406,
+   "lon": -15.4213,
+   "cog": 331.5,
+   "sog": 0.0,
+   "heading": 4,
+   "t": "2026-11-28T21:05:17Z",
+   "nm": 0.4
+  },
   {
    "mmsi": "224781000",
    "name": "VOLCAN DE TAGORO",
@@ -48,6 +61,11 @@
   }
  ],
  "known": {
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-11-28T21:07:34Z",
+   "type_code": 30
+  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-11-28T20:24:36Z",
@@ -430,11 +448,6 @@
   },
   "312833000": {
    "name": "ATLANTIC ORION",
-   "t": "2026-11-26T12:15:53Z",
-   "type_code": 30
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
    "t": "2026-11-26T12:15:53Z",
    "type_code": 30
   },
