@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T12:30:41Z",
+ "generated_utc": "2026-11-28T12:34:37Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -19,6 +19,19 @@
    "heading": 95,
    "t": "2026-11-28T10:49:11Z",
    "nm": 13.2
+  },
+  {
+   "mmsi": "225430000",
+   "name": "VILLA DE TAZACORTE",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.30893,
+   "lon": -15.71237,
+   "cog": 106.6,
+   "sog": null,
+   "heading": 106,
+   "t": "2026-11-28T12:32:36Z",
+   "nm": 18.0
   },
   {
    "mmsi": "538010616",
@@ -50,8 +63,13 @@
  "known": {
   "538010616": {
    "name": "SSI DISCOVERY",
-   "t": "2026-11-28T12:30:41Z",
+   "t": "2026-11-28T12:34:37Z",
    "type_code": 70
+  },
+  "225430000": {
+   "name": "VILLA DE TAZACORTE",
+   "type_code": 70,
+   "t": "2026-11-28T12:34:37Z"
   },
   "215706000": {
    "name": "BESIKTAS AZERBAIJAN",
@@ -1413,11 +1431,6 @@
   "249804000": {
    "name": "SUMMER LADY",
    "t": "2026-11-26T03:28:48Z"
-  },
-  "225430000": {
-   "name": "VILLA DE TAZACORTE",
-   "type_code": 70,
-   "t": "2026-11-26T02:56:18Z"
   },
   "352001122": {
    "name": "MINCHAH PRIORITY",
