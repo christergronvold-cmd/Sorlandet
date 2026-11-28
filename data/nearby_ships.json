@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-11-28T21:40:30Z",
+ "generated_utc": "2026-11-28T22:58:55Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
-  -15.4276
+  -15.4277
  ],
  "radius_nm": 30.0,
  "ships": [
@@ -34,32 +34,6 @@
    "nm": 4.7
   },
   {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.26836,
-   "lon": -15.59637,
-   "cog": 294.1,
-   "sog": null,
-   "heading": 294,
-   "t": "2026-11-28T19:44:33Z",
-   "nm": 11.6
-  },
-  {
-   "mmsi": "212859000",
-   "name": "MERCEDES PINTO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.27605,
-   "lon": -15.62494,
-   "cog": 104.9,
-   "sog": null,
-   "heading": 104,
-   "t": "2026-11-28T20:23:38Z",
-   "nm": 13.0
-  },
-  {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
@@ -73,17 +47,17 @@
    "nm": 15.3
   },
   {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.15338,
-   "lon": -15.79883,
-   "cog": 308.9,
-   "sog": null,
-   "heading": 309,
-   "t": "2026-11-28T20:22:05Z",
-   "nm": 19.7
+   "mmsi": "247282500",
+   "name": "AIDABLU",
+   "type": "passenger",
+   "type_code": 69,
+   "lat": 28.24858,
+   "lon": -15.81849,
+   "cog": 85.6,
+   "sog": 6.5,
+   "heading": 74,
+   "t": "2026-11-28T22:58:34Z",
+   "nm": 21.6
   },
   {
    "mmsi": "538005350",
@@ -100,6 +74,11 @@
   }
  ],
  "known": {
+  "247282500": {
+   "name": "AIDABLU",
+   "t": "2026-11-28T22:58:55Z",
+   "type_code": 69
+  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-11-28T21:40:30Z",
@@ -202,11 +181,6 @@
    "name": "VOLCAN DE TAIDIA",
    "t": "2026-11-28T07:39:55Z",
    "type_code": 40
-  },
-  "247282500": {
-   "name": "AIDABLU",
-   "t": "2026-11-28T06:36:26Z",
-   "type_code": 69
   },
   "311378000": {
    "name": "MARELLA DISCOVERY 2",
