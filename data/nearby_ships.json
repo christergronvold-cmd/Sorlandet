@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T12:34:37Z",
+ "generated_utc": "2026-11-28T13:08:01Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,19 +7,6 @@
  ],
  "radius_nm": 30.0,
  "ships": [
-  {
-   "mmsi": "255806280",
-   "name": "WEC JAN STEEN",
-   "type": "cargo",
-   "type_code": 71,
-   "lat": 28.22783,
-   "lon": -15.65867,
-   "cog": 94.0,
-   "sog": 16.7,
-   "heading": 95,
-   "t": "2026-11-28T10:49:11Z",
-   "nm": 13.2
-  },
   {
    "mmsi": "225430000",
    "name": "VILLA DE TAZACORTE",
@@ -34,19 +21,6 @@
    "nm": 18.0
   },
   {
-   "mmsi": "538010616",
-   "name": "SSI DISCOVERY",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.28318,
-   "lon": -15.73644,
-   "cog": 282.3,
-   "sog": 13.6,
-   "heading": 283,
-   "t": "2026-11-28T10:51:07Z",
-   "nm": 18.3
-  },
-  {
    "mmsi": "215706000",
    "name": "BESIKTAS AZERBAIJAN",
    "type": null,
@@ -58,9 +32,27 @@
    "heading": 43,
    "t": "2026-11-28T12:28:03Z",
    "nm": 27.5
+  },
+  {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.28994,
+   "lon": -15.95968,
+   "cog": 310.2,
+   "sog": null,
+   "heading": 312,
+   "t": "2026-11-28T13:05:33Z",
+   "nm": 29.4
   }
  ],
  "known": {
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-11-28T13:08:01Z",
+   "type_code": 40
+  },
   "538010616": {
    "name": "SSI DISCOVERY",
    "t": "2026-11-28T12:34:37Z",
@@ -140,11 +132,6 @@
   "255917220": {
    "name": "MILAGREEN",
    "t": "2026-11-28T05:22:44Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-11-28T04:50:12Z",
-   "type_code": 40
   },
   "224823000": {
    "name": "BRENAS CARGO",
