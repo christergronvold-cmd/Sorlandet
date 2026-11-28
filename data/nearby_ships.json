@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T19:47:00Z",
+ "generated_utc": "2026-11-28T20:24:36Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,19 +7,6 @@
  ],
  "radius_nm": 30.0,
  "ships": [
-  {
-   "mmsi": "538012604",
-   "name": "CHEMROAD SEA",
-   "type": null,
-   "type_code": null,
-   "lat": 28.13943,
-   "lon": -15.39882,
-   "cog": 179.4,
-   "sog": 0.3,
-   "heading": 295,
-   "t": "2026-11-28T18:12:51Z",
-   "nm": 1.6
-  },
   {
    "mmsi": "224781000",
    "name": "VOLCAN DE TAGORO",
@@ -34,33 +21,43 @@
    "nm": 11.6
   },
   {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
+   "mmsi": "212859000",
+   "name": "MERCEDES PINTO",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.17688,
-   "lon": -15.8217,
-   "cog": 307.8,
+   "lat": 28.27605,
+   "lon": -15.62494,
+   "cog": 104.9,
    "sog": null,
-   "heading": 310,
-   "t": "2026-11-28T18:14:06Z",
-   "nm": 20.9
+   "heading": 104,
+   "t": "2026-11-28T20:23:38Z",
+   "nm": 13.0
   },
   {
-   "mmsi": "538008911",
-   "name": "FRONT CRUISER",
-   "type": null,
-   "type_code": null,
-   "lat": 28.2564,
-   "lon": -15.97537,
-   "cog": 35.7,
-   "sog": 12.9,
-   "heading": 34,
-   "t": "2026-11-28T18:13:58Z",
-   "nm": 29.7
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.15338,
+   "lon": -15.79883,
+   "cog": 308.9,
+   "sog": null,
+   "heading": 309,
+   "t": "2026-11-28T20:22:05Z",
+   "nm": 19.7
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-11-28T20:24:36Z",
+   "type_code": 40
+  },
+  "212859000": {
+   "name": "MERCEDES PINTO",
+   "t": "2026-11-28T20:24:36Z",
+   "type_code": 40
+  },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
    "type_code": 40,
@@ -86,11 +83,6 @@
   "255917220": {
    "name": "MILAGREEN",
    "t": "2026-11-28T17:35:48Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-11-28T16:22:59Z",
-   "type_code": 40
   },
   "538071196": {
    "name": "HOME",
@@ -206,11 +198,6 @@
   "212641000": {
    "name": "WEC VAN GOGH",
    "t": "2026-11-27T22:25:01Z"
-  },
-  "212859000": {
-   "name": "MERCEDES PINTO",
-   "t": "2026-11-27T20:11:05Z",
-   "type_code": 40
   },
   "219412000": {
    "name": "TORM AGNES",
