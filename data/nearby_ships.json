@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T18:10:51Z",
+ "generated_utc": "2026-11-28T18:14:48Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "538012604",
+   "name": "CHEMROAD SEA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.13943,
+   "lon": -15.39882,
+   "cog": 179.4,
+   "sog": 0.3,
+   "heading": 295,
+   "t": "2026-11-28T18:12:51Z",
+   "nm": 1.6
+  },
   {
    "mmsi": "538071196",
    "name": "HOME",
@@ -25,13 +38,13 @@
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.15242,
-   "lon": -15.79069,
-   "cog": 311.7,
+   "lat": 28.17688,
+   "lon": -15.8217,
+   "cog": 307.8,
    "sog": null,
-   "heading": 313,
-   "t": "2026-11-28T18:09:55Z",
-   "nm": 19.2
+   "heading": 310,
+   "t": "2026-11-28T18:14:06Z",
+   "nm": 20.9
   },
   {
    "mmsi": "224131000",
@@ -45,13 +58,34 @@
    "heading": 308,
    "t": "2026-11-28T16:20:35Z",
    "nm": 24.9
+  },
+  {
+   "mmsi": "538008911",
+   "name": "FRONT CRUISER",
+   "type": null,
+   "type_code": null,
+   "lat": 28.2564,
+   "lon": -15.97537,
+   "cog": 35.7,
+   "sog": 12.9,
+   "heading": 34,
+   "t": "2026-11-28T18:13:58Z",
+   "nm": 29.7
   }
  ],
  "known": {
   "224388000": {
    "name": "BANADEROS EXPRESS",
-   "t": "2026-11-28T18:10:51Z",
+   "t": "2026-11-28T18:14:48Z",
    "type_code": 40
+  },
+  "538012604": {
+   "name": "CHEMROAD SEA",
+   "t": "2026-11-28T18:14:48Z"
+  },
+  "538008911": {
+   "name": "FRONT CRUISER",
+   "t": "2026-11-28T18:14:48Z"
   },
   "255917220": {
    "name": "MILAGREEN",
@@ -2890,15 +2924,6 @@
    "name": "SAO JORGE",
    "t": "2026-11-22T12:44:31Z",
    "type_code": 36
-  },
-  "269122880": {
-   "name": "ILLICO",
-   "t": "2026-11-22T12:44:31Z"
-  },
-  "306918070": {
-   "name": "TORTUGA",
-   "type_code": 36,
-   "t": "2026-11-22T12:44:31Z"
   }
  }
 }
