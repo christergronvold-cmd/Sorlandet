@@ -1,22 +1,54 @@
 {
- "generated_utc": "2026-11-28T15:39:54Z",
+ "generated_utc": "2026-11-28T15:45:20Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
   -15.4276
  ],
  "radius_nm": 30.0,
- "ships": [],
+ "ships": [
+  {
+   "mmsi": "232052594",
+   "name": "STENA EVOLUTION",
+   "type": "other",
+   "type_code": 90,
+   "lat": 28.1396,
+   "lon": -15.40813,
+   "cog": 128.8,
+   "sog": 0.0,
+   "heading": 1,
+   "t": "2026-11-28T15:42:53Z",
+   "nm": 1.1
+  },
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09921,
+   "lon": -15.71198,
+   "cog": 54.5,
+   "sog": 0.0,
+   "heading": 142,
+   "t": "2026-11-28T15:45:11Z",
+   "nm": 15.3
+  }
+ ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-11-28T15:45:20Z",
+   "type_code": 40
+  },
+  "232052594": {
+   "name": "STENA EVOLUTION",
+   "type_code": 90,
+   "t": "2026-11-28T15:45:20Z"
+  },
   "225430000": {
    "name": "VILLA DE TAZACORTE",
    "type_code": 70,
    "t": "2026-11-28T13:22:22Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-11-28T13:15:56Z",
-   "type_code": 40
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
@@ -1300,11 +1332,6 @@
    "name": "SEAWAYS MELINA",
    "t": "2026-11-26T06:42:56Z",
    "type_code": 80
-  },
-  "232052594": {
-   "name": "STENA EVOLUTION",
-   "type_code": 90,
-   "t": "2026-11-26T06:42:56Z"
   },
   "224191320": {
    "type_code": 36,
