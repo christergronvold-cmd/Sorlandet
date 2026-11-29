@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T20:59:21Z",
+ "generated_utc": "2026-11-29T21:31:50Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -12,13 +12,26 @@
    "name": "LOWLANDS FREEDOM",
    "type": "cargo",
    "type_code": 70,
-   "lat": 28.14426,
-   "lon": -15.40801,
+   "lat": 28.14427,
+   "lon": -15.40802,
    "cog": 199.2,
    "sog": 0.0,
    "heading": 181,
-   "t": "2026-11-29T20:49:32Z",
+   "t": "2026-11-29T21:31:11Z",
    "nm": 1.0
+  },
+  {
+   "mmsi": "224984000",
+   "name": "VOLCAN DE TAIDIA",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.24327,
+   "lon": -15.55692,
+   "cog": 106.1,
+   "sog": null,
+   "heading": 107,
+   "t": "2026-11-29T21:30:57Z",
+   "nm": 9.1
   },
   {
    "mmsi": "224781000",
@@ -74,6 +87,16 @@
   }
  ],
  "known": {
+  "563176300": {
+   "name": "LOWLANDS FREEDOM",
+   "type_code": 70,
+   "t": "2026-11-29T21:31:50Z"
+  },
+  "224984000": {
+   "name": "VOLCAN DE TAIDIA",
+   "t": "2026-11-29T21:31:50Z",
+   "type_code": 40
+  },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
    "type_code": 40,
@@ -81,16 +104,6 @@
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
-   "t": "2026-11-29T20:50:00Z",
-   "type_code": 40
-  },
-  "563176300": {
-   "name": "LOWLANDS FREEDOM",
-   "type_code": 70,
-   "t": "2026-11-29T20:50:00Z"
-  },
-  "224984000": {
-   "name": "VOLCAN DE TAIDIA",
    "t": "2026-11-29T20:50:00Z",
    "type_code": 40
   },
