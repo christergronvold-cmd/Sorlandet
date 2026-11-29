@@ -1,66 +1,18 @@
 {
- "generated_utc": "2026-11-29T09:02:55Z",
+ "generated_utc": "2026-11-29T12:07:41Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
   -15.4277
  ],
  "radius_nm": 30.0,
- "ships": [
-  {
-   "mmsi": "224098930",
-   "name": "BERRIZ SAN FRANCISCO",
-   "type": null,
-   "type_code": null,
-   "lat": 28.14643,
-   "lon": -15.42406,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-11-29T07:24:16Z",
-   "nm": 0.2
-  },
-  {
-   "mmsi": "205707000",
-   "name": "MINERVA",
-   "type": null,
-   "type_code": null,
-   "lat": 28.41926,
-   "lon": -15.39117,
-   "cog": 126.1,
-   "sog": 11.6,
-   "heading": 124,
-   "t": "2026-11-29T07:22:15Z",
-   "nm": 16.5
-  },
-  {
-   "mmsi": "211176100",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.37952,
-   "lon": -15.86416,
-   "cog": 113.6,
-   "sog": 6.2,
-   "heading": null,
-   "t": "2026-11-29T09:02:01Z",
-   "nm": 27.0
-  },
-  {
-   "mmsi": "636023629",
-   "name": "RIVIERA",
-   "type": null,
-   "type_code": null,
-   "lat": 28.32861,
-   "lon": -15.94593,
-   "cog": 33.4,
-   "sog": 8.9,
-   "heading": 15,
-   "t": "2026-11-29T07:18:12Z",
-   "nm": 29.5
-  }
- ],
+ "ships": [],
  "known": {
+  "224823000": {
+   "name": "BRENAS CARGO",
+   "t": "2026-11-29T12:07:41Z",
+   "type_code": 70
+  },
   "563048400": {
    "name": "ONE OLYMPUS",
    "type_code": 70,
@@ -245,11 +197,6 @@
   "210334000": {
    "name": "YUDIN",
    "t": "2026-11-28T05:22:44Z"
-  },
-  "224823000": {
-   "name": "BRENAS CARGO",
-   "t": "2026-11-28T01:05:30Z",
-   "type_code": 70
   },
   "224271630": {
    "name": "VB DORAMAS",
