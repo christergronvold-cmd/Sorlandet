@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T17:14:38Z",
+ "generated_utc": "2026-11-29T17:50:55Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,17 +8,17 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "212859000",
-   "name": "MERCEDES PINTO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.21807,
-   "lon": -15.4715,
-   "cog": 290.9,
-   "sog": null,
-   "heading": 291,
-   "t": "2026-11-29T15:37:37Z",
-   "nm": 5.0
+   "mmsi": "232052594",
+   "name": "STENA EVOLUTION",
+   "type": "other",
+   "type_code": 90,
+   "lat": 28.13962,
+   "lon": -15.40814,
+   "cog": 154.3,
+   "sog": 0.1,
+   "heading": 1,
+   "t": "2026-11-29T17:48:50Z",
+   "nm": 1.0
   },
   {
    "mmsi": "538006745",
@@ -48,6 +48,20 @@
   }
  ],
  "known": {
+  "232052594": {
+   "name": "STENA EVOLUTION",
+   "type_code": 90,
+   "t": "2026-11-29T17:50:55Z"
+  },
+  "209651000": {
+   "name": "MARIE CURIE",
+   "t": "2026-11-29T17:50:55Z",
+   "type_code": 69
+  },
+  "319009900": {
+   "name": "ECSTASEA",
+   "t": "2026-11-29T17:50:55Z"
+  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-11-29T17:14:38Z",
@@ -149,11 +163,6 @@
    "name": "AZURA",
    "t": "2026-11-29T00:11:55Z",
    "type_code": 69
-  },
-  "232052594": {
-   "name": "STENA EVOLUTION",
-   "type_code": 90,
-   "t": "2026-11-28T23:38:10Z"
   },
   "212641000": {
    "name": "WEC VAN GOGH",
@@ -1291,11 +1300,6 @@
    "name": "MRS JONES",
    "t": "2026-11-26T07:54:49Z",
    "type_code": 37
-  },
-  "209651000": {
-   "name": "MARIE CURIE",
-   "t": "2026-11-26T07:54:49Z",
-   "type_code": 69
   },
   "432045000": {
    "name": "KORYO MARU NO.81",
@@ -2883,11 +2887,6 @@
    "type_code": 36,
    "t": "2026-11-22T13:18:44Z",
    "name": "RAINBOW LADY"
-  },
-  "244860252": {
-   "name": "LADY MAGELLAN",
-   "t": "2026-11-22T13:18:44Z",
-   "type_code": 37
   }
  }
 }
