@@ -1,13 +1,31 @@
 {
- "generated_utc": "2026-11-29T13:57:54Z",
+ "generated_utc": "2026-11-29T14:30:22Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
   -15.4277
  ],
  "radius_nm": 30.0,
- "ships": [],
+ "ships": [
+  {
+   "mmsi": "850016801",
+   "name": null,
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.1221,
+   "lon": -15.42367,
+   "cog": null,
+   "sog": null,
+   "heading": null,
+   "t": "2026-11-29T14:27:45Z",
+   "nm": 1.4
+  }
+ ],
  "known": {
+  "850016801": {
+   "type_code": 36,
+   "t": "2026-11-29T14:30:22Z"
+  },
   "224139820": {
    "name": "SANT0-NINO",
    "t": "2026-11-29T13:20:21Z"
@@ -2845,10 +2863,6 @@
    "name": "KENDRA",
    "t": "2026-11-22T13:18:44Z",
    "type_code": 36
-  },
-  "227437520": {
-   "type_code": 37,
-   "t": "2026-11-22T13:18:44Z"
   }
  }
 }
