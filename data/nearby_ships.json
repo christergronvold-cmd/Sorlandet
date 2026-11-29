@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T20:44:25Z",
+ "generated_utc": "2026-11-29T20:50:00Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,17 +8,30 @@
  "radius_nm": 30.0,
  "ships": [
   {
+   "mmsi": "563176300",
+   "name": "LOWLANDS FREEDOM",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.14426,
+   "lon": -15.40801,
+   "cog": 199.2,
+   "sog": 0.0,
+   "heading": 181,
+   "t": "2026-11-29T20:49:32Z",
+   "nm": 1.0
+  },
+  {
    "mmsi": "224781000",
    "name": "VOLCAN DE TAGORO",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.24147,
-   "lon": -15.49975,
-   "cog": 293.9,
+   "lat": 28.26816,
+   "lon": -15.56151,
+   "cog": 295.6,
    "sog": null,
-   "heading": 296,
-   "t": "2026-11-29T20:42:10Z",
-   "nm": 7.0
+   "heading": 295,
+   "t": "2026-11-29T20:48:39Z",
+   "nm": 10.3
   },
   {
    "mmsi": "224131000",
@@ -45,13 +58,41 @@
    "heading": 329,
    "t": "2026-11-29T20:42:27Z",
    "nm": 25.0
+  },
+  {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.24676,
+   "lon": -15.94873,
+   "cog": 129.1,
+   "sog": null,
+   "heading": 127,
+   "t": "2026-11-29T20:49:32Z",
+   "nm": 28.3
   }
  ],
  "known": {
   "224781000": {
    "name": "VOLCAN DE TAGORO",
    "type_code": 40,
-   "t": "2026-11-29T20:44:25Z"
+   "t": "2026-11-29T20:50:00Z"
+  },
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-11-29T20:50:00Z",
+   "type_code": 40
+  },
+  "563176300": {
+   "name": "LOWLANDS FREEDOM",
+   "type_code": 70,
+   "t": "2026-11-29T20:50:00Z"
+  },
+  "224984000": {
+   "name": "VOLCAN DE TAIDIA",
+   "t": "2026-11-29T20:50:00Z",
+   "type_code": 40
   },
   "538011511": {
    "name": "GADWALL",
@@ -75,11 +116,6 @@
   "319009900": {
    "name": "ECSTASEA",
    "t": "2026-11-29T17:50:55Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-11-29T17:14:38Z",
-   "type_code": 40
   },
   "538006745": {
    "name": "SILVER ETREMA",
@@ -168,11 +204,6 @@
    "name": "AIDAPRIMA",
    "t": "2026-11-29T00:44:21Z"
   },
-  "563176300": {
-   "name": "LOWLANDS FREEDOM",
-   "type_code": 70,
-   "t": "2026-11-29T00:44:21Z"
-  },
   "310610000": {
    "name": "AZURA",
    "t": "2026-11-29T00:11:55Z",
@@ -245,11 +276,6 @@
   "255806143": {
    "name": "AVILA",
    "t": "2026-11-28T08:14:57Z"
-  },
-  "224984000": {
-   "name": "VOLCAN DE TAIDIA",
-   "t": "2026-11-28T07:39:55Z",
-   "type_code": 40
   },
   "311378000": {
    "name": "MARELLA DISCOVERY 2",
