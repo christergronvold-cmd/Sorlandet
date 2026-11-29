@@ -2,7 +2,7 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-11-29T20:57:46Z",
+ "updated_utc": "2026-11-29T20:59:21Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
@@ -23,7 +23,7 @@
   "heard_utc": "2026-11-29T10:59:23Z"
  },
  "weather": {
-  "fetched_utc": "2026-11-29T20:57:25Z",
+  "fetched_utc": "2026-11-29T20:58:59Z",
   "sea": {
    "wave_height_m": 1.42,
    "wave_direction_deg": 341,
@@ -36,17 +36,17 @@
   },
   "air": {
    "temp_c": 19.6,
-   "feels_c": null,
-   "wind_ms": 4.4,
-   "gust_ms": null,
-   "wind_direction_deg": 321,
+   "feels_c": 20.3,
+   "wind_ms": 3.11,
+   "gust_ms": 5.6,
+   "wind_direction_deg": 318,
    "pressure_hpa": 1024.1,
-   "cloud_pct": 25.0,
+   "cloud_pct": 43,
    "precip_mm": 0.0,
    "weather_code": 1,
-   "time_utc": "2026-11-29T20:00",
-   "source": "met.no",
-   "fetched_utc": "2026-11-29T20:57:25Z"
+   "time_utc": "2026-11-29T20:45",
+   "source": "open-meteo",
+   "fetched_utc": "2026-11-29T20:58:59Z"
   }
  },
  "approach": {
@@ -57,7 +57,13 @@
    "age_days": 20.0,
    "illumination": 0.72,
    "phase": "waning gibbous"
-  }
+  },
+  "civil_timezone": "Atlantic/Canary",
+  "civil_place": "Las Palmas",
+  "civil_country": "Gran Canaria",
+  "sunrise_utc": "2026-11-29T07:34",
+  "sunset_utc": "2026-11-29T18:05",
+  "daylight_hours": 10.5
  },
  "stats": {
   "points": 1027,
