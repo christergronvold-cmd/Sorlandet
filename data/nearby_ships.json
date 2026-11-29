@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-11-29T21:31:50Z",
+ "generated_utc": "2026-11-29T22:04:22Z",
  "source": "aisstream.io",
  "centre": [
-  28.145,
-  -15.4267
+  28.146,
+  -15.4276
  ],
  "radius_nm": 30.0,
  "ships": [
@@ -31,7 +31,7 @@
    "sog": null,
    "heading": 107,
    "t": "2026-11-29T21:30:57Z",
-   "nm": 9.1
+   "nm": 9.0
   },
   {
    "mmsi": "224781000",
@@ -44,7 +44,7 @@
    "sog": null,
    "heading": 295,
    "t": "2026-11-29T20:48:39Z",
-   "nm": 10.3
+   "nm": 10.2
   },
   {
    "mmsi": "224131000",
@@ -70,7 +70,20 @@
    "sog": 11.6,
    "heading": 329,
    "t": "2026-11-29T20:42:27Z",
-   "nm": 25.0
+   "nm": 24.9
+  },
+  {
+   "mmsi": "636019998",
+   "name": "PORT NAGOYA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.2787,
+   "lon": -15.87972,
+   "cog": 74.8,
+   "sog": 10.5,
+   "heading": 73,
+   "t": "2026-11-29T22:03:25Z",
+   "nm": 25.2
   },
   {
    "mmsi": "224388000",
@@ -83,10 +96,31 @@
    "sog": null,
    "heading": 127,
    "t": "2026-11-29T20:49:32Z",
-   "nm": 28.3
+   "nm": 28.2
+  },
+  {
+   "mmsi": "232021171",
+   "name": "SPIRIT OF DISCOVERY",
+   "type": null,
+   "type_code": null,
+   "lat": 28.29642,
+   "lon": -15.94606,
+   "cog": 40.4,
+   "sog": 9.6,
+   "heading": 40,
+   "t": "2026-11-29T22:02:24Z",
+   "nm": 28.9
   }
  ],
  "known": {
+  "232021171": {
+   "name": "SPIRIT OF DISCOVERY",
+   "t": "2026-11-29T22:04:22Z"
+  },
+  "636019998": {
+   "name": "PORT NAGOYA",
+   "t": "2026-11-29T22:04:22Z"
+  },
   "563176300": {
    "name": "LOWLANDS FREEDOM",
    "type_code": 70,
@@ -302,10 +336,6 @@
    "name": "AL ANDALUS EXPRESS",
    "t": "2026-11-28T05:22:44Z",
    "type_code": 60
-  },
-  "232021171": {
-   "name": "SPIRIT OF DISCOVERY",
-   "t": "2026-11-28T05:22:44Z"
   },
   "210334000": {
    "name": "YUDIN",
@@ -2918,11 +2948,6 @@
   },
   "235002203": {
    "name": "MAUI 4",
-   "t": "2026-11-22T13:18:44Z",
-   "type_code": 36
-  },
-  "232037065": {
-   "name": "TIMELESS",
    "t": "2026-11-22T13:18:44Z",
    "type_code": 36
   }
