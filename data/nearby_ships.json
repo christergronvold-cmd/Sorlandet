@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T02:26:59Z",
+ "generated_utc": "2026-11-29T02:30:55Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -60,6 +60,19 @@
    "nm": 7.8
   },
   {
+   "mmsi": "247282500",
+   "name": "AIDABLU",
+   "type": "passenger",
+   "type_code": 69,
+   "lat": 28.32799,
+   "lon": -15.35491,
+   "cog": 90.8,
+   "sog": 7.6,
+   "heading": 89,
+   "t": "2026-11-29T02:28:14Z",
+   "nm": 11.6
+  },
+  {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
@@ -87,6 +100,15 @@
   }
  ],
  "known": {
+  "247282500": {
+   "name": "AIDABLU",
+   "t": "2026-11-29T02:30:55Z",
+   "type_code": 69
+  },
+  "319287700": {
+   "name": "DOUBLE HAPPINESS",
+   "t": "2026-11-29T02:30:55Z"
+  },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
    "t": "2026-11-29T02:23:03Z",
@@ -124,11 +146,6 @@
    "name": "STENA EVOLUTION",
    "type_code": 90,
    "t": "2026-11-28T23:38:10Z"
-  },
-  "247282500": {
-   "name": "AIDABLU",
-   "t": "2026-11-28T22:58:55Z",
-   "type_code": 69
   },
   "212641000": {
    "name": "WEC VAN GOGH",
@@ -2927,11 +2944,6 @@
   },
   "205682670": {
    "name": "OJALA",
-   "type_code": 36,
-   "t": "2026-11-22T12:44:31Z"
-  },
-  "224157760": {
-   "name": "OUMMOULCOLZOM",
    "type_code": 36,
    "t": "2026-11-22T12:44:31Z"
   }
