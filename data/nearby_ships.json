@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T03:05:59Z",
+ "generated_utc": "2026-11-29T04:29:54Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,19 +7,6 @@
  ],
  "radius_nm": 30.0,
  "ships": [
-  {
-   "mmsi": "224098930",
-   "name": "BERRIZ SAN FRANCISCO",
-   "type": null,
-   "type_code": null,
-   "lat": 28.14639,
-   "lon": -15.42408,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-11-29T02:21:56Z",
-   "nm": 0.2
-  },
   {
    "mmsi": "431704520",
    "name": "CHOKYU MARU NO.7",
@@ -47,32 +34,6 @@
    "nm": 0.7
   },
   {
-   "mmsi": "352003208",
-   "name": "ECO TRADER",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.23873,
-   "lon": -15.32489,
-   "cog": 201.5,
-   "sog": 10.2,
-   "heading": 200,
-   "t": "2026-11-29T02:20:46Z",
-   "nm": 7.8
-  },
-  {
-   "mmsi": "247282500",
-   "name": "AIDABLU",
-   "type": "passenger",
-   "type_code": 69,
-   "lat": 28.32799,
-   "lon": -15.35491,
-   "cog": 90.8,
-   "sog": 7.6,
-   "heading": 89,
-   "t": "2026-11-29T02:28:14Z",
-   "nm": 11.6
-  },
-  {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
@@ -84,9 +45,34 @@
    "heading": 142,
    "t": "2026-11-29T03:05:46Z",
    "nm": 15.3
+  },
+  {
+   "mmsi": "205707000",
+   "name": "MINERVA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.37338,
+   "lon": -15.8588,
+   "cog": 40.1,
+   "sog": 10.8,
+   "heading": 42,
+   "t": "2026-11-29T04:27:44Z",
+   "nm": 26.6
   }
  ],
  "known": {
+  "247391900": {
+   "name": "COSTA SMERALDA",
+   "t": "2026-11-29T04:29:54Z"
+  },
+  "205707000": {
+   "name": "MINERVA",
+   "t": "2026-11-29T04:29:54Z"
+  },
+  "538012009": {
+   "name": "WONDER MAIA",
+   "t": "2026-11-29T04:29:54Z"
+  },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
    "t": "2026-11-29T03:05:59Z",
@@ -412,10 +398,6 @@
    "name": "ST MICHAEL",
    "t": "2026-11-26T21:32:29Z",
    "type_code": 70
-  },
-  "247391900": {
-   "name": "COSTA SMERALDA",
-   "t": "2026-11-26T21:32:29Z"
   },
   "224302000": {
    "name": "ROCKFISH",
@@ -2922,16 +2904,6 @@
    "name": "SIMBA",
    "t": "2026-11-22T12:44:31Z",
    "type_code": 36
-  },
-  "368013110": {
-   "name": "OUZEL",
-   "t": "2026-11-22T12:44:31Z",
-   "type_code": 36
-  },
-  "244003155": {
-   "name": "BRAINWAVE",
-   "t": "2026-11-22T12:44:31Z",
-   "type_code": 37
   }
  }
 }
