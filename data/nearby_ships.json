@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-29T01:50:38Z",
+ "generated_utc": "2026-11-29T02:23:03Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -12,12 +12,12 @@
    "name": "BERRIZ SAN FRANCISCO",
    "type": null,
    "type_code": null,
-   "lat": 28.14644,
-   "lon": -15.42406,
+   "lat": 28.14639,
+   "lon": -15.42408,
    "cog": null,
    "sog": 0.0,
    "heading": null,
-   "t": "2026-11-29T00:42:16Z",
+   "t": "2026-11-29T02:21:56Z",
    "nm": 0.2
   },
   {
@@ -25,12 +25,12 @@
    "name": "CHOKYU MARU NO.7",
    "type": "fishing",
    "type_code": 30,
-   "lat": 28.14406,
-   "lon": -15.42132,
-   "cog": 251.3,
+   "lat": 28.14408,
+   "lon": -15.42129,
+   "cog": 180.4,
    "sog": 0.0,
    "heading": 4,
-   "t": "2026-11-29T01:15:36Z",
+   "t": "2026-11-29T02:21:36Z",
    "nm": 0.4
   },
   {
@@ -45,6 +45,19 @@
    "heading": 181,
    "t": "2026-11-29T00:44:15Z",
    "nm": 1.0
+  },
+  {
+   "mmsi": "352003208",
+   "name": "ECO TRADER",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.23873,
+   "lon": -15.32489,
+   "cog": 201.5,
+   "sog": 10.2,
+   "heading": 200,
+   "t": "2026-11-29T02:20:46Z",
+   "nm": 7.8
   },
   {
    "mmsi": "224388000",
@@ -76,8 +89,17 @@
  "known": {
   "431704520": {
    "name": "CHOKYU MARU NO.7",
-   "t": "2026-11-29T01:16:51Z",
+   "t": "2026-11-29T02:23:03Z",
    "type_code": 30
+  },
+  "224098930": {
+   "name": "BERRIZ SAN FRANCISCO",
+   "t": "2026-11-29T02:23:03Z"
+  },
+  "352003208": {
+   "name": "ECO TRADER",
+   "t": "2026-11-29T02:23:03Z",
+   "type_code": 70
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
@@ -91,10 +113,6 @@
   "563176300": {
    "name": "LOWLANDS FREEDOM",
    "type_code": 70,
-   "t": "2026-11-29T00:44:21Z"
-  },
-  "224098930": {
-   "name": "BERRIZ SAN FRANCISCO",
    "t": "2026-11-29T00:44:21Z"
   },
   "310610000": {
@@ -545,11 +563,6 @@
    "name": "BUENAVISTA EXPRESS",
    "type_code": 60,
    "t": "2026-11-26T11:39:22Z"
-  },
-  "352003208": {
-   "name": "ECO TRADER",
-   "t": "2026-11-26T11:39:22Z",
-   "type_code": 70
   },
   "255916271": {
    "name": "MSC SALINA III",
