@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T08:01:38Z",
+ "generated_utc": "2026-11-30T09:10:12Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -19,6 +19,19 @@
    "heading": 1,
    "t": "2026-11-30T07:22:32Z",
    "nm": 0.9
+  },
+  {
+   "mmsi": "256045000",
+   "name": "FREE AT LAST",
+   "type": "pleasure craft",
+   "type_code": 37,
+   "lat": 28.19972,
+   "lon": -15.43719,
+   "cog": 95.6,
+   "sog": 8.8,
+   "heading": null,
+   "t": "2026-11-30T09:09:33Z",
+   "nm": 3.3
   },
   {
    "mmsi": "316061661",
@@ -71,9 +84,31 @@
    "heading": 115,
    "t": "2026-11-30T08:01:01Z",
    "nm": 25.7
+  },
+  {
+   "mmsi": "440348000",
+   "name": "HMM DUBLIN",
+   "type": null,
+   "type_code": null,
+   "lat": 28.37371,
+   "lon": -15.87559,
+   "cog": 39.7,
+   "sog": 10.8,
+   "heading": 39,
+   "t": "2026-11-30T09:09:57Z",
+   "nm": 27.4
   }
  ],
  "known": {
+  "256045000": {
+   "name": "FREE AT LAST",
+   "t": "2026-11-30T09:10:12Z",
+   "type_code": 37
+  },
+  "440348000": {
+   "name": "HMM DUBLIN",
+   "t": "2026-11-30T09:10:12Z"
+  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-11-30T08:01:38Z",
@@ -117,11 +152,6 @@
    "name": "CMA CGM ANDALUCIA",
    "t": "2026-11-30T05:52:49Z",
    "type_code": 71
-  },
-  "256045000": {
-   "name": "FREE AT LAST",
-   "t": "2026-11-30T05:52:49Z",
-   "type_code": 37
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
@@ -2901,10 +2931,6 @@
    "type_code": 36,
    "t": "2026-11-22T13:18:44Z",
    "name": "OSTRA A"
-  },
-  "244520701": {
-   "type_code": 36,
-   "t": "2026-11-22T13:18:44Z"
   }
  }
 }
