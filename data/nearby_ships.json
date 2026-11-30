@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T13:20:19Z",
+ "generated_utc": "2026-11-30T13:29:30Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "431704520",
+   "name": "CHOKYU MARU NO.7",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14408,
+   "lon": -15.4213,
+   "cog": 217.7,
+   "sog": 0.0,
+   "heading": 4,
+   "t": "2026-11-30T13:28:55Z",
+   "nm": 0.3
+  },
   {
    "mmsi": "225462000",
    "name": "BENTAYGA CARGO",
@@ -38,25 +51,48 @@
    "name": "KARPATHOS",
    "type": "tanker",
    "type_code": 81,
-   "lat": 28.34129,
-   "lon": -15.85425,
-   "cog": 113.6,
-   "sog": 9.6,
-   "heading": 110,
-   "t": "2026-11-30T12:06:44Z",
-   "nm": 25.5
+   "lat": 28.26776,
+   "lon": -15.62257,
+   "cog": 107.7,
+   "sog": 9.7,
+   "heading": 106,
+   "t": "2026-11-30T13:27:55Z",
+   "nm": 12.7
+  },
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.0992,
+   "lon": -15.71195,
+   "cog": 62.0,
+   "sog": 0.0,
+   "heading": 141,
+   "t": "2026-11-30T13:27:14Z",
+   "nm": 15.4
   }
  ],
  "known": {
+  "209987000": {
+   "name": "KARPATHOS",
+   "t": "2026-11-30T13:29:30Z",
+   "type_code": 81
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-11-30T13:29:30Z",
+   "type_code": 40
+  },
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-11-30T13:29:30Z",
+   "type_code": 30
+  },
   "225462000": {
    "name": "BENTAYGA CARGO",
    "t": "2026-11-30T13:20:19Z",
    "type_code": 79
-  },
-  "209987000": {
-   "name": "KARPATHOS",
-   "t": "2026-11-30T12:09:25Z",
-   "type_code": 81
   },
   "255915743": {
    "name": "HESPERIDES",
@@ -80,11 +116,6 @@
    "name": "FREE AT LAST",
    "t": "2026-11-30T09:10:12Z",
    "type_code": 37
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-11-30T08:01:38Z",
-   "type_code": 40
   },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
@@ -133,11 +164,6 @@
   "205425000": {
    "name": "GOLDEN FREEZE",
    "t": "2026-11-30T03:36:48Z"
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-11-30T02:06:55Z",
-   "type_code": 30
   },
   "247282500": {
    "name": "AIDABLU",
