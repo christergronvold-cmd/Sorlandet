@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T00:52:48Z",
+ "generated_utc": "2026-11-30T01:27:53Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -34,6 +34,19 @@
    "nm": 7.6
   },
   {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09918,
+   "lon": -15.71191,
+   "cog": 228.4,
+   "sog": 0.1,
+   "heading": 142,
+   "t": "2026-11-30T01:26:47Z",
+   "nm": 15.3
+  },
+  {
    "mmsi": "247282500",
    "name": "AIDABLU",
    "type": "passenger",
@@ -58,9 +71,36 @@
    "heading": 41,
    "t": "2026-11-29T23:45:07Z",
    "nm": 27.0
+  },
+  {
+   "mmsi": "232021171",
+   "name": "SPIRIT OF DISCOVERY",
+   "type": null,
+   "type_code": null,
+   "lat": 28.6092,
+   "lon": -15.5062,
+   "cog": 158.6,
+   "sog": 7.7,
+   "heading": 154,
+   "t": "2026-11-30T01:27:49Z",
+   "nm": 28.1
   }
  ],
  "known": {
+  "247282500": {
+   "name": "AIDABLU",
+   "t": "2026-11-30T01:27:53Z",
+   "type_code": 69
+  },
+  "232021171": {
+   "name": "SPIRIT OF DISCOVERY",
+   "t": "2026-11-30T01:27:53Z"
+  },
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-11-30T01:27:53Z",
+   "type_code": 40
+  },
   "636019998": {
    "name": "PORT NAGOYA",
    "t": "2026-11-30T00:52:48Z"
@@ -70,11 +110,6 @@
    "t": "2026-11-30T00:52:48Z",
    "type_code": 30
   },
-  "247282500": {
-   "name": "AIDABLU",
-   "t": "2026-11-30T00:52:48Z",
-   "type_code": 69
-  },
   "257199000": {
    "name": "BOW COMPASS",
    "t": "2026-11-29T23:47:53Z"
@@ -83,10 +118,6 @@
    "name": "MEANDI",
    "t": "2026-11-29T23:47:53Z",
    "type_code": 70
-  },
-  "232021171": {
-   "name": "SPIRIT OF DISCOVERY",
-   "t": "2026-11-29T22:04:22Z"
   },
   "563176300": {
    "name": "LOWLANDS FREEDOM",
@@ -102,11 +133,6 @@
    "name": "VOLCAN DE TAGORO",
    "type_code": 40,
    "t": "2026-11-29T20:50:00Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-11-29T20:50:00Z",
-   "type_code": 40
   },
   "538011511": {
    "name": "GADWALL",
