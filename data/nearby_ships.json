@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T15:47:52Z",
+ "generated_utc": "2026-11-30T16:30:42Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -34,17 +34,17 @@
    "nm": 3.7
   },
   {
-   "mmsi": "311001096",
-   "name": "SANTORINI",
-   "type": "other",
-   "type_code": 90,
-   "lat": 28.10834,
-   "lon": -15.36986,
-   "cog": 218.7,
-   "sog": 0.1,
-   "heading": 340,
-   "t": "2026-11-30T14:16:35Z",
-   "nm": 3.7
+   "mmsi": "374515000",
+   "name": "DAIWAN JUSTICE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.19778,
+   "lon": -15.30578,
+   "cog": 222.3,
+   "sog": 6.6,
+   "heading": 223,
+   "t": "2026-11-30T16:29:43Z",
+   "nm": 7.1
   },
   {
    "mmsi": "224119990",
@@ -73,59 +73,37 @@
    "nm": 15.4
   },
   {
-   "mmsi": "374515000",
-   "name": "DAIWAN JUSTICE",
-   "type": null,
-   "type_code": null,
-   "lat": 28.30281,
-   "lon": -15.1864,
-   "cog": 223.3,
-   "sog": 11.6,
-   "heading": 222,
-   "t": "2026-11-30T15:37:29Z",
-   "nm": 15.9
-  },
-  {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.14168,
-   "lon": -15.77615,
-   "cog": 309.3,
-   "sog": null,
-   "heading": 311,
-   "t": "2026-11-30T14:07:34Z",
-   "nm": 18.5
-  },
-  {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.29951,
-   "lon": -15.84633,
-   "cog": 105.4,
-   "sog": null,
-   "heading": 106,
-   "t": "2026-11-30T14:08:30Z",
-   "nm": 24.1
-  },
-  {
    "mmsi": "265318000",
    "name": "GUNILLA",
    "type": null,
    "type_code": null,
-   "lat": 28.59245,
-   "lon": -15.58442,
-   "cog": 243.8,
-   "sog": 5.1,
-   "heading": 223,
-   "t": "2026-11-30T14:15:56Z",
-   "nm": 28.1
+   "lat": 28.46213,
+   "lon": -15.6843,
+   "cog": 217.7,
+   "sog": 3.5,
+   "heading": 206,
+   "t": "2026-11-30T16:28:06Z",
+   "nm": 23.4
   }
  ],
  "known": {
+  "374515000": {
+   "name": "DAIWAN JUSTICE",
+   "t": "2026-11-30T16:30:42Z"
+  },
+  "265318000": {
+   "name": "GUNILLA",
+   "t": "2026-11-30T16:30:42Z"
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-11-30T16:30:42Z"
+  },
+  "636026756": {
+   "name": "CL CONTIGO",
+   "t": "2026-11-30T16:30:42Z"
+  },
   "224119990": {
    "name": "SARDI",
    "t": "2026-11-30T15:47:52Z"
@@ -140,10 +118,6 @@
    "t": "2026-11-30T15:40:04Z",
    "type_code": 40
   },
-  "374515000": {
-   "name": "DAIWAN JUSTICE",
-   "t": "2026-11-30T15:40:04Z"
-  },
   "209345000": {
    "name": "CONTSHIP NEW",
    "t": "2026-11-30T15:40:04Z"
@@ -153,19 +127,10 @@
    "t": "2026-11-30T14:18:26Z",
    "type_code": 90
   },
-  "265318000": {
-   "name": "GUNILLA",
-   "t": "2026-11-30T14:18:26Z"
-  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-11-30T14:09:19Z",
    "type_code": 40
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-11-30T14:09:19Z"
   },
   "209987000": {
    "name": "KARPATHOS",
@@ -2948,11 +2913,6 @@
    "type_code": 36,
    "t": "2026-11-22T13:51:15Z",
    "name": "ICARE"
-  },
-  "269112180": {
-   "name": "AMARU",
-   "t": "2026-11-22T13:18:44Z",
-   "type_code": 37
   }
  }
 }
