@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T07:24:41Z",
+ "generated_utc": "2026-11-30T07:29:57Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -34,6 +34,19 @@
    "nm": 9.3
   },
   {
+   "mmsi": "316061661",
+   "name": "SD QWIY AANITSA SARA",
+   "type": "tug",
+   "type_code": 52,
+   "lat": 28.20649,
+   "lon": -15.68616,
+   "cog": 82.2,
+   "sog": 8.3,
+   "heading": 83,
+   "t": "2026-11-30T07:29:01Z",
+   "nm": 14.2
+  },
+  {
    "mmsi": "255915743",
    "name": "HESPERIDES",
    "type": null,
@@ -58,22 +71,14 @@
    "heading": 289,
    "t": "2026-11-30T05:50:49Z",
    "nm": 23.5
-  },
-  {
-   "mmsi": "316061661",
-   "name": "SD QWIY AANITSA SARA",
-   "type": "tug",
-   "type_code": 52,
-   "lat": 28.12788,
-   "lon": -15.92034,
-   "cog": 68.5,
-   "sog": 8.2,
-   "heading": 70,
-   "t": "2026-11-30T05:49:59Z",
-   "nm": 26.1
   }
  ],
  "known": {
+  "316061661": {
+   "name": "SD QWIY AANITSA SARA",
+   "t": "2026-11-30T07:29:57Z",
+   "type_code": 52
+  },
   "249051000": {
    "name": "MARELLA EXPLORER",
    "t": "2026-11-30T07:24:41Z"
@@ -102,11 +107,6 @@
   "247353800": {
    "name": "AIDAPRIMA",
    "t": "2026-11-30T05:52:49Z"
-  },
-  "316061661": {
-   "name": "SD QWIY AANITSA SARA",
-   "t": "2026-11-30T05:52:49Z",
-   "type_code": 52
   },
   "255806405": {
    "name": "CMA CGM ANDALUCIA",
