@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T05:52:49Z",
+ "generated_utc": "2026-11-30T07:24:41Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "249051000",
+   "name": "MARELLA EXPLORER",
+   "type": null,
+   "type_code": null,
+   "lat": 28.13211,
+   "lon": -15.41907,
+   "cog": 0.1,
+   "sog": 6.6,
+   "heading": 1,
+   "t": "2026-11-30T07:22:32Z",
+   "nm": 0.9
+  },
   {
    "mmsi": "247353800",
    "name": "AIDAPRIMA",
@@ -21,30 +34,17 @@
    "nm": 9.3
   },
   {
-   "mmsi": "249051000",
-   "name": "MARELLA EXPLORER",
+   "mmsi": "255915743",
+   "name": "HESPERIDES",
    "type": null,
    "type_code": null,
-   "lat": 28.27326,
-   "lon": -15.19775,
-   "cog": 223.0,
-   "sog": 12.5,
-   "heading": 224,
-   "t": "2026-11-30T05:52:29Z",
-   "nm": 14.4
-  },
-  {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09918,
-   "lon": -15.71192,
-   "cog": 255.7,
-   "sog": 0.1,
-   "heading": 142,
-   "t": "2026-11-30T05:14:27Z",
-   "nm": 15.3
+   "lat": 28.30299,
+   "lon": -15.1891,
+   "cog": 302.9,
+   "sog": 8.3,
+   "heading": 306,
+   "t": "2026-11-30T07:23:03Z",
+   "nm": 15.8
   },
   {
    "mmsi": "255806405",
@@ -74,6 +74,23 @@
   }
  ],
  "known": {
+  "249051000": {
+   "name": "MARELLA EXPLORER",
+   "t": "2026-11-30T07:24:41Z"
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-11-30T07:24:41Z",
+   "type_code": 40
+  },
+  "636026118": {
+   "name": "GLOBAL DREAM",
+   "t": "2026-11-30T07:24:41Z"
+  },
+  "255915743": {
+   "name": "HESPERIDES",
+   "t": "2026-11-30T07:24:41Z"
+  },
   "538073099": {
    "name": "SEAWOLF X",
    "t": "2026-11-30T05:52:49Z"
@@ -100,10 +117,6 @@
    "name": "FREE AT LAST",
    "t": "2026-11-30T05:52:49Z",
    "type_code": 37
-  },
-  "249051000": {
-   "name": "MARELLA EXPLORER",
-   "t": "2026-11-30T05:52:49Z"
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
@@ -163,11 +176,6 @@
   "538011511": {
    "name": "GADWALL",
    "t": "2026-11-29T20:44:25Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-11-29T20:06:51Z",
-   "type_code": 40
   },
   "232052594": {
    "name": "STENA EVOLUTION",
@@ -2897,16 +2905,6 @@
   "244520701": {
    "type_code": 36,
    "t": "2026-11-22T13:18:44Z"
-  },
-  "316051185": {
-   "type_code": 36,
-   "t": "2026-11-22T13:18:44Z",
-   "name": "BLISS III"
-  },
-  "228030900": {
-   "type_code": 36,
-   "t": "2026-11-22T13:18:44Z",
-   "name": "ALBATROS"
   }
  }
 }
