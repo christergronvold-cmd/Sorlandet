@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T14:18:26Z",
+ "generated_utc": "2026-11-30T15:40:04Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -12,26 +12,26 @@
    "name": "CHOKYU MARU NO.7",
    "type": "fishing",
    "type_code": 30,
-   "lat": 28.14408,
-   "lon": -15.4213,
-   "cog": 217.7,
+   "lat": 28.14407,
+   "lon": -15.42132,
+   "cog": 213.9,
    "sog": 0.0,
    "heading": 4,
-   "t": "2026-11-30T13:28:55Z",
+   "t": "2026-11-30T15:37:34Z",
    "nm": 0.3
   },
   {
-   "mmsi": "225462000",
-   "name": "BENTAYGA CARGO",
-   "type": "cargo",
-   "type_code": 79,
-   "lat": 28.14091,
-   "lon": -15.41878,
-   "cog": 4.2,
-   "sog": 4.6,
-   "heading": 5,
-   "t": "2026-11-30T13:18:25Z",
-   "nm": 0.5
+   "mmsi": "209345000",
+   "name": "CONTSHIP NEW",
+   "type": null,
+   "type_code": null,
+   "lat": 28.12195,
+   "lon": -15.36211,
+   "cog": 178.5,
+   "sog": 7.1,
+   "heading": 174,
+   "t": "2026-11-30T15:37:41Z",
+   "nm": 3.7
   },
   {
    "mmsi": "311001096",
@@ -47,17 +47,30 @@
    "nm": 3.7
   },
   {
-   "mmsi": "209987000",
-   "name": "KARPATHOS",
-   "type": "tanker",
-   "type_code": 81,
-   "lat": 28.26776,
-   "lon": -15.62257,
-   "cog": 107.7,
-   "sog": 9.7,
-   "heading": 106,
-   "t": "2026-11-30T13:27:55Z",
-   "nm": 12.7
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.0992,
+   "lon": -15.71193,
+   "cog": 290.9,
+   "sog": 0.0,
+   "heading": 140,
+   "t": "2026-11-30T15:38:59Z",
+   "nm": 15.4
+  },
+  {
+   "mmsi": "374515000",
+   "name": "DAIWAN JUSTICE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.30281,
+   "lon": -15.1864,
+   "cog": 223.3,
+   "sog": 11.6,
+   "heading": 222,
+   "t": "2026-11-30T15:37:29Z",
+   "nm": 15.9
   },
   {
    "mmsi": "224131000",
@@ -100,6 +113,24 @@
   }
  ],
  "known": {
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-11-30T15:40:04Z",
+   "type_code": 30
+  },
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-11-30T15:40:04Z",
+   "type_code": 40
+  },
+  "374515000": {
+   "name": "DAIWAN JUSTICE",
+   "t": "2026-11-30T15:40:04Z"
+  },
+  "209345000": {
+   "name": "CONTSHIP NEW",
+   "t": "2026-11-30T15:40:04Z"
+  },
   "311001096": {
    "name": "SANTORINI",
    "t": "2026-11-30T14:18:26Z",
@@ -123,11 +154,6 @@
    "name": "KARPATHOS",
    "t": "2026-11-30T13:29:30Z",
    "type_code": 81
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-11-30T13:29:30Z",
-   "type_code": 30
   },
   "225462000": {
    "name": "BENTAYGA CARGO",
@@ -186,11 +212,6 @@
    "name": "CMA CGM ANDALUCIA",
    "t": "2026-11-30T05:52:49Z",
    "type_code": 71
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-11-30T05:15:11Z",
-   "type_code": 40
   },
   "232026551": {
    "name": "SPIRIT OF ADVENTURE",
@@ -2920,16 +2941,6 @@
    "name": "CURIOSITY OF HAMBLE",
    "t": "2026-11-22T13:18:44Z",
    "type_code": 36
-  },
-  "232006113": {
-   "type_code": 36,
-   "t": "2026-11-22T13:18:44Z",
-   "name": "KALI"
-  },
-  "235075329": {
-   "name": "REEVER",
-   "type_code": 36,
-   "t": "2026-11-22T13:18:44Z"
   }
  }
 }
