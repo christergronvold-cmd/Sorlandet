@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T07:29:57Z",
+ "generated_utc": "2026-11-30T08:01:38Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -21,19 +21,6 @@
    "nm": 0.9
   },
   {
-   "mmsi": "247353800",
-   "name": "AIDAPRIMA",
-   "type": null,
-   "type_code": null,
-   "lat": 28.26822,
-   "lon": -15.31874,
-   "cog": 190.8,
-   "sog": 15.4,
-   "heading": 189,
-   "t": "2026-11-30T05:51:13Z",
-   "nm": 9.3
-  },
-  {
    "mmsi": "316061661",
    "name": "SD QWIY AANITSA SARA",
    "type": "tug",
@@ -45,6 +32,19 @@
    "heading": 83,
    "t": "2026-11-30T07:29:01Z",
    "nm": 14.2
+  },
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.10157,
+   "lon": -15.72055,
+   "cog": 308.6,
+   "sog": null,
+   "heading": 311,
+   "t": "2026-11-30T07:59:17Z",
+   "nm": 15.7
   },
   {
    "mmsi": "255915743",
@@ -60,20 +60,30 @@
    "nm": 15.8
   },
   {
-   "mmsi": "255806405",
-   "name": "CMA CGM ANDALUCIA",
-   "type": "cargo",
-   "type_code": 71,
-   "lat": 28.33488,
-   "lon": -15.81744,
-   "cog": 289.2,
-   "sog": 15.2,
-   "heading": 289,
-   "t": "2026-11-30T05:50:49Z",
-   "nm": 23.5
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.33573,
+   "lon": -15.86401,
+   "cog": 116.7,
+   "sog": null,
+   "heading": 115,
+   "t": "2026-11-30T08:01:01Z",
+   "nm": 25.7
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-11-30T08:01:38Z",
+   "type_code": 40
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-11-30T08:01:38Z"
+  },
   "316061661": {
    "name": "SD QWIY AANITSA SARA",
    "t": "2026-11-30T07:29:57Z",
@@ -82,11 +92,6 @@
   "249051000": {
    "name": "MARELLA EXPLORER",
    "t": "2026-11-30T07:24:41Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-11-30T07:24:41Z",
-   "type_code": 40
   },
   "636026118": {
    "name": "GLOBAL DREAM",
@@ -167,11 +172,6 @@
    "name": "VOLCAN DE TAIDIA",
    "t": "2026-11-29T21:31:50Z",
    "type_code": 40
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-11-29T20:50:00Z"
   },
   "538011511": {
    "name": "GADWALL",
