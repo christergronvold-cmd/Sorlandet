@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T12:09:25Z",
+ "generated_utc": "2026-11-30T13:20:19Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "225462000",
+   "name": "BENTAYGA CARGO",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.14091,
+   "lon": -15.41878,
+   "cog": 4.2,
+   "sog": 4.6,
+   "heading": 5,
+   "t": "2026-11-30T13:18:25Z",
+   "nm": 0.5
+  },
   {
    "mmsi": "224292160",
    "name": "V.B. TAMARAN",
@@ -35,6 +48,11 @@
   }
  ],
  "known": {
+  "225462000": {
+   "name": "BENTAYGA CARGO",
+   "t": "2026-11-30T13:20:19Z",
+   "type_code": 79
+  },
   "209987000": {
    "name": "KARPATHOS",
    "t": "2026-11-30T12:09:25Z",
@@ -1853,11 +1871,6 @@
    "name": "ESL EUROPA",
    "t": "2026-11-24T19:21:21Z",
    "type_code": 70
-  },
-  "225462000": {
-   "name": "BENTAYGA CARGO",
-   "t": "2026-11-24T18:48:54Z",
-   "type_code": 79
   },
   "548704000": {
    "name": "EPSON TRADER",
