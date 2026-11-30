@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T18:21:47Z",
+ "generated_utc": "2026-11-30T18:29:35Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -32,9 +32,27 @@
    "heading": 131,
    "t": "2026-11-30T18:21:10Z",
    "nm": 20.0
+  },
+  {
+   "mmsi": "209011000",
+   "name": "AL ANDALUS EXPRESS",
+   "type": "passenger",
+   "type_code": 60,
+   "lat": 28.35098,
+   "lon": -15.84171,
+   "cog": 109.5,
+   "sog": 17.8,
+   "heading": 108,
+   "t": "2026-11-30T18:27:36Z",
+   "nm": 25.2
   }
  ],
  "known": {
+  "209011000": {
+   "name": "AL ANDALUS EXPRESS",
+   "t": "2026-11-30T18:29:35Z",
+   "type_code": 60
+  },
   "265318000": {
    "name": "GUNILLA",
    "t": "2026-11-30T18:21:47Z"
@@ -358,11 +376,6 @@
   "563240300": {
    "name": "NISA NAREE",
    "t": "2026-11-28T05:22:44Z"
-  },
-  "209011000": {
-   "name": "AL ANDALUS EXPRESS",
-   "t": "2026-11-28T05:22:44Z",
-   "type_code": 60
   },
   "210334000": {
    "name": "YUDIN",
