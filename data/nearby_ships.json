@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T08:14:33Z",
+ "generated_utc": "2026-12-01T09:00:56Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "431704520",
+   "name": "CHOKYU MARU NO.7",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14403,
+   "lon": -15.42133,
+   "cog": 331.1,
+   "sog": 0.0,
+   "heading": 5,
+   "t": "2026-12-01T09:00:53Z",
+   "nm": 0.4
+  },
   {
    "mmsi": "432411000",
    "name": "CHOKYU MARU NO.35",
@@ -73,6 +86,19 @@
    "nm": 27.3
   },
   {
+   "mmsi": "310479000",
+   "name": "LNG RIVER NIGER",
+   "type": null,
+   "type_code": null,
+   "lat": 28.57352,
+   "lon": -15.65975,
+   "cog": 40.9,
+   "sog": 12.4,
+   "heading": 39,
+   "t": "2026-12-01T08:58:30Z",
+   "nm": 28.4
+  },
+  {
    "mmsi": "447302000",
    "name": "AL KUWAIT",
    "type": null,
@@ -87,6 +113,15 @@
   }
  ],
  "known": {
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-12-01T09:00:56Z",
+   "type_code": 30
+  },
+  "310479000": {
+   "name": "LNG RIVER NIGER",
+   "t": "2026-12-01T09:00:56Z"
+  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-12-01T08:14:33Z",
@@ -180,11 +215,6 @@
   "265318000": {
    "name": "GUNILLA",
    "t": "2026-12-01T02:52:24Z"
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-12-01T02:52:24Z",
-   "type_code": 30
   },
   "224823000": {
    "name": "BRENAS CARGO",
@@ -2902,11 +2932,6 @@
    "name": "AFYX",
    "type_code": 36,
    "t": "2026-11-22T14:23:44Z"
-  },
-  "368442620": {
-   "name": "LUCKY 13",
-   "t": "2026-11-22T14:23:44Z",
-   "type_code": 37
   }
  }
 }
