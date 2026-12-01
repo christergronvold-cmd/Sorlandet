@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T00:22:52Z",
+ "generated_utc": "2026-12-01T00:26:49Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -19,9 +19,36 @@
    "heading": 353,
    "t": "2026-11-30T23:51:00Z",
    "nm": 8.0
+  },
+  {
+   "mmsi": "311000987",
+   "name": "BOREALIS",
+   "type": "passenger",
+   "type_code": 60,
+   "lat": 28.39472,
+   "lon": -15.84798,
+   "cog": 38.8,
+   "sog": 9.7,
+   "heading": 39,
+   "t": "2026-12-01T00:24:53Z",
+   "nm": 26.9
   }
  ],
  "known": {
+  "311000987": {
+   "name": "BOREALIS",
+   "t": "2026-12-01T00:26:49Z",
+   "type_code": 60
+  },
+  "255803780": {
+   "name": "MSC DARIEN",
+   "type_code": 74,
+   "t": "2026-12-01T00:26:49Z"
+  },
+  "477539900": {
+   "name": "FRONT SIENA",
+   "t": "2026-12-01T00:26:49Z"
+  },
   "225462000": {
    "name": "BENTAYGA CARGO",
    "t": "2026-11-30T23:52:15Z",
@@ -30,11 +57,6 @@
   "249051000": {
    "name": "MARELLA EXPLORER",
    "t": "2026-11-30T23:52:15Z"
-  },
-  "311000987": {
-   "name": "BOREALIS",
-   "t": "2026-11-30T23:52:15Z",
-   "type_code": 60
   },
   "247391900": {
    "name": "COSTA SMERALDA",
@@ -2839,16 +2861,6 @@
    "name": "SORCERESS",
    "t": "2026-11-22T13:51:15Z",
    "type_code": 36
-  },
-  "512222620": {
-   "name": "KORIMAKO 1",
-   "t": "2026-11-22T13:51:15Z",
-   "type_code": 36
-  },
-  "232060897": {
-   "type_code": 36,
-   "t": "2026-11-22T13:51:15Z",
-   "name": "LADY Q"
   }
  }
 }
