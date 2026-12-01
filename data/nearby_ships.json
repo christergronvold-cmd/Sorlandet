@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T13:22:52Z",
+ "generated_utc": "2026-12-01T13:30:40Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "431704520",
+   "name": "CHOKYU MARU NO.7",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14405,
+   "lon": -15.42129,
+   "cog": 222.7,
+   "sog": 0.0,
+   "heading": 4,
+   "t": "2026-12-01T13:28:57Z",
+   "nm": 0.3
+  },
   {
    "mmsi": "249051000",
    "name": "MARELLA EXPLORER",
@@ -21,43 +34,30 @@
    "nm": 0.3
   },
   {
-   "mmsi": "431704520",
-   "name": "CHOKYU MARU NO.7",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.14404,
-   "lon": -15.4213,
-   "cog": 311.2,
-   "sog": 0.0,
-   "heading": 4,
-   "t": "2026-12-01T11:27:57Z",
-   "nm": 0.3
+   "mmsi": "538011842",
+   "name": "GLOBE VEGA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.11141,
+   "lon": -15.37589,
+   "cog": 219.9,
+   "sog": 3.6,
+   "heading": 214,
+   "t": "2026-12-01T13:29:23Z",
+   "nm": 3.4
   },
   {
    "mmsi": "311001096",
    "name": "SANTORINI",
    "type": "other",
    "type_code": 90,
-   "lat": 28.21046,
-   "lon": -15.37098,
-   "cog": 251.2,
-   "sog": 0.0,
-   "heading": 274,
-   "t": "2026-12-01T11:28:15Z",
-   "nm": 4.9
-  },
-  {
-   "mmsi": "255915712",
-   "name": "MIRANDAGREEN",
-   "type": null,
-   "type_code": null,
-   "lat": 28.28606,
-   "lon": -15.64432,
-   "cog": 102.4,
-   "sog": 15.5,
-   "heading": 98,
-   "t": "2026-12-01T11:27:30Z",
-   "nm": 14.3
+   "lat": 28.20988,
+   "lon": -15.36874,
+   "cog": 231.1,
+   "sog": 0.7,
+   "heading": 5,
+   "t": "2026-12-01T13:29:47Z",
+   "nm": 5.0
   },
   {
    "mmsi": "224131000",
@@ -87,6 +87,20 @@
   }
  ],
  "known": {
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-12-01T13:30:40Z",
+   "type_code": 30
+  },
+  "311001096": {
+   "name": "SANTORINI",
+   "t": "2026-12-01T13:30:40Z",
+   "type_code": 90
+  },
+  "538011842": {
+   "name": "GLOBE VEGA",
+   "t": "2026-12-01T13:30:40Z"
+  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-12-01T13:22:52Z",
@@ -123,11 +137,6 @@
    "t": "2026-12-01T12:04:37Z",
    "type_code": 80
   },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-12-01T11:29:37Z",
-   "type_code": 30
-  },
   "224984000": {
    "name": "VOLCAN DE TAIDIA",
    "t": "2026-12-01T11:29:37Z",
@@ -136,11 +145,6 @@
   "255915712": {
    "name": "MIRANDAGREEN",
    "t": "2026-12-01T11:29:37Z"
-  },
-  "311001096": {
-   "name": "SANTORINI",
-   "t": "2026-12-01T11:29:37Z",
-   "type_code": 90
   },
   "225462000": {
    "name": "BENTAYGA CARGO",
@@ -2900,11 +2904,6 @@
    "type_code": 36,
    "t": "2026-11-22T14:23:44Z",
    "name": "PEARLFISHER"
-  },
-  "257830570": {
-   "name": "BLUENOTE",
-   "t": "2026-11-22T14:23:44Z",
-   "type_code": 36
   }
  }
 }
