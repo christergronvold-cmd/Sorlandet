@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T20:31:41Z",
+ "generated_utc": "2026-12-01T20:40:23Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -34,19 +34,6 @@
    "nm": 3.6
   },
   {
-   "mmsi": "311000987",
-   "name": "BOREALIS",
-   "type": "passenger",
-   "type_code": 60,
-   "lat": 28.21531,
-   "lon": -15.39629,
-   "cog": 316.0,
-   "sog": 12.9,
-   "heading": 317,
-   "t": "2026-12-01T18:46:25Z",
-   "nm": 4.5
-  },
-  {
    "mmsi": "308785000",
    "name": "BALMORAL",
    "type": null,
@@ -71,6 +58,19 @@
    "heading": 162,
    "t": "2026-12-01T18:56:29Z",
    "nm": 6.0
+  },
+  {
+   "mmsi": "538010623",
+   "name": "NOBLE  VALIANT",
+   "type": "other",
+   "type_code": 99,
+   "lat": 28.31865,
+   "lon": -15.32255,
+   "cog": 45.8,
+   "sog": 0.1,
+   "heading": 53,
+   "t": "2026-12-01T20:39:26Z",
+   "nm": 11.8
   },
   {
    "mmsi": "224131000",
@@ -112,6 +112,19 @@
    "nm": 21.1
   },
   {
+   "mmsi": "311000987",
+   "name": "BOREALIS",
+   "type": "passenger",
+   "type_code": 60,
+   "lat": 28.54618,
+   "lon": -15.5667,
+   "cog": 338.3,
+   "sog": 11.6,
+   "heading": 339,
+   "t": "2026-12-01T20:38:24Z",
+   "nm": 25.1
+  },
+  {
    "mmsi": "224781000",
    "name": "VOLCAN DE TAGORO",
    "type": "high-speed craft",
@@ -126,6 +139,16 @@
   }
  ],
  "known": {
+  "311000987": {
+   "name": "BOREALIS",
+   "t": "2026-12-01T20:40:23Z",
+   "type_code": 60
+  },
+  "538010623": {
+   "name": "NOBLE  VALIANT",
+   "t": "2026-12-01T20:40:23Z",
+   "type_code": 99
+  },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
    "type_code": 40,
@@ -149,11 +172,6 @@
    "name": "BAHIA CARGO",
    "t": "2026-12-01T19:40:43Z",
    "type_code": 79
-  },
-  "311000987": {
-   "name": "BOREALIS",
-   "t": "2026-12-01T18:56:46Z",
-   "type_code": 60
   },
   "538012843": {
    "name": "ACE ARISTOTELIS",
@@ -1704,11 +1722,6 @@
    "type_code": 36,
    "t": "2026-11-26T06:42:56Z",
    "name": "PADDINGTON"
-  },
-  "538010623": {
-   "name": "NOBLE  VALIANT",
-   "t": "2026-11-26T06:42:56Z",
-   "type_code": 99
   },
   "316034897": {
    "name": "LIBERTE 55",
