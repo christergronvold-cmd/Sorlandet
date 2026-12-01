@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T20:46:53Z",
+ "generated_utc": "2026-12-01T21:28:46Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "431704520",
+   "name": "CHOKYU MARU NO.7",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14408,
+   "lon": -15.4213,
+   "cog": 341.6,
+   "sog": 0.0,
+   "heading": 4,
+   "t": "2026-12-01T21:28:15Z",
+   "nm": 0.4
+  },
   {
    "mmsi": "224787000",
    "name": "BAHIA CARGO",
@@ -34,32 +47,6 @@
    "nm": 3.6
   },
   {
-   "mmsi": "308785000",
-   "name": "BALMORAL",
-   "type": null,
-   "type_code": null,
-   "lat": 28.21598,
-   "lon": -15.34586,
-   "cog": 57.4,
-   "sog": 9.4,
-   "heading": 59,
-   "t": "2026-12-01T18:54:51Z",
-   "nm": 6.0
-  },
-  {
-   "mmsi": "538012843",
-   "name": "ACE ARISTOTELIS",
-   "type": "other",
-   "type_code": 90,
-   "lat": 28.24206,
-   "lon": -15.39893,
-   "cog": 167.1,
-   "sog": 10.1,
-   "heading": 162,
-   "t": "2026-12-01T18:56:29Z",
-   "nm": 6.0
-  },
-  {
    "mmsi": "538010623",
    "name": "NOBLE  VALIANT",
    "type": "other",
@@ -71,6 +58,19 @@
    "heading": 53,
    "t": "2026-12-01T20:39:26Z",
    "nm": 11.8
+  },
+  {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09919,
+   "lon": -15.71191,
+   "cog": 60.7,
+   "sog": 0.0,
+   "heading": 140,
+   "t": "2026-12-01T21:28:19Z",
+   "nm": 15.3
   },
   {
    "mmsi": "224131000",
@@ -112,19 +112,6 @@
    "nm": 25.1
   },
   {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.24623,
-   "lon": -15.94048,
-   "cog": 132.6,
-   "sog": null,
-   "heading": 131,
-   "t": "2026-12-01T20:46:40Z",
-   "nm": 27.8
-  },
-  {
    "mmsi": "224781000",
    "name": "VOLCAN DE TAGORO",
    "type": "high-speed craft",
@@ -141,8 +128,13 @@
  "known": {
   "224388000": {
    "name": "BANADEROS EXPRESS",
-   "t": "2026-12-01T20:46:53Z",
+   "t": "2026-12-01T21:28:46Z",
    "type_code": 40
+  },
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-12-01T21:28:46Z",
+   "type_code": 30
   },
   "311000987": {
    "name": "BOREALIS",
@@ -205,11 +197,6 @@
   "636022800": {
    "name": "JACOB OLDENDORFF",
    "t": "2026-12-01T16:53:44Z"
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-12-01T16:06:53Z",
-   "type_code": 30
   },
   "352005985": {
    "name": "HARENGUS",
