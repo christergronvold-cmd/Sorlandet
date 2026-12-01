@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T12:04:37Z",
+ "generated_utc": "2026-12-01T13:13:46Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "249051000",
+   "name": "MARELLA EXPLORER",
+   "type": "passenger",
+   "type_code": 60,
+   "lat": 28.1408,
+   "lon": -15.42293,
+   "cog": 226.0,
+   "sog": 0.1,
+   "heading": 316,
+   "t": "2026-12-01T13:13:18Z",
+   "nm": 0.3
+  },
   {
    "mmsi": "431704520",
    "name": "CHOKYU MARU NO.7",
@@ -60,19 +73,6 @@
    "nm": 16.2
   },
   {
-   "mmsi": "224984000",
-   "name": "VOLCAN DE TAIDIA",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.30388,
-   "lon": -15.7961,
-   "cog": 288.0,
-   "sog": null,
-   "heading": 292,
-   "t": "2026-12-01T11:08:57Z",
-   "nm": 21.7
-  },
-  {
    "mmsi": "351774000",
    "name": "ISLAS DOS",
    "type": null,
@@ -87,6 +87,23 @@
   }
  ],
  "known": {
+  "538008304": {
+   "name": "UROPHYLLA",
+   "t": "2026-12-01T13:13:46Z"
+  },
+  "249051000": {
+   "name": "MARELLA EXPLORER",
+   "t": "2026-12-01T13:13:46Z",
+   "type_code": 60
+  },
+  "244003479": {
+   "name": "KAVVADIAS",
+   "t": "2026-12-01T13:13:46Z"
+  },
+  "319077300": {
+   "name": "I DYNASTY",
+   "t": "2026-12-01T13:13:46Z"
+  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-12-01T12:04:37Z",
@@ -100,10 +117,6 @@
    "name": "CIELO DI ULSAN",
    "t": "2026-12-01T12:04:37Z",
    "type_code": 80
-  },
-  "538008304": {
-   "name": "UROPHYLLA",
-   "t": "2026-12-01T12:04:37Z"
   },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
@@ -199,11 +212,6 @@
    "name": "JOSEFINA DE LA TORRE",
    "t": "2026-12-01T05:05:58Z",
    "type_code": 70
-  },
-  "249051000": {
-   "name": "MARELLA EXPLORER",
-   "t": "2026-12-01T04:27:00Z",
-   "type_code": 60
   },
   "636023761": {
    "name": "ORION GAUGUIN",
@@ -2897,14 +2905,6 @@
    "name": "BLUENOTE",
    "t": "2026-11-22T14:23:44Z",
    "type_code": 36
-  },
-  "235014000": {
-   "type_code": 36,
-   "t": "2026-11-22T14:23:44Z"
-  },
-  "257473150": {
-   "name": "NORD",
-   "t": "2026-11-22T14:23:44Z"
   }
  }
 }
