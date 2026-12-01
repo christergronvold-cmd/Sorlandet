@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T16:06:53Z",
+ "generated_utc": "2026-12-01T16:53:44Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -34,6 +34,19 @@
    "nm": 0.9
   },
   {
+   "mmsi": "224984000",
+   "name": "VOLCAN DE TAIDIA",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.25541,
+   "lon": -15.58703,
+   "cog": 291.2,
+   "sog": null,
+   "heading": 292,
+   "t": "2026-12-01T16:53:08Z",
+   "nm": 10.8
+  },
+  {
    "mmsi": "224131000",
    "name": "BAJAMAR EXPRESS",
    "type": "high-speed craft",
@@ -45,6 +58,19 @@
    "heading": 138,
    "t": "2026-12-01T15:57:49Z",
    "nm": 15.3
+  },
+  {
+   "mmsi": "636022800",
+   "name": "JACOB OLDENDORFF",
+   "type": null,
+   "type_code": null,
+   "lat": 27.78345,
+   "lon": -15.14595,
+   "cog": 198.1,
+   "sog": 12.4,
+   "heading": 196,
+   "t": "2026-12-01T16:52:09Z",
+   "nm": 26.3
   },
   {
    "mmsi": "238677040",
@@ -61,6 +87,15 @@
   }
  ],
  "known": {
+  "224984000": {
+   "name": "VOLCAN DE TAIDIA",
+   "t": "2026-12-01T16:53:44Z",
+   "type_code": 40
+  },
+  "636022800": {
+   "name": "JACOB OLDENDORFF",
+   "t": "2026-12-01T16:53:44Z"
+  },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
    "t": "2026-12-01T16:06:53Z",
@@ -124,11 +159,6 @@
    "name": "CIELO DI ULSAN",
    "t": "2026-12-01T12:04:37Z",
    "type_code": 80
-  },
-  "224984000": {
-   "name": "VOLCAN DE TAIDIA",
-   "t": "2026-12-01T11:29:37Z",
-   "type_code": 40
   },
   "255915712": {
    "name": "MIRANDAGREEN",
@@ -2872,11 +2902,6 @@
    "name": "KSP",
    "t": "2026-11-22T14:23:44Z",
    "type_code": 36
-  },
-  "228177320": {
-   "type_code": 36,
-   "t": "2026-11-22T14:23:44Z",
-   "name": "PEGASUS"
   }
  }
 }
