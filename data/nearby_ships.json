@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T02:52:24Z",
+ "generated_utc": "2026-12-01T04:27:00Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -47,19 +47,6 @@
    "nm": 5.0
   },
   {
-   "mmsi": "245191000",
-   "name": "EMS TOPAAS",
-   "type": null,
-   "type_code": null,
-   "lat": 28.23533,
-   "lon": -15.37299,
-   "cog": 279.3,
-   "sog": 9.4,
-   "heading": 280,
-   "t": "2026-12-01T02:51:56Z",
-   "nm": 6.1
-  },
-  {
    "mmsi": "265318000",
    "name": "GUNILLA",
    "type": null,
@@ -73,72 +60,81 @@
    "nm": 7.0
   },
   {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09918,
-   "lon": -15.71194,
-   "cog": 286.0,
-   "sog": 0.0,
-   "heading": 142,
-   "t": "2026-12-01T02:14:36Z",
-   "nm": 15.4
-  },
-  {
    "mmsi": "308785000",
    "name": "BALMORAL",
    "type": null,
    "type_code": null,
-   "lat": 28.27207,
-   "lon": -15.8396,
-   "cog": 90.1,
-   "sog": 7.8,
-   "heading": 86,
-   "t": "2026-12-01T02:50:06Z",
-   "nm": 23.1
+   "lat": 28.26069,
+   "lon": -15.60869,
+   "cog": 85.9,
+   "sog": 8.5,
+   "heading": 84,
+   "t": "2026-12-01T04:24:16Z",
+   "nm": 11.9
   },
   {
-   "mmsi": "249051000",
-   "name": "MARELLA EXPLORER",
+   "mmsi": "245191000",
+   "name": "EMS TOPAAS",
    "type": null,
    "type_code": null,
-   "lat": 28.53279,
-   "lon": -15.58021,
-   "cog": 305.2,
-   "sog": 8.5,
-   "heading": 310,
-   "t": "2026-12-01T02:15:49Z",
-   "nm": 24.7
-  },
-  {
-   "mmsi": "311000987",
-   "name": "BOREALIS",
-   "type": "passenger",
-   "type_code": 60,
-   "lat": 28.54471,
-   "lon": -15.54306,
-   "cog": 125.6,
-   "sog": 10.1,
-   "heading": 121,
-   "t": "2026-12-01T02:15:34Z",
-   "nm": 24.8
-  },
-  {
-   "mmsi": "248341000",
-   "name": "JOSEFINA DE LA TORRE",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.33622,
-   "lon": -15.90058,
-   "cog": 115.7,
+   "lat": 28.27423,
+   "lon": -15.64097,
+   "cog": 289.3,
    "sog": 9.0,
-   "heading": 102,
-   "t": "2026-12-01T02:16:19Z",
+   "heading": 290,
+   "t": "2026-12-01T04:24:55Z",
+   "nm": 13.7
+  },
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09917,
+   "lon": -15.71195,
+   "cog": 208.0,
+   "sog": 0.0,
+   "heading": 142,
+   "t": "2026-12-01T04:24:16Z",
+   "nm": 15.4
+  },
+  {
+   "mmsi": "636023761",
+   "name": "ORION GAUGUIN",
+   "type": null,
+   "type_code": null,
+   "lat": 28.53612,
+   "lon": -15.7013,
+   "cog": 38.5,
+   "sog": 17.2,
+   "heading": 37,
+   "t": "2026-12-01T04:25:10Z",
    "nm": 27.6
   }
  ],
  "known": {
+  "245191000": {
+   "name": "EMS TOPAAS",
+   "t": "2026-12-01T04:27:00Z"
+  },
+  "308785000": {
+   "name": "BALMORAL",
+   "t": "2026-12-01T04:27:00Z"
+  },
+  "249051000": {
+   "name": "MARELLA EXPLORER",
+   "t": "2026-12-01T04:27:00Z",
+   "type_code": 60
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-01T04:27:00Z",
+   "type_code": 40
+  },
+  "636023761": {
+   "name": "ORION GAUGUIN",
+   "t": "2026-12-01T04:27:00Z"
+  },
   "311000987": {
    "name": "BOREALIS",
    "t": "2026-12-01T02:52:24Z",
@@ -148,14 +144,6 @@
    "name": "SANTORINI",
    "t": "2026-12-01T02:52:24Z",
    "type_code": 90
-  },
-  "245191000": {
-   "name": "EMS TOPAAS",
-   "t": "2026-12-01T02:52:24Z"
-  },
-  "308785000": {
-   "name": "BALMORAL",
-   "t": "2026-12-01T02:52:24Z"
   },
   "265318000": {
    "name": "GUNILLA",
@@ -170,15 +158,6 @@
    "name": "BRENAS CARGO",
    "t": "2026-12-01T02:52:24Z",
    "type_code": 70
-  },
-  "249051000": {
-   "name": "MARELLA EXPLORER",
-   "t": "2026-12-01T02:17:22Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T02:17:22Z",
-   "type_code": 40
   },
   "248341000": {
    "name": "JOSEFINA DE LA TORRE",
@@ -2959,11 +2938,6 @@
    "name": "BIDASOA",
    "t": "2026-11-22T13:51:15Z",
    "type_code": 36
-  },
-  "232055228": {
-   "name": "LA BAMBA",
-   "t": "2026-11-22T13:51:15Z",
-   "type_code": 37
   }
  }
 }
