@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T02:17:22Z",
+ "generated_utc": "2026-12-01T02:52:24Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,30 +8,69 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "245191000",
-   "name": "EMS TOPAAS",
-   "type": null,
-   "type_code": null,
-   "lat": 28.1773,
-   "lon": -15.34486,
-   "cog": 27.0,
-   "sog": 8.6,
-   "heading": 30,
-   "t": "2026-12-01T02:15:21Z",
-   "nm": 4.7
+   "mmsi": "431704520",
+   "name": "CHOKYU MARU NO.7",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14406,
+   "lon": -15.42126,
+   "cog": 199.8,
+   "sog": 0.0,
+   "heading": 4,
+   "t": "2026-12-01T02:50:15Z",
+   "nm": 0.3
+  },
+  {
+   "mmsi": "224823000",
+   "name": "BRENAS CARGO",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.14653,
+   "lon": -15.41893,
+   "cog": 322.1,
+   "sog": 0.0,
+   "heading": 270,
+   "t": "2026-12-01T02:50:07Z",
+   "nm": 0.4
   },
   {
    "mmsi": "311001096",
    "name": "SANTORINI",
    "type": "other",
    "type_code": 90,
-   "lat": 28.21195,
+   "lat": 28.21199,
    "lon": -15.37022,
-   "cog": 251.8,
+   "cog": 132.1,
    "sog": 0.1,
-   "heading": 4,
-   "t": "2026-12-01T02:14:37Z",
+   "heading": 5,
+   "t": "2026-12-01T02:51:36Z",
    "nm": 5.0
+  },
+  {
+   "mmsi": "245191000",
+   "name": "EMS TOPAAS",
+   "type": null,
+   "type_code": null,
+   "lat": 28.23533,
+   "lon": -15.37299,
+   "cog": 279.3,
+   "sog": 9.4,
+   "heading": 280,
+   "t": "2026-12-01T02:51:56Z",
+   "nm": 6.1
+  },
+  {
+   "mmsi": "265318000",
+   "name": "GUNILLA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.25168,
+   "lon": -15.4798,
+   "cog": 92.8,
+   "sog": 2.3,
+   "heading": 86,
+   "t": "2026-12-01T02:52:05Z",
+   "nm": 7.0
   },
   {
    "mmsi": "224131000",
@@ -45,6 +84,19 @@
    "heading": 142,
    "t": "2026-12-01T02:14:36Z",
    "nm": 15.4
+  },
+  {
+   "mmsi": "308785000",
+   "name": "BALMORAL",
+   "type": null,
+   "type_code": null,
+   "lat": 28.27207,
+   "lon": -15.8396,
+   "cog": 90.1,
+   "sog": 7.8,
+   "heading": 86,
+   "t": "2026-12-01T02:50:06Z",
+   "nm": 23.1
   },
   {
    "mmsi": "249051000",
@@ -73,19 +125,6 @@
    "nm": 24.8
   },
   {
-   "mmsi": "308785000",
-   "name": "BALMORAL",
-   "type": null,
-   "type_code": null,
-   "lat": 28.27245,
-   "lon": -15.92227,
-   "cog": 91.2,
-   "sog": 7.2,
-   "heading": 86,
-   "t": "2026-12-01T02:15:27Z",
-   "nm": 27.3
-  },
-  {
    "mmsi": "248341000",
    "name": "JOSEFINA DE LA TORRE",
    "type": "cargo",
@@ -100,6 +139,38 @@
   }
  ],
  "known": {
+  "311000987": {
+   "name": "BOREALIS",
+   "t": "2026-12-01T02:52:24Z",
+   "type_code": 60
+  },
+  "311001096": {
+   "name": "SANTORINI",
+   "t": "2026-12-01T02:52:24Z",
+   "type_code": 90
+  },
+  "245191000": {
+   "name": "EMS TOPAAS",
+   "t": "2026-12-01T02:52:24Z"
+  },
+  "308785000": {
+   "name": "BALMORAL",
+   "t": "2026-12-01T02:52:24Z"
+  },
+  "265318000": {
+   "name": "GUNILLA",
+   "t": "2026-12-01T02:52:24Z"
+  },
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-12-01T02:52:24Z",
+   "type_code": 30
+  },
+  "224823000": {
+   "name": "BRENAS CARGO",
+   "t": "2026-12-01T02:52:24Z",
+   "type_code": 70
+  },
   "249051000": {
    "name": "MARELLA EXPLORER",
    "t": "2026-12-01T02:17:22Z"
@@ -109,28 +180,10 @@
    "t": "2026-12-01T02:17:22Z",
    "type_code": 40
   },
-  "311000987": {
-   "name": "BOREALIS",
-   "t": "2026-12-01T02:17:22Z",
-   "type_code": 60
-  },
-  "311001096": {
-   "name": "SANTORINI",
-   "t": "2026-12-01T02:17:22Z",
-   "type_code": 90
-  },
   "248341000": {
    "name": "JOSEFINA DE LA TORRE",
    "t": "2026-12-01T02:17:22Z",
    "type_code": 70
-  },
-  "245191000": {
-   "name": "EMS TOPAAS",
-   "t": "2026-12-01T02:17:22Z"
-  },
-  "308785000": {
-   "name": "BALMORAL",
-   "t": "2026-12-01T02:17:22Z"
   },
   "477539900": {
    "name": "FRONT SIENA",
@@ -156,10 +209,6 @@
    "name": "COSTA SMERALDA",
    "t": "2026-11-30T23:52:15Z",
    "type_code": 60
-  },
-  "265318000": {
-   "name": "GUNILLA",
-   "t": "2026-11-30T20:18:24Z"
   },
   "224984000": {
    "name": "VOLCAN DE TAIDIA",
@@ -215,11 +264,6 @@
   "224119990": {
    "name": "SARDI",
    "t": "2026-11-30T15:47:52Z"
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-11-30T15:40:04Z",
-   "type_code": 30
   },
   "209345000": {
    "name": "CONTSHIP NEW",
@@ -343,11 +387,6 @@
    "name": "ELLIREA",
    "type_code": 70,
    "t": "2026-11-29T12:45:21Z"
-  },
-  "224823000": {
-   "name": "BRENAS CARGO",
-   "t": "2026-11-29T12:07:41Z",
-   "type_code": 70
   },
   "563048400": {
    "name": "ONE OLYMPUS",
