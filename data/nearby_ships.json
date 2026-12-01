@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T11:29:37Z",
+ "generated_utc": "2026-12-01T12:04:37Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -47,6 +47,19 @@
    "nm": 14.3
   },
   {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.10469,
+   "lon": -15.72979,
+   "cog": 308.7,
+   "sog": null,
+   "heading": 310,
+   "t": "2026-12-01T12:03:15Z",
+   "nm": 16.2
+  },
+  {
    "mmsi": "224984000",
    "name": "VOLCAN DE TAIDIA",
    "type": "high-speed craft",
@@ -58,9 +71,40 @@
    "heading": 292,
    "t": "2026-12-01T11:08:57Z",
    "nm": 21.7
+  },
+  {
+   "mmsi": "351774000",
+   "name": "ISLAS DOS",
+   "type": null,
+   "type_code": null,
+   "lat": 27.72917,
+   "lon": -15.68468,
+   "cog": 318.4,
+   "sog": 0.1,
+   "heading": 7,
+   "t": "2026-12-01T12:03:07Z",
+   "nm": 28.5
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-01T12:04:37Z",
+   "type_code": 40
+  },
+  "351774000": {
+   "name": "ISLAS DOS",
+   "t": "2026-12-01T12:04:37Z"
+  },
+  "256902000": {
+   "name": "CIELO DI ULSAN",
+   "t": "2026-12-01T12:04:37Z",
+   "type_code": 80
+  },
+  "538008304": {
+   "name": "UROPHYLLA",
+   "t": "2026-12-01T12:04:37Z"
+  },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
    "t": "2026-12-01T11:29:37Z",
@@ -88,11 +132,6 @@
   "225344000": {
    "name": "BETANCURIA EXPRESS",
    "t": "2026-12-01T09:23:04Z",
-   "type_code": 40
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T09:17:49Z",
    "type_code": 40
   },
   "310479000": {
@@ -154,10 +193,6 @@
   },
   "538007530": {
    "name": "ASIAN FRONTIER",
-   "t": "2026-12-01T05:40:59Z"
-  },
-  "351774000": {
-   "name": "ISLAS DOS",
    "t": "2026-12-01T05:40:59Z"
   },
   "248341000": {
@@ -580,11 +615,6 @@
    "name": "DOKINHA",
    "t": "2026-11-27T08:14:09Z",
    "type_code": 37
-  },
-  "256902000": {
-   "name": "CIELO DI ULSAN",
-   "t": "2026-11-27T08:14:09Z",
-   "type_code": 80
   },
   "538012500": {
    "name": "STAITHES",
@@ -2874,10 +2904,6 @@
   },
   "257473150": {
    "name": "NORD",
-   "t": "2026-11-22T14:23:44Z"
-  },
-  "538003972": {
-   "name": "JAY",
    "t": "2026-11-22T14:23:44Z"
   }
  }
