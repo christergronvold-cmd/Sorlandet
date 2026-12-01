@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T15:58:07Z",
+ "generated_utc": "2026-12-01T16:06:53Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -12,13 +12,26 @@
    "name": "CHOKYU MARU NO.7",
    "type": "fishing",
    "type_code": 30,
-   "lat": 28.14405,
-   "lon": -15.42129,
-   "cog": 189.6,
+   "lat": 28.14411,
+   "lon": -15.42128,
+   "cog": 176.6,
    "sog": 0.0,
    "heading": 4,
-   "t": "2026-12-01T15:57:15Z",
+   "t": "2026-12-01T16:04:17Z",
    "nm": 0.3
+  },
+  {
+   "mmsi": "352005985",
+   "name": "HARENGUS",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.15226,
+   "lon": -15.41208,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": 180,
+   "t": "2026-12-01T16:06:17Z",
+   "nm": 0.9
   },
   {
    "mmsi": "224131000",
@@ -50,8 +63,13 @@
  "known": {
   "431704520": {
    "name": "CHOKYU MARU NO.7",
-   "t": "2026-12-01T15:58:07Z",
+   "t": "2026-12-01T16:06:53Z",
    "type_code": 30
+  },
+  "352005985": {
+   "name": "HARENGUS",
+   "t": "2026-12-01T16:06:53Z",
+   "type_code": 79
   },
   "319077300": {
    "name": "I DYNASTY",
@@ -556,11 +574,6 @@
   "538009112": {
    "name": "SUPER NOVA",
    "t": "2026-11-27T17:25:02Z"
-  },
-  "352005985": {
-   "name": "HARENGUS",
-   "t": "2026-11-27T16:50:04Z",
-   "type_code": 79
   },
   "224836000": {
    "name": "VOLCAN DE TIRAJANA",
