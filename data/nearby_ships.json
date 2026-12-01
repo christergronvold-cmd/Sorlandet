@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T09:17:49Z",
+ "generated_utc": "2026-12-01T09:23:04Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -51,12 +51,12 @@
    "name": "SANTORINI",
    "type": "other",
    "type_code": 90,
-   "lat": 28.21149,
-   "lon": -15.36989,
-   "cog": 147.1,
-   "sog": 0.2,
-   "heading": 5,
-   "t": "2026-12-01T09:10:06Z",
+   "lat": 28.21121,
+   "lon": -15.36972,
+   "cog": 109.0,
+   "sog": 0.0,
+   "heading": 4,
+   "t": "2026-12-01T09:20:46Z",
    "nm": 5.0
   },
   {
@@ -64,13 +64,26 @@
    "name": "BENTAYGA CARGO",
    "type": "cargo",
    "type_code": 79,
-   "lat": 28.27735,
-   "lon": -15.62875,
-   "cog": 109.9,
-   "sog": 18.3,
+   "lat": 28.26894,
+   "lon": -15.60288,
+   "cog": 109.6,
+   "sog": 18.2,
    "heading": 108,
-   "t": "2026-12-01T09:16:59Z",
-   "nm": 13.2
+   "t": "2026-12-01T09:21:46Z",
+   "nm": 11.9
+  },
+  {
+   "mmsi": "225344000",
+   "name": "BETANCURIA EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.10191,
+   "lon": -15.19675,
+   "cog": 280.9,
+   "sog": null,
+   "heading": 281,
+   "t": "2026-12-01T09:22:19Z",
+   "nm": 12.5
   },
   {
    "mmsi": "224131000",
@@ -152,20 +165,25 @@
   }
  ],
  "known": {
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T09:17:49Z",
-   "type_code": 40
-  },
   "225462000": {
    "name": "BENTAYGA CARGO",
-   "t": "2026-12-01T09:17:49Z",
+   "t": "2026-12-01T09:23:04Z",
    "type_code": 79
   },
   "311001096": {
    "name": "SANTORINI",
-   "t": "2026-12-01T09:12:34Z",
+   "t": "2026-12-01T09:23:04Z",
    "type_code": 90
+  },
+  "225344000": {
+   "name": "BETANCURIA EXPRESS",
+   "t": "2026-12-01T09:23:04Z",
+   "type_code": 40
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-01T09:17:49Z",
+   "type_code": 40
   },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
@@ -1723,11 +1741,6 @@
    "name": "TI FLOT II",
    "t": "2026-11-26T06:38:58Z",
    "type_code": 36
-  },
-  "225344000": {
-   "name": "BETANCURIA EXPRESS",
-   "t": "2026-11-26T06:38:58Z",
-   "type_code": 40
   },
   "224440540": {
    "name": "KANDINSKE",
