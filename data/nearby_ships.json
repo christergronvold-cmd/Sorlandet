@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T09:12:34Z",
+ "generated_utc": "2026-12-01T09:17:49Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -60,17 +60,30 @@
    "nm": 5.0
   },
   {
+   "mmsi": "225462000",
+   "name": "BENTAYGA CARGO",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.27735,
+   "lon": -15.62875,
+   "cog": 109.9,
+   "sog": 18.3,
+   "heading": 108,
+   "t": "2026-12-01T09:16:59Z",
+   "nm": 13.2
+  },
+  {
    "mmsi": "224131000",
    "name": "BAJAMAR EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.12193,
-   "lon": -15.75435,
-   "cog": 128.3,
+   "lat": 28.10069,
+   "lon": -15.7226,
+   "cog": 138.2,
    "sog": null,
-   "heading": 126,
-   "t": "2026-12-01T09:11:42Z",
-   "nm": 17.4
+   "heading": 137,
+   "t": "2026-12-01T09:15:54Z",
+   "nm": 15.9
   },
   {
    "mmsi": "224781000",
@@ -141,8 +154,13 @@
  "known": {
   "224131000": {
    "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T09:12:34Z",
+   "t": "2026-12-01T09:17:49Z",
    "type_code": 40
+  },
+  "225462000": {
+   "name": "BENTAYGA CARGO",
+   "t": "2026-12-01T09:17:49Z",
+   "type_code": 79
   },
   "311001096": {
    "name": "SANTORINI",
@@ -261,11 +279,6 @@
    "name": "MSC DARIEN",
    "type_code": 74,
    "t": "2026-12-01T00:26:49Z"
-  },
-  "225462000": {
-   "name": "BENTAYGA CARGO",
-   "t": "2026-11-30T23:52:15Z",
-   "type_code": 79
   },
   "247391900": {
    "name": "COSTA SMERALDA",
