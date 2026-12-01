@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T07:36:57Z",
+ "generated_utc": "2026-12-01T08:14:33Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "432411000",
+   "name": "CHOKYU MARU NO.35",
+   "type": null,
+   "type_code": null,
+   "lat": 28.13875,
+   "lon": -15.41747,
+   "cog": 125.9,
+   "sog": 0.0,
+   "heading": 359,
+   "t": "2026-12-01T08:13:09Z",
+   "nm": 0.7
+  },
   {
    "mmsi": "255805838",
    "name": "DREAM",
@@ -21,95 +34,43 @@
    "nm": 4.6
   },
   {
-   "mmsi": "308785000",
-   "name": "BALMORAL",
-   "type": null,
-   "type_code": null,
-   "lat": 28.25215,
-   "lon": -15.41024,
-   "cog": 114.3,
-   "sog": 7.8,
-   "heading": 115,
-   "t": "2026-12-01T05:44:09Z",
-   "nm": 6.4
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.30131,
+   "lon": -15.75394,
+   "cog": 280.5,
+   "sog": null,
+   "heading": 281,
+   "t": "2026-12-01T08:12:46Z",
+   "nm": 19.6
   },
   {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.09918,
-   "lon": -15.71192,
-   "cog": 67.6,
-   "sog": 0.0,
-   "heading": 140,
-   "t": "2026-12-01T07:35:17Z",
-   "nm": 15.3
+   "lat": 28.15755,
+   "lon": -15.80466,
+   "cog": 314.5,
+   "sog": null,
+   "heading": 316,
+   "t": "2026-12-01T08:13:23Z",
+   "nm": 20.0
   },
   {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09917,
-   "lon": -15.71195,
-   "cog": 69.8,
-   "sog": 0.0,
-   "heading": 141,
-   "t": "2026-12-01T05:49:55Z",
-   "nm": 15.3
-  },
-  {
-   "mmsi": "538007530",
-   "name": "ASIAN FRONTIER",
+   "mmsi": "538010266",
+   "name": "FJ IRIS",
    "type": null,
    "type_code": null,
-   "lat": 27.87553,
-   "lon": -15.2582,
-   "cog": 356.0,
-   "sog": 11.8,
-   "heading": 356,
-   "t": "2026-12-01T05:38:13Z",
-   "nm": 18.6
-  },
-  {
-   "mmsi": "236719000",
-   "name": "SELENE ROUGE",
-   "type": null,
-   "type_code": null,
-   "lat": 28.45057,
-   "lon": -15.1578,
-   "cog": 213.9,
-   "sog": 5.7,
-   "heading": 211,
-   "t": "2026-12-01T05:50:20Z",
-   "nm": 23.2
-  },
-  {
-   "mmsi": "351774000",
-   "name": "ISLAS DOS",
-   "type": null,
-   "type_code": null,
-   "lat": 27.70513,
-   "lon": -15.56229,
-   "cog": 261.2,
-   "sog": 11.2,
-   "heading": 260,
-   "t": "2026-12-01T05:38:47Z",
-   "nm": 27.4
-  },
-  {
-   "mmsi": "245191000",
-   "name": "EMS TOPAAS",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.34997,
-   "lon": -15.89334,
-   "cog": 300.4,
-   "sog": 9.0,
-   "heading": 302,
-   "t": "2026-12-01T05:58:29Z",
-   "nm": 27.5
+   "lat": 28.49137,
+   "lon": -15.76456,
+   "cog": 42.9,
+   "sog": 11.7,
+   "heading": 41,
+   "t": "2026-12-01T08:12:59Z",
+   "nm": 27.3
   },
   {
    "mmsi": "447302000",
@@ -126,19 +87,32 @@
   }
  ],
  "known": {
-  "255805838": {
-   "name": "DREAM",
-   "t": "2026-12-01T07:36:57Z",
-   "type_code": 70
-  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
-   "t": "2026-12-01T07:36:57Z",
+   "t": "2026-12-01T08:14:33Z",
    "type_code": 40
   },
   "256528000": {
    "name": "SAGITTA",
-   "t": "2026-12-01T07:36:57Z"
+   "t": "2026-12-01T08:14:33Z"
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-01T08:14:33Z"
+  },
+  "432411000": {
+   "name": "CHOKYU MARU NO.35",
+   "t": "2026-12-01T08:14:33Z"
+  },
+  "538010266": {
+   "name": "FJ IRIS",
+   "t": "2026-12-01T08:14:33Z"
+  },
+  "255805838": {
+   "name": "DREAM",
+   "t": "2026-12-01T07:36:57Z",
+   "type_code": 70
   },
   "447302000": {
    "name": "AL KUWAIT",
@@ -276,11 +250,6 @@
   },
   "374515000": {
    "name": "DAIWAN JUSTICE",
-   "t": "2026-11-30T16:30:42Z"
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
    "t": "2026-11-30T16:30:42Z"
   },
   "224119990": {
@@ -434,10 +403,6 @@
   "538012009": {
    "name": "WONDER MAIA",
    "t": "2026-11-29T04:29:54Z"
-  },
-  "432411000": {
-   "name": "CHOKYU MARU NO.35",
-   "t": "2026-11-29T03:05:59Z"
   },
   "319287700": {
    "name": "DOUBLE HAPPINESS",
@@ -2942,11 +2907,6 @@
    "name": "LUCKY 13",
    "t": "2026-11-22T14:23:44Z",
    "type_code": 37
-  },
-  "316004345": {
-   "name": "45NORTH",
-   "t": "2026-11-22T14:23:44Z",
-   "type_code": 36
   }
  }
 }
