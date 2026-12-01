@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T18:02:33Z",
+ "generated_utc": "2026-12-01T18:47:43Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,30 +8,30 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "431704520",
-   "name": "CHOKYU MARU NO.7",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.14411,
-   "lon": -15.42128,
-   "cog": 176.6,
-   "sog": 0.0,
-   "heading": 4,
-   "t": "2026-12-01T16:04:17Z",
-   "nm": 0.3
+   "mmsi": "311000987",
+   "name": "BOREALIS",
+   "type": "passenger",
+   "type_code": 60,
+   "lat": 28.21531,
+   "lon": -15.39629,
+   "cog": 316.0,
+   "sog": 12.9,
+   "heading": 317,
+   "t": "2026-12-01T18:46:25Z",
+   "nm": 4.5
   },
   {
-   "mmsi": "352005985",
-   "name": "HARENGUS",
-   "type": "cargo",
-   "type_code": 79,
-   "lat": 28.15226,
-   "lon": -15.41208,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": 180,
-   "t": "2026-12-01T16:06:17Z",
-   "nm": 0.9
+   "mmsi": "538012843",
+   "name": "ACE ARISTOTELIS",
+   "type": "other",
+   "type_code": 90,
+   "lat": 28.27509,
+   "lon": -15.40691,
+   "cog": 167.7,
+   "sog": 10.3,
+   "heading": 164,
+   "t": "2026-12-01T18:44:37Z",
+   "nm": 7.9
   },
   {
    "mmsi": "224984000",
@@ -58,6 +58,32 @@
    "heading": 302,
    "t": "2026-12-01T18:01:27Z",
    "nm": 15.6
+  },
+  {
+   "mmsi": "209011000",
+   "name": "AL ANDALUS EXPRESS",
+   "type": "passenger",
+   "type_code": 60,
+   "lat": 28.32644,
+   "lon": -15.77092,
+   "cog": 109.0,
+   "sog": 17.1,
+   "heading": 107,
+   "t": "2026-12-01T18:45:13Z",
+   "nm": 21.2
+  },
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.23674,
+   "lon": -15.89931,
+   "cog": 130.7,
+   "sog": null,
+   "heading": 129,
+   "t": "2026-12-01T18:46:19Z",
+   "nm": 25.6
   },
   {
    "mmsi": "636022800",
@@ -87,6 +113,26 @@
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-01T18:47:43Z",
+   "type_code": 40
+  },
+  "209011000": {
+   "name": "AL ANDALUS EXPRESS",
+   "t": "2026-12-01T18:47:43Z",
+   "type_code": 60
+  },
+  "311000987": {
+   "name": "BOREALIS",
+   "t": "2026-12-01T18:47:43Z",
+   "type_code": 60
+  },
+  "538012843": {
+   "name": "ACE ARISTOTELIS",
+   "t": "2026-12-01T18:47:43Z",
+   "type_code": 90
+  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-12-01T18:02:33Z",
@@ -119,11 +165,6 @@
   "319077300": {
    "name": "I DYNASTY",
    "t": "2026-12-01T15:58:07Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T15:58:07Z",
-   "type_code": 40
   },
   "238677040": {
    "name": "GELI",
@@ -214,11 +255,6 @@
    "t": "2026-12-01T05:58:41Z",
    "type_code": 70
   },
-  "209011000": {
-   "name": "AL ANDALUS EXPRESS",
-   "t": "2026-12-01T05:50:40Z",
-   "type_code": 60
-  },
   "236719000": {
    "name": "SELENE ROUGE",
    "t": "2026-12-01T05:50:40Z"
@@ -243,11 +279,6 @@
   "636023761": {
    "name": "ORION GAUGUIN",
    "t": "2026-12-01T04:27:00Z"
-  },
-  "311000987": {
-   "name": "BOREALIS",
-   "t": "2026-12-01T02:52:24Z",
-   "type_code": 60
   },
   "265318000": {
    "name": "GUNILLA",
@@ -805,11 +836,6 @@
    "name": "ATLANTIC WHALE",
    "t": "2026-11-26T12:11:53Z",
    "type_code": 30
-  },
-  "538012843": {
-   "name": "ACE ARISTOTELIS",
-   "t": "2026-11-26T11:39:22Z",
-   "type_code": 90
   },
   "636018365": {
    "name": "NESTOR I",
