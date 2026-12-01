@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T22:12:45Z",
+ "generated_utc": "2026-12-01T22:18:00Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -12,12 +12,12 @@
    "name": "CHOKYU MARU NO.7",
    "type": "fishing",
    "type_code": 30,
-   "lat": 28.14408,
-   "lon": -15.4213,
-   "cog": 341.6,
+   "lat": 28.14406,
+   "lon": -15.42126,
+   "cog": 353.1,
    "sog": 0.0,
    "heading": 4,
-   "t": "2026-12-01T21:28:15Z",
+   "t": "2026-12-01T22:16:54Z",
    "nm": 0.4
   },
   {
@@ -86,6 +86,19 @@
    "nm": 25.1
   },
   {
+   "mmsi": "538006053",
+   "name": "ARDMORE DAUNTLESS",
+   "type": null,
+   "type_code": null,
+   "lat": 28.38795,
+   "lon": -15.87092,
+   "cog": 42.5,
+   "sog": 13.5,
+   "heading": 43,
+   "t": "2026-12-01T22:15:45Z",
+   "nm": 27.6
+  },
+  {
    "mmsi": "224781000",
    "name": "VOLCAN DE TAGORO",
    "type": "high-speed craft",
@@ -100,6 +113,15 @@
   }
  ],
  "known": {
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-12-01T22:18:00Z",
+   "type_code": 30
+  },
+  "538006053": {
+   "name": "ARDMORE DAUNTLESS",
+   "t": "2026-12-01T22:18:00Z"
+  },
   "255916271": {
    "name": "MSC SALINA III",
    "t": "2026-12-01T22:12:45Z",
@@ -109,11 +131,6 @@
    "name": "BANADEROS EXPRESS",
    "t": "2026-12-01T21:28:46Z",
    "type_code": 40
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-12-01T21:28:46Z",
-   "type_code": 30
   },
   "311000987": {
    "name": "BOREALIS",
@@ -445,10 +462,6 @@
   "538006745": {
    "name": "SILVER ETREMA",
    "t": "2026-11-29T17:14:38Z"
-  },
-  "538006053": {
-   "name": "ARDMORE DAUNTLESS",
-   "t": "2026-11-29T15:38:42Z"
   },
   "212859000": {
    "name": "MERCEDES PINTO",
