@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T00:26:49Z",
+ "generated_utc": "2026-12-01T00:34:36Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -12,13 +12,26 @@
    "name": "MARELLA EXPLORER",
    "type": null,
    "type_code": null,
-   "lat": 28.26162,
-   "lon": -15.3546,
-   "cog": 347.4,
-   "sog": 8.3,
-   "heading": 353,
-   "t": "2026-11-30T23:51:00Z",
-   "nm": 8.0
+   "lat": 28.36156,
+   "lon": -15.3738,
+   "cog": 350.4,
+   "sog": 8.8,
+   "heading": 355,
+   "t": "2026-12-01T00:32:46Z",
+   "nm": 13.3
+  },
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09918,
+   "lon": -15.71195,
+   "cog": 205.7,
+   "sog": 0.0,
+   "heading": 142,
+   "t": "2026-12-01T00:31:36Z",
+   "nm": 15.4
   },
   {
    "mmsi": "311000987",
@@ -35,6 +48,25 @@
   }
  ],
  "known": {
+  "477539900": {
+   "name": "FRONT SIENA",
+   "t": "2026-12-01T00:34:36Z",
+   "type_code": 80
+  },
+  "249051000": {
+   "name": "MARELLA EXPLORER",
+   "t": "2026-12-01T00:34:36Z"
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-01T00:34:36Z",
+   "type_code": 40
+  },
+  "319113500": {
+   "name": "SWAN ATLANTIC",
+   "type_code": 80,
+   "t": "2026-12-01T00:34:36Z"
+  },
   "311000987": {
    "name": "BOREALIS",
    "t": "2026-12-01T00:26:49Z",
@@ -45,28 +77,15 @@
    "type_code": 74,
    "t": "2026-12-01T00:26:49Z"
   },
-  "477539900": {
-   "name": "FRONT SIENA",
-   "t": "2026-12-01T00:26:49Z"
-  },
   "225462000": {
    "name": "BENTAYGA CARGO",
    "t": "2026-11-30T23:52:15Z",
    "type_code": 79
   },
-  "249051000": {
-   "name": "MARELLA EXPLORER",
-   "t": "2026-11-30T23:52:15Z"
-  },
   "247391900": {
    "name": "COSTA SMERALDA",
    "t": "2026-11-30T23:52:15Z",
    "type_code": 60
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-11-30T21:05:49Z",
-   "type_code": 40
   },
   "265318000": {
    "name": "GUNILLA",
@@ -2854,11 +2873,6 @@
   },
   "368398270": {
    "name": "SV ABILITY",
-   "t": "2026-11-22T13:51:15Z",
-   "type_code": 36
-  },
-  "538071210": {
-   "name": "SORCERESS",
    "t": "2026-11-22T13:51:15Z",
    "type_code": 36
   }
