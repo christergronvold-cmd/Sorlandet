@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T18:47:43Z",
+ "generated_utc": "2026-12-01T18:56:46Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -21,30 +21,43 @@
    "nm": 4.5
   },
   {
+   "mmsi": "308785000",
+   "name": "BALMORAL",
+   "type": null,
+   "type_code": null,
+   "lat": 28.21598,
+   "lon": -15.34586,
+   "cog": 57.4,
+   "sog": 9.4,
+   "heading": 59,
+   "t": "2026-12-01T18:54:51Z",
+   "nm": 6.0
+  },
+  {
    "mmsi": "538012843",
    "name": "ACE ARISTOTELIS",
    "type": "other",
    "type_code": 90,
-   "lat": 28.27509,
-   "lon": -15.40691,
-   "cog": 167.7,
-   "sog": 10.3,
-   "heading": 164,
-   "t": "2026-12-01T18:44:37Z",
-   "nm": 7.9
+   "lat": 28.24206,
+   "lon": -15.39893,
+   "cog": 167.1,
+   "sog": 10.1,
+   "heading": 162,
+   "t": "2026-12-01T18:56:29Z",
+   "nm": 6.0
   },
   {
-   "mmsi": "224984000",
-   "name": "VOLCAN DE TAIDIA",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.25541,
-   "lon": -15.58703,
-   "cog": 291.2,
-   "sog": null,
-   "heading": 292,
-   "t": "2026-12-01T16:53:08Z",
-   "nm": 10.8
+   "mmsi": "255805843",
+   "name": "PANDA 002",
+   "type": null,
+   "type_code": null,
+   "lat": 28.27714,
+   "lon": -15.27115,
+   "cog": 184.4,
+   "sog": 13.4,
+   "heading": 179,
+   "t": "2026-12-01T18:54:30Z",
+   "nm": 11.4
   },
   {
    "mmsi": "224388000",
@@ -86,19 +99,6 @@
    "nm": 25.6
   },
   {
-   "mmsi": "636022800",
-   "name": "JACOB OLDENDORFF",
-   "type": null,
-   "type_code": null,
-   "lat": 27.78345,
-   "lon": -15.14595,
-   "cog": 198.1,
-   "sog": 12.4,
-   "heading": 196,
-   "t": "2026-12-01T16:52:09Z",
-   "nm": 26.3
-  },
-  {
    "mmsi": "209987000",
    "name": "KARPATHOS",
    "type": "tanker",
@@ -113,6 +113,24 @@
   }
  ],
  "known": {
+  "311000987": {
+   "name": "BOREALIS",
+   "t": "2026-12-01T18:56:46Z",
+   "type_code": 60
+  },
+  "538012843": {
+   "name": "ACE ARISTOTELIS",
+   "t": "2026-12-01T18:56:46Z",
+   "type_code": 90
+  },
+  "308785000": {
+   "name": "BALMORAL",
+   "t": "2026-12-01T18:56:46Z"
+  },
+  "255805843": {
+   "name": "PANDA 002",
+   "t": "2026-12-01T18:56:46Z"
+  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-12-01T18:47:43Z",
@@ -122,16 +140,6 @@
    "name": "AL ANDALUS EXPRESS",
    "t": "2026-12-01T18:47:43Z",
    "type_code": 60
-  },
-  "311000987": {
-   "name": "BOREALIS",
-   "t": "2026-12-01T18:47:43Z",
-   "type_code": 60
-  },
-  "538012843": {
-   "name": "ACE ARISTOTELIS",
-   "t": "2026-12-01T18:47:43Z",
-   "type_code": 90
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
@@ -258,10 +266,6 @@
   "236719000": {
    "name": "SELENE ROUGE",
    "t": "2026-12-01T05:50:40Z"
-  },
-  "308785000": {
-   "name": "BALMORAL",
-   "t": "2026-12-01T05:44:56Z"
   },
   "636021967": {
    "name": "GENCO LONDON",
@@ -2923,11 +2927,6 @@
    "type_code": 36,
    "t": "2026-11-22T14:23:44Z",
    "name": "BOBSING"
-  },
-  "238074000": {
-   "name": "KSP",
-   "t": "2026-11-22T14:23:44Z",
-   "type_code": 36
   }
  }
 }
