@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-01T22:21:57Z",
+ "generated_utc": "2026-12-01T22:59:50Z",
  "source": "aisstream.io",
  "centre": [
-  28.146,
-  -15.4277
+  28.145,
+  -15.4267
  ],
  "radius_nm": 30.0,
  "ships": [
@@ -18,7 +18,7 @@
    "sog": 0.0,
    "heading": 4,
    "t": "2026-12-01T22:16:54Z",
-   "nm": 0.4
+   "nm": 0.3
   },
   {
    "mmsi": "224271630",
@@ -31,7 +31,7 @@
    "sog": 3.4,
    "heading": 352,
    "t": "2026-12-01T22:20:54Z",
-   "nm": 1.2
+   "nm": 1.1
   },
   {
    "mmsi": "224787000",
@@ -44,46 +44,7 @@
    "sog": 19.1,
    "heading": 2,
    "t": "2026-12-01T22:20:15Z",
-   "nm": 2.3
-  },
-  {
-   "mmsi": "255805843",
-   "name": "PANDA 002",
-   "type": null,
-   "type_code": null,
-   "lat": 28.11787,
-   "lon": -15.368,
-   "cog": 283.8,
-   "sog": 0.8,
-   "heading": 337,
-   "t": "2026-12-01T20:29:33Z",
-   "nm": 3.6
-  },
-  {
-   "mmsi": "538010623",
-   "name": "NOBLE  VALIANT",
-   "type": "other",
-   "type_code": 99,
-   "lat": 28.31865,
-   "lon": -15.32255,
-   "cog": 45.8,
-   "sog": 0.1,
-   "heading": 53,
-   "t": "2026-12-01T20:39:26Z",
-   "nm": 11.8
-  },
-  {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09919,
-   "lon": -15.71191,
-   "cog": 60.7,
-   "sog": 0.0,
-   "heading": 140,
-   "t": "2026-12-01T21:28:19Z",
-   "nm": 15.3
+   "nm": 2.2
   },
   {
    "mmsi": "255916271",
@@ -96,49 +57,45 @@
    "sog": 3.0,
    "heading": 324,
    "t": "2026-12-01T22:11:05Z",
-   "nm": 15.4
+   "nm": 15.3
   },
   {
-   "mmsi": "311000987",
-   "name": "BOREALIS",
-   "type": "passenger",
-   "type_code": 60,
-   "lat": 28.54618,
-   "lon": -15.5667,
-   "cog": 338.3,
-   "sog": 11.6,
-   "heading": 339,
-   "t": "2026-12-01T20:38:24Z",
-   "nm": 25.1
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09919,
+   "lon": -15.71191,
+   "cog": 60.7,
+   "sog": 0.0,
+   "heading": 140,
+   "t": "2026-12-01T21:28:19Z",
+   "nm": 15.4
   },
   {
    "mmsi": "538006053",
    "name": "ARDMORE DAUNTLESS",
    "type": null,
    "type_code": null,
-   "lat": 28.38795,
-   "lon": -15.87092,
-   "cog": 42.5,
-   "sog": 13.5,
+   "lat": 28.51043,
+   "lon": -15.74515,
+   "cog": 41.3,
+   "sog": 13.7,
    "heading": 43,
-   "t": "2026-12-01T22:15:45Z",
-   "nm": 27.6
-  },
-  {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.36259,
-   "lon": -15.896,
-   "cog": 293.0,
-   "sog": null,
-   "heading": 292,
-   "t": "2026-12-01T20:29:43Z",
-   "nm": 28.0
+   "t": "2026-12-01T22:58:45Z",
+   "nm": 27.7
   }
  ],
  "known": {
+  "538006053": {
+   "name": "ARDMORE DAUNTLESS",
+   "t": "2026-12-01T22:59:50Z"
+  },
+  "256750000": {
+   "name": "MEIN SCHIFF 7",
+   "t": "2026-12-01T22:59:50Z",
+   "type_code": 60
+  },
   "224787000": {
    "name": "BAHIA CARGO",
    "t": "2026-12-01T22:21:57Z",
@@ -153,10 +110,6 @@
    "name": "CHOKYU MARU NO.7",
    "t": "2026-12-01T22:18:00Z",
    "type_code": 30
-  },
-  "538006053": {
-   "name": "ARDMORE DAUNTLESS",
-   "t": "2026-12-01T22:18:00Z"
   },
   "255916271": {
    "name": "MSC SALINA III",
@@ -751,11 +704,6 @@
   "225996952": {
    "name": "GUARDAMAR URANIA",
    "t": "2026-11-26T22:51:00Z"
-  },
-  "256750000": {
-   "name": "MEIN SCHIFF 7",
-   "t": "2026-11-26T22:15:57Z",
-   "type_code": 60
   },
   "538011325": {
    "name": "ST MICHAEL",
