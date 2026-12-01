@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T18:56:46Z",
+ "generated_utc": "2026-12-01T19:40:43Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "224787000",
+   "name": "BAHIA CARGO",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.13878,
+   "lon": -15.41912,
+   "cog": 346.6,
+   "sog": 2.4,
+   "heading": 347,
+   "t": "2026-12-01T19:38:53Z",
+   "nm": 0.5
+  },
   {
    "mmsi": "311000987",
    "name": "BOREALIS",
@@ -19,6 +32,19 @@
    "heading": 317,
    "t": "2026-12-01T18:46:25Z",
    "nm": 4.5
+  },
+  {
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.22556,
+   "lon": -15.4507,
+   "cog": 299.8,
+   "sog": null,
+   "heading": 302,
+   "t": "2026-12-01T19:39:44Z",
+   "nm": 5.0
   },
   {
    "mmsi": "308785000",
@@ -60,6 +86,19 @@
    "nm": 11.4
   },
   {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09921,
+   "lon": -15.71193,
+   "cog": 52.0,
+   "sog": 0.0,
+   "heading": 141,
+   "t": "2026-12-01T19:39:51Z",
+   "nm": 15.4
+  },
+  {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
@@ -73,6 +112,19 @@
    "nm": 15.6
   },
   {
+   "mmsi": "311000986",
+   "name": "BOLETTE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.436,
+   "lon": -15.2927,
+   "cog": 18.8,
+   "sog": 15.5,
+   "heading": 20,
+   "t": "2026-12-01T19:38:21Z",
+   "nm": 18.9
+  },
+  {
    "mmsi": "209011000",
    "name": "AL ANDALUS EXPRESS",
    "type": "passenger",
@@ -84,35 +136,28 @@
    "heading": 107,
    "t": "2026-12-01T18:45:13Z",
    "nm": 21.2
-  },
-  {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.23674,
-   "lon": -15.89931,
-   "cog": 130.7,
-   "sog": null,
-   "heading": 129,
-   "t": "2026-12-01T18:46:19Z",
-   "nm": 25.6
-  },
-  {
-   "mmsi": "209987000",
-   "name": "KARPATHOS",
-   "type": "tanker",
-   "type_code": 81,
-   "lat": 28.36682,
-   "lon": -15.90707,
-   "cog": 291.6,
-   "sog": 10.9,
-   "heading": 290,
-   "t": "2026-12-01T17:11:04Z",
-   "nm": 28.7
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-01T19:40:43Z",
+   "type_code": 40
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-01T19:40:43Z"
+  },
+  "224787000": {
+   "name": "BAHIA CARGO",
+   "t": "2026-12-01T19:40:43Z",
+   "type_code": 79
+  },
+  "311000986": {
+   "name": "BOLETTE",
+   "t": "2026-12-01T19:40:43Z"
+  },
   "311000987": {
    "name": "BOREALIS",
    "t": "2026-12-01T18:56:46Z",
@@ -130,11 +175,6 @@
   "255805843": {
    "name": "PANDA 002",
    "t": "2026-12-01T18:56:46Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T18:47:43Z",
-   "type_code": 40
   },
   "209011000": {
    "name": "AL ANDALUS EXPRESS",
@@ -234,11 +274,6 @@
   },
   "256528000": {
    "name": "SAGITTA",
-   "t": "2026-12-01T08:14:33Z"
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
    "t": "2026-12-01T08:14:33Z"
   },
   "432411000": {
@@ -648,11 +683,6 @@
   "563239400": {
    "name": "ULTRA LYNX",
    "t": "2026-11-27T14:07:55Z"
-  },
-  "224787000": {
-   "name": "BAHIA CARGO",
-   "t": "2026-11-27T09:09:06Z",
-   "type_code": 79
   },
   "636017424": {
    "name": "HOUYOSHI PARK",
@@ -2922,11 +2952,6 @@
    "name": "SALIX",
    "type_code": 36,
    "t": "2026-11-22T14:23:44Z"
-  },
-  "211185580": {
-   "type_code": 36,
-   "t": "2026-11-22T14:23:44Z",
-   "name": "BOBSING"
   }
  }
 }
