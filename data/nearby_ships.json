@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-01T19:48:31Z",
+ "generated_utc": "2026-12-01T20:31:41Z",
  "source": "aisstream.io",
  "centre": [
-  28.145,
-  -15.4267
+  28.146,
+  -15.4277
  ],
  "radius_nm": 30.0,
  "ships": [
@@ -18,20 +18,20 @@
    "sog": 2.4,
    "heading": 347,
    "t": "2026-12-01T19:38:53Z",
-   "nm": 0.5
+   "nm": 0.6
   },
   {
    "mmsi": "255805843",
    "name": "PANDA 002",
    "type": null,
    "type_code": null,
-   "lat": 28.1206,
-   "lon": -15.34685,
-   "cog": 263.3,
-   "sog": 9.9,
-   "heading": 265,
-   "t": "2026-12-01T19:47:39Z",
-   "nm": 4.5
+   "lat": 28.11787,
+   "lon": -15.368,
+   "cog": 283.8,
+   "sog": 0.8,
+   "heading": 337,
+   "t": "2026-12-01T20:29:33Z",
+   "nm": 3.6
   },
   {
    "mmsi": "311000987",
@@ -73,19 +73,6 @@
    "nm": 6.0
   },
   {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.24862,
-   "lon": -15.5133,
-   "cog": 287.8,
-   "sog": null,
-   "heading": 288,
-   "t": "2026-12-01T19:46:56Z",
-   "nm": 7.7
-  },
-  {
    "mmsi": "224131000",
    "name": "BAJAMAR EXPRESS",
    "type": "high-speed craft",
@@ -96,20 +83,7 @@
    "sog": 0.0,
    "heading": 141,
    "t": "2026-12-01T19:39:51Z",
-   "nm": 15.4
-  },
-  {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09576,
-   "lon": -15.7153,
-   "cog": 294.5,
-   "sog": 14.4,
-   "heading": 302,
-   "t": "2026-12-01T18:01:27Z",
-   "nm": 15.6
+   "nm": 15.3
   },
   {
    "mmsi": "311000986",
@@ -122,7 +96,7 @@
    "sog": 15.4,
    "heading": 20,
    "t": "2026-12-01T19:45:47Z",
-   "nm": 20.8
+   "nm": 20.7
   },
   {
    "mmsi": "209011000",
@@ -135,23 +109,36 @@
    "sog": 17.1,
    "heading": 107,
    "t": "2026-12-01T18:45:13Z",
-   "nm": 21.2
+   "nm": 21.1
+  },
+  {
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.36259,
+   "lon": -15.896,
+   "cog": 293.0,
+   "sog": null,
+   "heading": 292,
+   "t": "2026-12-01T20:29:43Z",
+   "nm": 28.0
   }
  ],
  "known": {
   "224781000": {
    "name": "VOLCAN DE TAGORO",
    "type_code": 40,
-   "t": "2026-12-01T19:48:31Z"
+   "t": "2026-12-01T20:31:41Z"
+  },
+  "255805843": {
+   "name": "PANDA 002",
+   "t": "2026-12-01T20:31:41Z"
   },
   "311000986": {
    "name": "BOLETTE",
    "t": "2026-12-01T19:48:31Z",
    "type_code": 69
-  },
-  "255805843": {
-   "name": "PANDA 002",
-   "t": "2026-12-01T19:48:31Z"
   },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
