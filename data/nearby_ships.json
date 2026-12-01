@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T22:18:00Z",
+ "generated_utc": "2026-12-01T22:21:57Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -19,6 +19,32 @@
    "heading": 4,
    "t": "2026-12-01T22:16:54Z",
    "nm": 0.4
+  },
+  {
+   "mmsi": "224271630",
+   "name": "VB DORAMAS",
+   "type": "tug",
+   "type_code": 52,
+   "lat": 28.13413,
+   "lon": -15.40937,
+   "cog": 351.4,
+   "sog": 3.4,
+   "heading": 352,
+   "t": "2026-12-01T22:20:54Z",
+   "nm": 1.2
+  },
+  {
+   "mmsi": "224787000",
+   "name": "BAHIA CARGO",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.1426,
+   "lon": -15.3844,
+   "cog": 3.1,
+   "sog": 19.1,
+   "heading": 2,
+   "t": "2026-12-01T22:20:15Z",
+   "nm": 2.3
   },
   {
    "mmsi": "255805843",
@@ -113,6 +139,16 @@
   }
  ],
  "known": {
+  "224787000": {
+   "name": "BAHIA CARGO",
+   "t": "2026-12-01T22:21:57Z",
+   "type_code": 79
+  },
+  "224271630": {
+   "name": "VB DORAMAS",
+   "t": "2026-12-01T22:21:57Z",
+   "type_code": 52
+  },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
    "t": "2026-12-01T22:18:00Z",
@@ -160,11 +196,6 @@
    "name": "BAJAMAR EXPRESS",
    "t": "2026-12-01T19:40:43Z",
    "type_code": 40
-  },
-  "224787000": {
-   "name": "BAHIA CARGO",
-   "t": "2026-12-01T19:40:43Z",
-   "type_code": 79
   },
   "538012843": {
    "name": "ACE ARISTOTELIS",
@@ -599,11 +630,6 @@
   "210334000": {
    "name": "YUDIN",
    "t": "2026-11-28T05:22:44Z"
-  },
-  "224271630": {
-   "name": "VB DORAMAS",
-   "t": "2026-11-28T00:48:55Z",
-   "type_code": 52
   },
   "311002097": {
    "name": "JOTUN",
