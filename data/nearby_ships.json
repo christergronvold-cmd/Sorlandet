@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T00:34:36Z",
+ "generated_utc": "2026-12-01T02:17:22Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,17 +8,30 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "249051000",
-   "name": "MARELLA EXPLORER",
+   "mmsi": "245191000",
+   "name": "EMS TOPAAS",
    "type": null,
    "type_code": null,
-   "lat": 28.36156,
-   "lon": -15.3738,
-   "cog": 350.4,
-   "sog": 8.8,
-   "heading": 355,
-   "t": "2026-12-01T00:32:46Z",
-   "nm": 13.3
+   "lat": 28.1773,
+   "lon": -15.34486,
+   "cog": 27.0,
+   "sog": 8.6,
+   "heading": 30,
+   "t": "2026-12-01T02:15:21Z",
+   "nm": 4.7
+  },
+  {
+   "mmsi": "311001096",
+   "name": "SANTORINI",
+   "type": "other",
+   "type_code": 90,
+   "lat": 28.21195,
+   "lon": -15.37022,
+   "cog": 251.8,
+   "sog": 0.1,
+   "heading": 4,
+   "t": "2026-12-01T02:14:37Z",
+   "nm": 5.0
   },
   {
    "mmsi": "224131000",
@@ -26,51 +39,108 @@
    "type": "high-speed craft",
    "type_code": 40,
    "lat": 28.09918,
-   "lon": -15.71195,
-   "cog": 205.7,
+   "lon": -15.71194,
+   "cog": 286.0,
    "sog": 0.0,
    "heading": 142,
-   "t": "2026-12-01T00:31:36Z",
+   "t": "2026-12-01T02:14:36Z",
    "nm": 15.4
+  },
+  {
+   "mmsi": "249051000",
+   "name": "MARELLA EXPLORER",
+   "type": null,
+   "type_code": null,
+   "lat": 28.53279,
+   "lon": -15.58021,
+   "cog": 305.2,
+   "sog": 8.5,
+   "heading": 310,
+   "t": "2026-12-01T02:15:49Z",
+   "nm": 24.7
   },
   {
    "mmsi": "311000987",
    "name": "BOREALIS",
    "type": "passenger",
    "type_code": 60,
-   "lat": 28.39472,
-   "lon": -15.84798,
-   "cog": 38.8,
-   "sog": 9.7,
-   "heading": 39,
-   "t": "2026-12-01T00:24:53Z",
-   "nm": 26.9
+   "lat": 28.54471,
+   "lon": -15.54306,
+   "cog": 125.6,
+   "sog": 10.1,
+   "heading": 121,
+   "t": "2026-12-01T02:15:34Z",
+   "nm": 24.8
+  },
+  {
+   "mmsi": "308785000",
+   "name": "BALMORAL",
+   "type": null,
+   "type_code": null,
+   "lat": 28.27245,
+   "lon": -15.92227,
+   "cog": 91.2,
+   "sog": 7.2,
+   "heading": 86,
+   "t": "2026-12-01T02:15:27Z",
+   "nm": 27.3
+  },
+  {
+   "mmsi": "248341000",
+   "name": "JOSEFINA DE LA TORRE",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.33622,
+   "lon": -15.90058,
+   "cog": 115.7,
+   "sog": 9.0,
+   "heading": 102,
+   "t": "2026-12-01T02:16:19Z",
+   "nm": 27.6
   }
  ],
  "known": {
+  "249051000": {
+   "name": "MARELLA EXPLORER",
+   "t": "2026-12-01T02:17:22Z"
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-01T02:17:22Z",
+   "type_code": 40
+  },
+  "311000987": {
+   "name": "BOREALIS",
+   "t": "2026-12-01T02:17:22Z",
+   "type_code": 60
+  },
+  "311001096": {
+   "name": "SANTORINI",
+   "t": "2026-12-01T02:17:22Z",
+   "type_code": 90
+  },
+  "248341000": {
+   "name": "JOSEFINA DE LA TORRE",
+   "t": "2026-12-01T02:17:22Z",
+   "type_code": 70
+  },
+  "245191000": {
+   "name": "EMS TOPAAS",
+   "t": "2026-12-01T02:17:22Z"
+  },
+  "308785000": {
+   "name": "BALMORAL",
+   "t": "2026-12-01T02:17:22Z"
+  },
   "477539900": {
    "name": "FRONT SIENA",
    "t": "2026-12-01T00:34:36Z",
    "type_code": 80
   },
-  "249051000": {
-   "name": "MARELLA EXPLORER",
-   "t": "2026-12-01T00:34:36Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T00:34:36Z",
-   "type_code": 40
-  },
   "319113500": {
    "name": "SWAN ATLANTIC",
    "type_code": 80,
    "t": "2026-12-01T00:34:36Z"
-  },
-  "311000987": {
-   "name": "BOREALIS",
-   "t": "2026-12-01T00:26:49Z",
-   "type_code": 60
   },
   "255803780": {
    "name": "MSC DARIEN",
@@ -154,11 +224,6 @@
   "209345000": {
    "name": "CONTSHIP NEW",
    "t": "2026-11-30T15:40:04Z"
-  },
-  "311001096": {
-   "name": "SANTORINI",
-   "t": "2026-11-30T14:18:26Z",
-   "type_code": 90
   },
   "209987000": {
    "name": "KARPATHOS",
@@ -1934,11 +1999,6 @@
    "t": "2026-11-24T17:11:45Z",
    "type_code": 35
   },
-  "248341000": {
-   "name": "JOSEFINA DE LA TORRE",
-   "t": "2026-11-24T17:11:45Z",
-   "type_code": 70
-  },
   "636022830": {
    "name": "JENS OLDENDORFF",
    "t": "2026-11-24T17:11:45Z",
@@ -2865,16 +2925,6 @@
    "name": "LA BAMBA",
    "t": "2026-11-22T13:51:15Z",
    "type_code": 37
-  },
-  "205585830": {
-   "type_code": 36,
-   "t": "2026-11-22T13:51:15Z",
-   "name": "XIAO"
-  },
-  "368398270": {
-   "name": "SV ABILITY",
-   "t": "2026-11-22T13:51:15Z",
-   "type_code": 36
   }
  }
 }
