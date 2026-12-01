@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T05:58:41Z",
+ "generated_utc": "2026-12-01T07:36:57Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -8,30 +8,17 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "248341000",
-   "name": "JOSEFINA DE LA TORRE",
+   "mmsi": "255805838",
+   "name": "DREAM",
    "type": "cargo",
    "type_code": 70,
-   "lat": 28.22016,
-   "lon": -15.45581,
-   "cog": 118.8,
-   "sog": 9.0,
-   "heading": 113,
-   "t": "2026-12-01T05:03:30Z",
-   "nm": 4.7
-  },
-  {
-   "mmsi": "311001096",
-   "name": "SANTORINI",
-   "type": "other",
-   "type_code": 90,
-   "lat": 28.212,
-   "lon": -15.37021,
-   "cog": 157.8,
-   "sog": 0.0,
-   "heading": 5,
-   "t": "2026-12-01T04:30:53Z",
-   "nm": 5.0
+   "lat": 28.22132,
+   "lon": -15.44153,
+   "cog": 106.9,
+   "sog": 16.6,
+   "heading": 107,
+   "t": "2026-12-01T07:35:14Z",
+   "nm": 4.6
   },
   {
    "mmsi": "308785000",
@@ -45,6 +32,19 @@
    "heading": 115,
    "t": "2026-12-01T05:44:09Z",
    "nm": 6.4
+  },
+  {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09918,
+   "lon": -15.71192,
+   "cog": 67.6,
+   "sog": 0.0,
+   "heading": 140,
+   "t": "2026-12-01T07:35:17Z",
+   "nm": 15.3
   },
   {
    "mmsi": "224131000",
@@ -112,50 +112,37 @@
    "nm": 27.5
   },
   {
-   "mmsi": "636023761",
-   "name": "ORION GAUGUIN",
+   "mmsi": "447302000",
+   "name": "AL KUWAIT",
    "type": null,
    "type_code": null,
-   "lat": 28.53612,
-   "lon": -15.7013,
-   "cog": 38.5,
-   "sog": 17.2,
-   "heading": 37,
-   "t": "2026-12-01T04:25:10Z",
-   "nm": 27.5
-  },
-  {
-   "mmsi": "636021967",
-   "name": "GENCO LONDON",
-   "type": null,
-   "type_code": null,
-   "lat": 28.5498,
-   "lon": -15.69424,
-   "cog": 41.6,
-   "sog": 10.7,
-   "heading": 43,
-   "t": "2026-12-01T05:05:15Z",
-   "nm": 28.0
-  },
-  {
-   "mmsi": "255805838",
-   "name": "DREAM",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.34206,
-   "lon": -15.92382,
-   "cog": 109.8,
-   "sog": 16.8,
-   "heading": 107,
-   "t": "2026-12-01T05:58:25Z",
-   "nm": 28.8
+   "lat": 28.29942,
+   "lon": -15.95209,
+   "cog": 41.4,
+   "sog": 17.5,
+   "heading": 41,
+   "t": "2026-12-01T07:36:46Z",
+   "nm": 29.2
   }
  ],
  "known": {
   "255805838": {
    "name": "DREAM",
-   "t": "2026-12-01T05:58:41Z",
+   "t": "2026-12-01T07:36:57Z",
    "type_code": 70
+  },
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-12-01T07:36:57Z",
+   "type_code": 40
+  },
+  "256528000": {
+   "name": "SAGITTA",
+   "t": "2026-12-01T07:36:57Z"
+  },
+  "447302000": {
+   "name": "AL KUWAIT",
+   "t": "2026-12-01T07:36:57Z"
   },
   "245191000": {
    "name": "EMS TOPAAS",
@@ -269,11 +256,6 @@
    "name": "SD QWIY AANITSA SARA",
    "t": "2026-11-30T20:08:00Z",
    "type_code": 52
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-11-30T19:57:54Z",
-   "type_code": 40
   },
   "636026756": {
    "name": "CL CONTIGO",
@@ -2965,16 +2947,6 @@
    "name": "45NORTH",
    "t": "2026-11-22T14:23:44Z",
    "type_code": 36
-  },
-  "261010481": {
-   "name": "CHI",
-   "type_code": 36,
-   "t": "2026-11-22T14:23:44Z"
-  },
-  "235073046": {
-   "type_code": 36,
-   "t": "2026-11-22T14:23:44Z",
-   "name": "ANNIE'S SONG"
   }
  }
 }
