@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-01T09:30:53Z",
+ "generated_utc": "2026-12-01T11:12:04Z",
  "source": "aisstream.io",
  "centre": [
-  28.146,
-  -15.4276
+  28.145,
+  -15.4267
  ],
  "radius_nm": 30.0,
  "ships": [
@@ -12,39 +12,13 @@
    "name": "CHOKYU MARU NO.7",
    "type": "fishing",
    "type_code": 30,
-   "lat": 28.14403,
-   "lon": -15.42133,
-   "cog": 331.1,
+   "lat": 28.14406,
+   "lon": -15.42129,
+   "cog": 350.5,
    "sog": 0.0,
-   "heading": 5,
-   "t": "2026-12-01T09:00:53Z",
-   "nm": 0.4
-  },
-  {
-   "mmsi": "432411000",
-   "name": "CHOKYU MARU NO.35",
-   "type": null,
-   "type_code": null,
-   "lat": 28.13875,
-   "lon": -15.41747,
-   "cog": 125.9,
-   "sog": 0.0,
-   "heading": 359,
-   "t": "2026-12-01T08:13:09Z",
-   "nm": 0.7
-  },
-  {
-   "mmsi": "255805838",
-   "name": "DREAM",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.22132,
-   "lon": -15.44153,
-   "cog": 106.9,
-   "sog": 16.6,
-   "heading": 107,
-   "t": "2026-12-01T07:35:14Z",
-   "nm": 4.6
+   "heading": 4,
+   "t": "2026-12-01T11:11:18Z",
+   "nm": 0.3
   },
   {
    "mmsi": "311001096",
@@ -70,7 +44,7 @@
    "sog": 18.4,
    "heading": 108,
    "t": "2026-12-01T09:28:13Z",
-   "nm": 10.0
+   "nm": 10.1
   },
   {
    "mmsi": "225344000",
@@ -83,7 +57,7 @@
    "sog": null,
    "heading": 281,
    "t": "2026-12-01T09:22:19Z",
-   "nm": 12.5
+   "nm": 12.4
   },
   {
    "mmsi": "224131000",
@@ -99,72 +73,47 @@
    "nm": 15.9
   },
   {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
+   "mmsi": "255915712",
+   "name": "MIRANDAGREEN",
+   "type": null,
+   "type_code": null,
+   "lat": 28.30124,
+   "lon": -15.72821,
+   "cog": 101.1,
+   "sog": 15.3,
+   "heading": 98,
+   "t": "2026-12-01T11:09:58Z",
+   "nm": 18.5
+  },
+  {
+   "mmsi": "224984000",
+   "name": "VOLCAN DE TAIDIA",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.30131,
-   "lon": -15.75394,
-   "cog": 280.5,
+   "lat": 28.30388,
+   "lon": -15.7961,
+   "cog": 288.0,
    "sog": null,
-   "heading": 281,
-   "t": "2026-12-01T08:12:46Z",
-   "nm": 19.6
-  },
-  {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.15755,
-   "lon": -15.80466,
-   "cog": 314.5,
-   "sog": null,
-   "heading": 316,
-   "t": "2026-12-01T08:13:23Z",
-   "nm": 20.0
-  },
-  {
-   "mmsi": "538010266",
-   "name": "FJ IRIS",
-   "type": null,
-   "type_code": null,
-   "lat": 28.49137,
-   "lon": -15.76456,
-   "cog": 42.9,
-   "sog": 11.7,
-   "heading": 41,
-   "t": "2026-12-01T08:12:59Z",
-   "nm": 27.3
-  },
-  {
-   "mmsi": "310479000",
-   "name": "LNG RIVER NIGER",
-   "type": null,
-   "type_code": null,
-   "lat": 28.57352,
-   "lon": -15.65975,
-   "cog": 40.9,
-   "sog": 12.4,
-   "heading": 39,
-   "t": "2026-12-01T08:58:30Z",
-   "nm": 28.4
-  },
-  {
-   "mmsi": "447302000",
-   "name": "AL KUWAIT",
-   "type": null,
-   "type_code": null,
-   "lat": 28.29942,
-   "lon": -15.95209,
-   "cog": 41.4,
-   "sog": 17.5,
-   "heading": 41,
-   "t": "2026-12-01T07:36:46Z",
-   "nm": 29.2
+   "heading": 292,
+   "t": "2026-12-01T11:08:57Z",
+   "nm": 21.7
   }
  ],
  "known": {
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-12-01T11:12:04Z",
+   "type_code": 30
+  },
+  "224984000": {
+   "name": "VOLCAN DE TAIDIA",
+   "t": "2026-12-01T11:12:04Z",
+   "type_code": 40
+  },
+  "255915712": {
+   "name": "MIRANDAGREEN",
+   "t": "2026-12-01T11:12:04Z"
+  },
   "225462000": {
    "name": "BENTAYGA CARGO",
    "t": "2026-12-01T09:30:53Z",
@@ -184,11 +133,6 @@
    "name": "BAJAMAR EXPRESS",
    "t": "2026-12-01T09:17:49Z",
    "type_code": 40
-  },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-12-01T09:00:56Z",
-   "type_code": 30
   },
   "310479000": {
    "name": "LNG RIVER NIGER",
@@ -302,11 +246,6 @@
    "name": "COSTA SMERALDA",
    "t": "2026-11-30T23:52:15Z",
    "type_code": 60
-  },
-  "224984000": {
-   "name": "VOLCAN DE TAIDIA",
-   "t": "2026-11-30T20:08:00Z",
-   "type_code": 40
   },
   "255832000": {
    "name": "DACIL",
@@ -2978,11 +2917,6 @@
   },
   "538003972": {
    "name": "JAY",
-   "t": "2026-11-22T14:23:44Z"
-  },
-  "256004768": {
-   "name": "AFYX",
-   "type_code": 36,
    "t": "2026-11-22T14:23:44Z"
   }
  }
