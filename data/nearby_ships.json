@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T04:32:12Z",
+ "generated_utc": "2026-12-01T05:05:58Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,30 +8,17 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "431704520",
-   "name": "CHOKYU MARU NO.7",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.14406,
-   "lon": -15.42126,
-   "cog": 199.8,
-   "sog": 0.0,
-   "heading": 4,
-   "t": "2026-12-01T02:50:15Z",
-   "nm": 0.3
-  },
-  {
-   "mmsi": "224823000",
-   "name": "BRENAS CARGO",
+   "mmsi": "248341000",
+   "name": "JOSEFINA DE LA TORRE",
    "type": "cargo",
    "type_code": 70,
-   "lat": 28.14653,
-   "lon": -15.41893,
-   "cog": 322.1,
-   "sog": 0.0,
-   "heading": 270,
-   "t": "2026-12-01T02:50:07Z",
-   "nm": 0.4
+   "lat": 28.22016,
+   "lon": -15.45581,
+   "cog": 118.8,
+   "sog": 9.0,
+   "heading": 113,
+   "t": "2026-12-01T05:03:30Z",
+   "nm": 4.8
   },
   {
    "mmsi": "311001096",
@@ -45,19 +32,6 @@
    "heading": 5,
    "t": "2026-12-01T04:30:53Z",
    "nm": 5.0
-  },
-  {
-   "mmsi": "265318000",
-   "name": "GUNILLA",
-   "type": null,
-   "type_code": null,
-   "lat": 28.25168,
-   "lon": -15.4798,
-   "cog": 92.8,
-   "sog": 2.3,
-   "heading": 86,
-   "t": "2026-12-01T02:52:05Z",
-   "nm": 7.0
   },
   {
    "mmsi": "308785000",
@@ -75,8 +49,8 @@
   {
    "mmsi": "245191000",
    "name": "EMS TOPAAS",
-   "type": null,
-   "type_code": null,
+   "type": "cargo",
+   "type_code": 70,
    "lat": 28.27423,
    "lon": -15.64097,
    "cog": 289.3,
@@ -110,17 +84,40 @@
    "heading": 37,
    "t": "2026-12-01T04:25:10Z",
    "nm": 27.6
+  },
+  {
+   "mmsi": "636021967",
+   "name": "GENCO LONDON",
+   "type": null,
+   "type_code": null,
+   "lat": 28.5498,
+   "lon": -15.69424,
+   "cog": 41.6,
+   "sog": 10.7,
+   "heading": 43,
+   "t": "2026-12-01T05:05:15Z",
+   "nm": 28.1
   }
  ],
  "known": {
+  "245191000": {
+   "name": "EMS TOPAAS",
+   "t": "2026-12-01T05:05:58Z",
+   "type_code": 70
+  },
+  "248341000": {
+   "name": "JOSEFINA DE LA TORRE",
+   "t": "2026-12-01T05:05:58Z",
+   "type_code": 70
+  },
+  "636021967": {
+   "name": "GENCO LONDON",
+   "t": "2026-12-01T05:05:58Z"
+  },
   "311001096": {
    "name": "SANTORINI",
    "t": "2026-12-01T04:32:12Z",
    "type_code": 90
-  },
-  "245191000": {
-   "name": "EMS TOPAAS",
-   "t": "2026-12-01T04:27:00Z"
   },
   "308785000": {
    "name": "BALMORAL",
@@ -157,11 +154,6 @@
   "224823000": {
    "name": "BRENAS CARGO",
    "t": "2026-12-01T02:52:24Z",
-   "type_code": 70
-  },
-  "248341000": {
-   "name": "JOSEFINA DE LA TORRE",
-   "t": "2026-12-01T02:17:22Z",
    "type_code": 70
   },
   "477539900": {
@@ -2931,11 +2923,6 @@
   },
   "224307280": {
    "name": "CATAVENTOS GC",
-   "t": "2026-11-22T13:51:15Z",
-   "type_code": 36
-  },
-  "255913548": {
-   "name": "BIDASOA",
    "t": "2026-11-22T13:51:15Z",
    "type_code": 36
   }
