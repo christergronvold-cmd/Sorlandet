@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-01T19:40:43Z",
+ "generated_utc": "2026-12-01T19:48:31Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -21,6 +21,19 @@
    "nm": 0.5
   },
   {
+   "mmsi": "255805843",
+   "name": "PANDA 002",
+   "type": null,
+   "type_code": null,
+   "lat": 28.1206,
+   "lon": -15.34685,
+   "cog": 263.3,
+   "sog": 9.9,
+   "heading": 265,
+   "t": "2026-12-01T19:47:39Z",
+   "nm": 4.5
+  },
+  {
    "mmsi": "311000987",
    "name": "BOREALIS",
    "type": "passenger",
@@ -32,19 +45,6 @@
    "heading": 317,
    "t": "2026-12-01T18:46:25Z",
    "nm": 4.5
-  },
-  {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.22556,
-   "lon": -15.4507,
-   "cog": 299.8,
-   "sog": null,
-   "heading": 302,
-   "t": "2026-12-01T19:39:44Z",
-   "nm": 5.0
   },
   {
    "mmsi": "308785000",
@@ -73,17 +73,17 @@
    "nm": 6.0
   },
   {
-   "mmsi": "255805843",
-   "name": "PANDA 002",
-   "type": null,
-   "type_code": null,
-   "lat": 28.27714,
-   "lon": -15.27115,
-   "cog": 184.4,
-   "sog": 13.4,
-   "heading": 179,
-   "t": "2026-12-01T18:54:30Z",
-   "nm": 11.4
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.24862,
+   "lon": -15.5133,
+   "cog": 287.8,
+   "sog": null,
+   "heading": 288,
+   "t": "2026-12-01T19:46:56Z",
+   "nm": 7.7
   },
   {
    "mmsi": "224131000",
@@ -114,15 +114,15 @@
   {
    "mmsi": "311000986",
    "name": "BOLETTE",
-   "type": null,
-   "type_code": null,
-   "lat": 28.436,
-   "lon": -15.2927,
-   "cog": 18.8,
-   "sog": 15.5,
+   "type": "passenger",
+   "type_code": 69,
+   "lat": 28.46618,
+   "lon": -15.28117,
+   "cog": 19.3,
+   "sog": 15.4,
    "heading": 20,
-   "t": "2026-12-01T19:38:21Z",
-   "nm": 18.9
+   "t": "2026-12-01T19:45:47Z",
+   "nm": 20.8
   },
   {
    "mmsi": "209011000",
@@ -139,24 +139,29 @@
   }
  ],
  "known": {
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-01T19:48:31Z"
+  },
+  "311000986": {
+   "name": "BOLETTE",
+   "t": "2026-12-01T19:48:31Z",
+   "type_code": 69
+  },
+  "255805843": {
+   "name": "PANDA 002",
+   "t": "2026-12-01T19:48:31Z"
+  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-12-01T19:40:43Z",
    "type_code": 40
   },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-12-01T19:40:43Z"
-  },
   "224787000": {
    "name": "BAHIA CARGO",
    "t": "2026-12-01T19:40:43Z",
    "type_code": 79
-  },
-  "311000986": {
-   "name": "BOLETTE",
-   "t": "2026-12-01T19:40:43Z"
   },
   "311000987": {
    "name": "BOREALIS",
@@ -170,10 +175,6 @@
   },
   "308785000": {
    "name": "BALMORAL",
-   "t": "2026-12-01T18:56:46Z"
-  },
-  "255805843": {
-   "name": "PANDA 002",
    "t": "2026-12-01T18:56:46Z"
   },
   "209011000": {
