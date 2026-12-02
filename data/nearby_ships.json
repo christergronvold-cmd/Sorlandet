@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T02:02:28Z",
+ "generated_utc": "2026-12-02T02:06:25Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,16 +8,29 @@
  "radius_nm": 30.0,
  "ships": [
   {
+   "mmsi": "432411000",
+   "name": "CHOKYU MARU NO.35",
+   "type": null,
+   "type_code": null,
+   "lat": 28.13877,
+   "lon": -15.41747,
+   "cog": 125.9,
+   "sog": 0.0,
+   "heading": 0,
+   "t": "2026-12-02T02:06:11Z",
+   "nm": 0.6
+  },
+  {
    "mmsi": "538010623",
    "name": "NOBLE  VALIANT",
    "type": "other",
    "type_code": 99,
    "lat": 28.31862,
    "lon": -15.32254,
-   "cog": 233.7,
-   "sog": 0.2,
+   "cog": 244.3,
+   "sog": 0.1,
    "heading": 53,
-   "t": "2026-12-02T00:48:24Z",
+   "t": "2026-12-02T02:04:25Z",
    "nm": 11.8
   },
   {
@@ -25,25 +38,29 @@
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.09919,
-   "lon": -15.71191,
-   "cog": 246.9,
+   "lat": 28.09918,
+   "lon": -15.71192,
+   "cog": 209.7,
    "sog": 0.0,
    "heading": 141,
-   "t": "2026-12-02T02:00:48Z",
+   "t": "2026-12-02T02:05:56Z",
    "nm": 15.4
   }
  ],
  "known": {
   "224388000": {
    "name": "BANADEROS EXPRESS",
-   "t": "2026-12-02T02:02:28Z",
+   "t": "2026-12-02T02:06:25Z",
    "type_code": 40
   },
   "538010623": {
    "name": "NOBLE  VALIANT",
-   "t": "2026-12-02T00:49:49Z",
+   "t": "2026-12-02T02:06:25Z",
    "type_code": 99
+  },
+  "432411000": {
+   "name": "CHOKYU MARU NO.35",
+   "t": "2026-12-02T02:06:25Z"
   },
   "224787000": {
    "name": "BAHIA CARGO",
@@ -200,10 +217,6 @@
   },
   "256528000": {
    "name": "SAGITTA",
-   "t": "2026-12-01T08:14:33Z"
-  },
-  "432411000": {
-   "name": "CHOKYU MARU NO.35",
    "t": "2026-12-01T08:14:33Z"
   },
   "538010266": {
