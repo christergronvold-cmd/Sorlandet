@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T01:57:16Z",
+ "generated_utc": "2026-12-02T02:02:28Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -19,9 +19,27 @@
    "heading": 53,
    "t": "2026-12-02T00:48:24Z",
    "nm": 11.8
+  },
+  {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09919,
+   "lon": -15.71191,
+   "cog": 246.9,
+   "sog": 0.0,
+   "heading": 141,
+   "t": "2026-12-02T02:00:48Z",
+   "nm": 15.4
   }
  ],
  "known": {
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-12-02T02:02:28Z",
+   "type_code": 40
+  },
   "538010623": {
    "name": "NOBLE  VALIANT",
    "t": "2026-12-02T00:49:49Z",
@@ -60,11 +78,6 @@
    "name": "MSC SALINA III",
    "t": "2026-12-01T22:12:45Z",
    "type_code": 70
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-12-01T21:28:46Z",
-   "type_code": 40
   },
   "311000987": {
    "name": "BOREALIS",
