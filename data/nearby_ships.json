@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T16:11:50Z",
+ "generated_utc": "2026-12-02T16:46:50Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -8,17 +8,17 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "247418400",
-   "name": "MANISA AURORA",
+   "mmsi": "224098930",
+   "name": "BERRIZ SAN FRANCISCO",
    "type": null,
    "type_code": null,
-   "lat": 28.14555,
-   "lon": -15.42004,
-   "cog": 275.4,
+   "lat": 28.14645,
+   "lon": -15.4241,
+   "cog": null,
    "sog": 0.0,
-   "heading": 0,
-   "t": "2026-12-02T14:25:51Z",
-   "nm": 0.4
+   "heading": null,
+   "t": "2026-12-02T16:45:15Z",
+   "nm": 0.2
   },
   {
    "mmsi": "224271630",
@@ -86,36 +86,45 @@
    "nm": 19.5
   },
   {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.16633,
-   "lon": -15.80608,
-   "cog": 309.5,
-   "sog": null,
-   "heading": 309,
-   "t": "2026-12-02T14:16:23Z",
-   "nm": 20.1
+   "mmsi": "630001340",
+   "name": "PACIFIC GUARDIAN",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.56198,
+   "lon": -15.50295,
+   "cog": 320.8,
+   "sog": 1.0,
+   "heading": 70,
+   "t": "2026-12-02T16:44:15Z",
+   "nm": 25.4
   },
   {
    "mmsi": "266042000",
    "name": "ALVA",
    "type": null,
    "type_code": null,
-   "lat": 27.7726,
-   "lon": -15.70686,
-   "cog": 330.3,
-   "sog": 3.5,
-   "heading": 338,
-   "t": "2026-12-02T16:09:30Z",
-   "nm": 26.8
+   "lat": 27.7741,
+   "lon": -15.71163,
+   "cog": 255.6,
+   "sog": 3.1,
+   "heading": 264,
+   "t": "2026-12-02T16:46:04Z",
+   "nm": 26.9
   }
  ],
  "known": {
   "266042000": {
    "name": "ALVA",
-   "t": "2026-12-02T16:11:50Z"
+   "t": "2026-12-02T16:46:50Z"
+  },
+  "630001340": {
+   "name": "PACIFIC GUARDIAN",
+   "type_code": 70,
+   "t": "2026-12-02T16:46:50Z"
+  },
+  "224098930": {
+   "name": "BERRIZ SAN FRANCISCO",
+   "t": "2026-12-02T16:46:50Z"
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
@@ -178,11 +187,6 @@
    "name": "EINSTEIN",
    "t": "2026-12-02T11:59:42Z",
    "type_code": 71
-  },
-  "630001340": {
-   "name": "PACIFIC GUARDIAN",
-   "type_code": 70,
-   "t": "2026-12-02T11:51:55Z"
   },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
@@ -578,10 +582,6 @@
   },
   "205707000": {
    "name": "MINERVA",
-   "t": "2026-11-29T07:24:21Z"
-  },
-  "224098930": {
-   "name": "BERRIZ SAN FRANCISCO",
    "t": "2026-11-29T07:24:21Z"
   },
   "636023629": {
