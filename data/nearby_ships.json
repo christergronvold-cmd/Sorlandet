@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T13:00:28Z",
+ "generated_utc": "2026-12-02T14:16:38Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,19 +7,6 @@
  ],
  "radius_nm": 30.0,
  "ships": [
-  {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.12536,
-   "lon": -15.75358,
-   "cog": 310.3,
-   "sog": null,
-   "heading": 312,
-   "t": "2026-12-02T12:09:43Z",
-   "nm": 17.3
-  },
   {
    "mmsi": "224783000",
    "name": "MIGUEL DE CERVANTES",
@@ -34,124 +21,46 @@
    "nm": 19.5
   },
   {
-   "mmsi": "636017621",
-   "name": "HIGH WIND",
-   "type": null,
-   "type_code": null,
-   "lat": 28.45427,
-   "lon": -15.25009,
-   "cog": 195.2,
-   "sog": 12.0,
-   "heading": 196,
-   "t": "2026-12-02T12:08:37Z",
-   "nm": 20.8
-  },
-  {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.32183,
-   "lon": -15.80504,
-   "cog": 300.4,
+   "lat": 28.16633,
+   "lon": -15.80608,
+   "cog": 309.5,
    "sog": null,
-   "heading": 304,
-   "t": "2026-12-02T11:10:03Z",
-   "nm": 22.7
-  },
-  {
-   "mmsi": "210101000",
-   "name": "EINSTEIN",
-   "type": "cargo",
-   "type_code": 71,
-   "lat": 28.33647,
-   "lon": -15.82047,
-   "cog": 286.0,
-   "sog": 15.2,
-   "heading": 290,
-   "t": "2026-12-02T11:58:13Z",
-   "nm": 23.8
+   "heading": 309,
+   "t": "2026-12-02T14:16:23Z",
+   "nm": 20.1
   },
   {
    "mmsi": "266042000",
    "name": "ALVA",
    "type": null,
    "type_code": null,
-   "lat": 27.74694,
-   "lon": -15.31649,
-   "cog": 250.7,
-   "sog": 6.7,
-   "heading": 264,
-   "t": "2026-12-02T12:08:34Z",
-   "nm": 24.6
-  },
-  {
-   "mmsi": "211314620",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.19063,
-   "lon": -15.93081,
-   "cog": 286.3,
-   "sog": 5.3,
-   "heading": null,
-   "t": "2026-12-02T11:57:54Z",
+   "lat": 27.71066,
+   "lon": -15.54641,
+   "cog": 265.3,
+   "sog": 5.9,
+   "heading": 266,
+   "t": "2026-12-02T14:15:30Z",
    "nm": 26.8
-  },
-  {
-   "mmsi": "636091621",
-   "name": "CONTI GREENLAND",
-   "type": "tanker",
-   "type_code": 80,
-   "lat": 28.33356,
-   "lon": -15.88836,
-   "cog": 101.2,
-   "sog": 13.2,
-   "heading": 97,
-   "t": "2026-12-02T11:58:24Z",
-   "nm": 26.9
-  },
-  {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.24412,
-   "lon": -15.9238,
-   "cog": 130.8,
-   "sog": null,
-   "heading": 128,
-   "t": "2026-12-02T12:48:49Z",
-   "nm": 27.0
-  },
-  {
-   "mmsi": "255804690",
-   "name": "VETRA",
-   "type": null,
-   "type_code": null,
-   "lat": 28.50919,
-   "lon": -15.74439,
-   "cog": 39.0,
-   "sog": 11.9,
-   "heading": 41,
-   "t": "2026-12-02T12:08:26Z",
-   "nm": 27.6
-  },
-  {
-   "mmsi": "630001340",
-   "name": "PACIFIC GUARDIAN",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.39547,
-   "lon": -15.91237,
-   "cog": 137.9,
-   "sog": 4.9,
-   "heading": 130,
-   "t": "2026-12-02T11:51:21Z",
-   "nm": 29.8
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-02T14:16:38Z",
+   "type_code": 40
+  },
+  "266042000": {
+   "name": "ALVA",
+   "t": "2026-12-02T14:16:38Z"
+  },
+  "255805844": {
+   "name": "TROUPER",
+   "t": "2026-12-02T14:16:38Z"
+  },
   "255804690": {
    "name": "VETRA",
    "t": "2026-12-02T13:00:28Z"
@@ -160,19 +69,10 @@
    "name": "MIGUEL DE CERVANTES",
    "t": "2026-12-02T13:00:28Z"
   },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-02T12:49:23Z",
-   "type_code": 40
-  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-12-02T12:10:36Z",
    "type_code": 40
-  },
-  "266042000": {
-   "name": "ALVA",
-   "t": "2026-12-02T12:10:36Z"
   },
   "636017621": {
    "name": "HIGH WIND",
@@ -2954,11 +2854,6 @@
    "type_code": 37,
    "t": "2026-11-22T14:56:10Z",
    "name": "RUBIN"
-  },
-  "378114456": {
-   "name": "PRESSURE DROP",
-   "t": "2026-11-22T14:56:10Z",
-   "type_code": 36
   }
  }
 }
