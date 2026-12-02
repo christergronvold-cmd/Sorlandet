@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T20:26:10Z",
+ "generated_utc": "2026-12-02T22:07:11Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -34,6 +34,19 @@
    "nm": 3.0
   },
   {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09923,
+   "lon": -15.71192,
+   "cog": 242.0,
+   "sog": 0.0,
+   "heading": 142,
+   "t": "2026-12-02T22:06:49Z",
+   "nm": 15.3
+  },
+  {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
@@ -61,6 +74,11 @@
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-02T22:07:11Z",
+   "type_code": 40
+  },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
    "type_code": 40,
@@ -79,11 +97,6 @@
   "432411000": {
    "name": "CHOKYU MARU NO.35",
    "t": "2026-12-02T20:26:10Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-02T17:34:33Z",
-   "type_code": 40
   },
   "630001340": {
    "name": "PACIFIC GUARDIAN",
