@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-02T09:58:21Z",
+ "generated_utc": "2026-12-02T11:11:53Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
-  -15.4276
+  -15.4277
  ],
  "radius_nm": 30.0,
  "ships": [
@@ -21,17 +21,30 @@
    "nm": 1.7
   },
   {
-   "mmsi": "255805627",
-   "name": "SANTUCA B",
-   "type": "cargo",
-   "type_code": 71,
-   "lat": 28.23638,
-   "lon": -15.59898,
-   "cog": 99.5,
-   "sog": 15.0,
-   "heading": 99,
-   "t": "2026-12-02T08:20:00Z",
-   "nm": 10.6
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09918,
+   "lon": -15.71192,
+   "cog": 136.4,
+   "sog": 0.0,
+   "heading": 141,
+   "t": "2026-12-02T11:11:14Z",
+   "nm": 15.3
+  },
+  {
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.32183,
+   "lon": -15.80504,
+   "cog": 300.4,
+   "sog": null,
+   "heading": 304,
+   "t": "2026-12-02T11:10:03Z",
+   "nm": 22.6
   },
   {
    "mmsi": "636024460",
@@ -57,21 +70,31 @@
    "sog": 10.9,
    "heading": 111,
    "t": "2026-12-02T09:55:25Z",
-   "nm": 29.0
+   "nm": 28.9
   }
  ],
  "known": {
+  "630001340": {
+   "name": "PACIFIC GUARDIAN",
+   "type_code": 70,
+   "t": "2026-12-02T11:11:53Z"
+  },
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-12-02T11:11:53Z",
+   "type_code": 40
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-02T11:11:53Z"
+  },
   "224783000": {
    "name": "MIGUEL DE CERVANTES",
    "t": "2026-12-02T09:58:21Z"
   },
   "636015790": {
    "name": "TRITON",
-   "t": "2026-12-02T09:21:42Z"
-  },
-  "630001340": {
-   "name": "PACIFIC GUARDIAN",
-   "type_code": 70,
    "t": "2026-12-02T09:21:42Z"
   },
   "636024460": {
@@ -104,11 +127,6 @@
   "255805929": {
    "name": "MSC MICHELA",
    "t": "2026-12-02T06:39:36Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-12-02T03:57:18Z",
-   "type_code": 40
   },
   "224271630": {
    "name": "VB DORAMAS",
@@ -147,11 +165,6 @@
    "name": "BOREALIS",
    "t": "2026-12-01T20:40:23Z",
    "type_code": 60
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-12-01T20:31:41Z"
   },
   "255805843": {
    "name": "PANDA 002",
