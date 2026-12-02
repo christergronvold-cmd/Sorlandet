@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T16:46:50Z",
+ "generated_utc": "2026-12-02T16:55:48Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -86,6 +86,19 @@
    "nm": 19.5
   },
   {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.21394,
+   "lon": -15.87416,
+   "cog": 129.9,
+   "sog": null,
+   "heading": 129,
+   "t": "2026-12-02T16:52:59Z",
+   "nm": 24.0
+  },
+  {
    "mmsi": "630001340",
    "name": "PACIFIC GUARDIAN",
    "type": "cargo",
@@ -110,9 +123,36 @@
    "heading": 264,
    "t": "2026-12-02T16:46:04Z",
    "nm": 26.9
+  },
+  {
+   "mmsi": "636024973",
+   "name": "ARAGON",
+   "type": null,
+   "type_code": null,
+   "lat": 28.29976,
+   "lon": -15.95745,
+   "cog": 38.7,
+   "sog": 13.3,
+   "heading": 40,
+   "t": "2026-12-02T16:54:47Z",
+   "nm": 29.6
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-02T16:55:48Z",
+   "type_code": 40
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-02T16:55:48Z"
+  },
+  "636024973": {
+   "name": "ARAGON",
+   "t": "2026-12-02T16:55:48Z"
+  },
   "266042000": {
    "name": "ALVA",
    "t": "2026-12-02T16:46:50Z"
@@ -153,11 +193,6 @@
    "name": "MANISA AURORA",
    "t": "2026-12-02T14:26:59Z"
   },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-02T14:16:38Z",
-   "type_code": 40
-  },
   "255805844": {
    "name": "TROUPER",
    "t": "2026-12-02T14:16:38Z"
@@ -187,11 +222,6 @@
    "name": "EINSTEIN",
    "t": "2026-12-02T11:59:42Z",
    "type_code": 71
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-12-02T11:11:53Z"
   },
   "636015790": {
    "name": "TRITON",
@@ -2911,11 +2941,6 @@
   },
   "367541000": {
    "name": "AQUILA",
-   "t": "2026-11-22T15:28:41Z",
-   "type_code": 36
-  },
-  "235099477": {
-   "name": "TALULAH RUBY III",
    "t": "2026-11-22T15:28:41Z",
    "type_code": 36
   }
