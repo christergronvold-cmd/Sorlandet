@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T22:07:11Z",
+ "generated_utc": "2026-12-02T23:20:54Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -8,76 +8,46 @@
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "432411000",
-   "name": "CHOKYU MARU NO.35",
-   "type": null,
-   "type_code": null,
-   "lat": 28.13875,
-   "lon": -15.41747,
-   "cog": 125.9,
-   "sog": 0.0,
-   "heading": 0,
-   "t": "2026-12-02T20:24:51Z",
-   "nm": 0.7
-  },
-  {
-   "mmsi": "224787000",
-   "name": "BAHIA CARGO",
-   "type": "cargo",
-   "type_code": 79,
-   "lat": 28.11703,
-   "lon": -15.38053,
-   "cog": 86.8,
-   "sog": 17.7,
-   "heading": 85,
-   "t": "2026-12-02T20:24:27Z",
-   "nm": 3.0
-  },
-  {
    "mmsi": "224131000",
    "name": "BAJAMAR EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.09923,
-   "lon": -15.71192,
-   "cog": 242.0,
+   "lat": 28.09917,
+   "lon": -15.71196,
+   "cog": 210.7,
    "sog": 0.0,
    "heading": 142,
-   "t": "2026-12-02T22:06:49Z",
+   "t": "2026-12-02T23:18:09Z",
    "nm": 15.3
   },
   {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.20517,
-   "lon": -15.86893,
-   "cog": 310.8,
-   "sog": null,
-   "heading": 313,
-   "t": "2026-12-02T20:26:05Z",
-   "nm": 23.6
-  },
-  {
-   "mmsi": "224781000",
-   "name": "VOLCAN DE TAGORO",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.35822,
-   "lon": -15.83338,
-   "cog": 290.3,
-   "sog": null,
-   "heading": 288,
-   "t": "2026-12-02T20:24:05Z",
-   "nm": 25.0
+   "mmsi": "319038700",
+   "name": "FREYA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.4122,
+   "lon": -15.37246,
+   "cog": 256.4,
+   "sog": 8.2,
+   "heading": 244,
+   "t": "2026-12-02T23:20:46Z",
+   "nm": 16.2
   }
  ],
  "known": {
   "224131000": {
    "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-02T22:07:11Z",
+   "t": "2026-12-02T23:20:54Z",
    "type_code": 40
+  },
+  "538010664": {
+   "name": "NOBLE VENTURER",
+   "type_code": 90,
+   "t": "2026-12-02T23:20:54Z"
+  },
+  "319038700": {
+   "name": "FREYA",
+   "t": "2026-12-02T23:20:54Z"
   },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
@@ -927,11 +897,6 @@
    "name": "BREUGHEL",
    "type_code": 33,
    "t": "2026-11-26T11:39:22Z"
-  },
-  "538010664": {
-   "name": "NOBLE VENTURER",
-   "type_code": 90,
-   "t": "2026-11-26T11:06:51Z"
   },
   "225993385": {
    "name": "VB BANDAMA",
@@ -2873,11 +2838,6 @@
   "232056883": {
    "type_code": 36,
    "t": "2026-11-22T15:28:41Z"
-  },
-  "367541000": {
-   "name": "AQUILA",
-   "t": "2026-11-22T15:28:41Z",
-   "type_code": 36
   }
  }
 }
