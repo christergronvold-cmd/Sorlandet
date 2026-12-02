@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T11:59:42Z",
+ "generated_utc": "2026-12-02T12:10:36Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -12,13 +12,13 @@
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.09918,
-   "lon": -15.71192,
-   "cog": 136.4,
-   "sog": 0.0,
-   "heading": 141,
-   "t": "2026-12-02T11:11:14Z",
-   "nm": 15.3
+   "lat": 28.12536,
+   "lon": -15.75358,
+   "cog": 310.3,
+   "sog": null,
+   "heading": 312,
+   "t": "2026-12-02T12:09:43Z",
+   "nm": 17.3
   },
   {
    "mmsi": "224783000",
@@ -32,6 +32,19 @@
    "heading": 312,
    "t": "2026-12-02T11:58:47Z",
    "nm": 17.9
+  },
+  {
+   "mmsi": "636017621",
+   "name": "HIGH WIND",
+   "type": null,
+   "type_code": null,
+   "lat": 28.45427,
+   "lon": -15.25009,
+   "cog": 195.2,
+   "sog": 12.0,
+   "heading": 196,
+   "t": "2026-12-02T12:08:37Z",
+   "nm": 20.8
   },
   {
    "mmsi": "224781000",
@@ -60,6 +73,19 @@
    "nm": 23.7
   },
   {
+   "mmsi": "266042000",
+   "name": "ALVA",
+   "type": null,
+   "type_code": null,
+   "lat": 27.74694,
+   "lon": -15.31649,
+   "cog": 250.7,
+   "sog": 6.7,
+   "heading": 264,
+   "t": "2026-12-02T12:08:34Z",
+   "nm": 24.7
+  },
+  {
    "mmsi": "211314620",
    "name": null,
    "type": null,
@@ -86,6 +112,19 @@
    "nm": 26.8
   },
   {
+   "mmsi": "255804690",
+   "name": "VETRA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.50919,
+   "lon": -15.74439,
+   "cog": 39.0,
+   "sog": 11.9,
+   "heading": 41,
+   "t": "2026-12-02T12:08:26Z",
+   "nm": 27.5
+  },
+  {
    "mmsi": "630001340",
    "name": "PACIFIC GUARDIAN",
    "type": "cargo",
@@ -100,6 +139,27 @@
   }
  ],
  "known": {
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-12-02T12:10:36Z",
+   "type_code": 40
+  },
+  "266042000": {
+   "name": "ALVA",
+   "t": "2026-12-02T12:10:36Z"
+  },
+  "255804690": {
+   "name": "VETRA",
+   "t": "2026-12-02T12:10:36Z"
+  },
+  "636017621": {
+   "name": "HIGH WIND",
+   "t": "2026-12-02T12:10:36Z"
+  },
+  "211841170": {
+   "type_code": 36,
+   "t": "2026-12-02T12:10:36Z"
+  },
   "224783000": {
    "name": "MIGUEL DE CERVANTES",
    "t": "2026-12-02T11:59:42Z"
@@ -118,11 +178,6 @@
    "name": "PACIFIC GUARDIAN",
    "type_code": 70,
    "t": "2026-12-02T11:51:55Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-12-02T11:11:53Z",
-   "type_code": 40
   },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
@@ -2591,10 +2646,6 @@
    "type_code": 37,
    "t": "2026-11-22T23:43:43Z"
   },
-  "266042000": {
-   "name": "ALVA",
-   "t": "2026-11-22T23:11:14Z"
-  },
   "636019354": {
    "name": "PACIFIC MERMAID",
    "t": "2026-11-22T23:11:14Z"
@@ -2893,21 +2944,6 @@
   },
   "378114456": {
    "name": "PRESSURE DROP",
-   "t": "2026-11-22T14:56:10Z",
-   "type_code": 36
-  },
-  "244780246": {
-   "type_code": 37,
-   "t": "2026-11-22T14:56:10Z",
-   "name": "NEXTGEN BY JAJO"
-  },
-  "265049530": {
-   "name": "NEMO",
-   "t": "2026-11-22T14:56:10Z",
-   "type_code": 36
-  },
-  "211860780": {
-   "name": "KARIBU",
    "t": "2026-11-22T14:56:10Z",
    "type_code": 36
   }
