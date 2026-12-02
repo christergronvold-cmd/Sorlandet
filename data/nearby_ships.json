@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T15:30:30Z",
+ "generated_utc": "2026-12-02T16:11:50Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -73,6 +73,19 @@
    "nm": 13.7
   },
   {
+   "mmsi": "224388000",
+   "name": "BANADEROS EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.15551,
+   "lon": -15.79538,
+   "cog": 310.2,
+   "sog": null,
+   "heading": 310,
+   "t": "2026-12-02T16:11:03Z",
+   "nm": 19.5
+  },
+  {
    "mmsi": "224131000",
    "name": "BAJAMAR EXPRESS",
    "type": "high-speed craft",
@@ -90,19 +103,28 @@
    "name": "ALVA",
    "type": null,
    "type_code": null,
-   "lat": 27.74876,
-   "lon": -15.68862,
-   "cog": 292.4,
-   "sog": 6.5,
-   "heading": 292,
-   "t": "2026-12-02T15:29:39Z",
-   "nm": 27.6
+   "lat": 27.7726,
+   "lon": -15.70686,
+   "cog": 330.3,
+   "sog": 3.5,
+   "heading": 338,
+   "t": "2026-12-02T16:09:30Z",
+   "nm": 26.8
   }
  ],
  "known": {
   "266042000": {
    "name": "ALVA",
-   "t": "2026-12-02T15:30:30Z"
+   "t": "2026-12-02T16:11:50Z"
+  },
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-12-02T16:11:50Z",
+   "type_code": 40
+  },
+  "247062400": {
+   "name": "MARITEA",
+   "t": "2026-12-02T16:11:50Z"
   },
   "224271630": {
    "name": "VB DORAMAS",
@@ -138,11 +160,6 @@
   "224783000": {
    "name": "MIGUEL DE CERVANTES",
    "t": "2026-12-02T13:00:28Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-12-02T12:10:36Z",
-   "type_code": 40
   },
   "636017621": {
    "name": "HIGH WIND",
@@ -2901,10 +2918,6 @@
    "name": "TALULAH RUBY III",
    "t": "2026-11-22T15:28:41Z",
    "type_code": 36
-  },
-  "319352900": {
-   "name": "MAELYNN ROSE",
-   "t": "2026-11-22T15:28:41Z"
   }
  }
 }
