@@ -1,79 +1,70 @@
 {
- "generated_utc": "2026-12-02T03:57:18Z",
+ "generated_utc": "2026-12-02T06:39:36Z",
  "source": "aisstream.io",
  "centre": [
-  28.145,
-  -15.4267
+  28.146,
+  -15.4276
  ],
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "432411000",
-   "name": "CHOKYU MARU NO.35",
+   "mmsi": "255805929",
+   "name": "MSC MICHELA",
    "type": null,
    "type_code": null,
-   "lat": 28.13876,
-   "lon": -15.41747,
-   "cog": 125.9,
-   "sog": 0.0,
-   "heading": 359,
-   "t": "2026-12-02T02:10:34Z",
-   "nm": 0.6
+   "lat": 28.13099,
+   "lon": -15.41168,
+   "cog": 247.3,
+   "sog": 0.2,
+   "heading": 2,
+   "t": "2026-12-02T06:36:50Z",
+   "nm": 1.2
   },
   {
-   "mmsi": "224271630",
-   "name": "VB DORAMAS",
-   "type": "tug",
-   "type_code": 52,
-   "lat": 28.1148,
-   "lon": -15.40348,
-   "cog": 264.5,
-   "sog": 3.2,
-   "heading": 276,
-   "t": "2026-12-02T03:54:57Z",
-   "nm": 2.2
-  },
-  {
-   "mmsi": "255916271",
-   "name": "MSC SALINA III",
+   "mmsi": "224787000",
+   "name": "BAHIA CARGO",
    "type": "cargo",
-   "type_code": 70,
-   "lat": 28.11175,
-   "lon": -15.39653,
-   "cog": 284.6,
-   "sog": 1.4,
-   "heading": 284,
-   "t": "2026-12-02T03:50:19Z",
-   "nm": 2.6
+   "type_code": 79,
+   "lat": 28.27766,
+   "lon": -15.63216,
+   "cog": 106.0,
+   "sog": 17.2,
+   "heading": 105,
+   "t": "2026-12-02T06:38:53Z",
+   "nm": 13.4
   },
   {
-   "mmsi": "538010623",
-   "name": "NOBLE  VALIANT",
-   "type": "other",
-   "type_code": 99,
-   "lat": 28.31862,
-   "lon": -15.32254,
-   "cog": 244.3,
-   "sog": 0.1,
-   "heading": 53,
-   "t": "2026-12-02T02:04:25Z",
-   "nm": 11.8
-  },
-  {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09919,
-   "lon": -15.71192,
-   "cog": 244.2,
-   "sog": 0.0,
-   "heading": 142,
-   "t": "2026-12-02T03:54:32Z",
-   "nm": 15.4
+   "mmsi": "538010230",
+   "name": "ADVENTURE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.41528,
+   "lon": -15.84159,
+   "cog": 40.4,
+   "sog": 11.1,
+   "heading": 42,
+   "t": "2026-12-02T06:36:50Z",
+   "nm": 27.2
   }
  ],
  "known": {
+  "224787000": {
+   "name": "BAHIA CARGO",
+   "t": "2026-12-02T06:39:36Z",
+   "type_code": 79
+  },
+  "538010230": {
+   "name": "ADVENTURE",
+   "t": "2026-12-02T06:39:36Z"
+  },
+  "255805929": {
+   "name": "MSC MICHELA",
+   "t": "2026-12-02T06:39:36Z"
+  },
+  "310378000": {
+   "name": "LNG SOKOTO",
+   "t": "2026-12-02T06:39:36Z"
+  },
   "224388000": {
    "name": "BANADEROS EXPRESS",
    "t": "2026-12-02T03:57:18Z",
@@ -97,11 +88,6 @@
    "name": "NOBLE  VALIANT",
    "t": "2026-12-02T02:06:25Z",
    "type_code": 99
-  },
-  "224787000": {
-   "name": "BAHIA CARGO",
-   "t": "2026-12-01T23:32:20Z",
-   "type_code": 79
   },
   "255805627": {
    "name": "SANTUCA B",
@@ -2873,21 +2859,6 @@
    "type_code": 36,
    "t": "2026-11-22T14:56:10Z",
    "name": "RIBELLE"
-  },
-  "368482970": {
-   "name": "ZEITGEIST",
-   "type_code": 36,
-   "t": "2026-11-22T14:23:44Z"
-  },
-  "368505440": {
-   "name": "LUNA BLU",
-   "t": "2026-11-22T14:23:44Z",
-   "type_code": 36
-  },
-  "316053714": {
-   "name": "SALIX",
-   "type_code": 36,
-   "t": "2026-11-22T14:23:44Z"
   }
  }
 }
