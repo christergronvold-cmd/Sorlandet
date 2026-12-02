@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T07:14:38Z",
+ "generated_utc": "2026-12-02T08:22:47Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -19,6 +19,19 @@
    "heading": 2,
    "t": "2026-12-02T06:36:50Z",
    "nm": 1.2
+  },
+  {
+   "mmsi": "255805627",
+   "name": "SANTUCA B",
+   "type": "cargo",
+   "type_code": 71,
+   "lat": 28.23638,
+   "lon": -15.59898,
+   "cog": 99.5,
+   "sog": 15.0,
+   "heading": 99,
+   "t": "2026-12-02T08:20:00Z",
+   "nm": 10.6
   },
   {
    "mmsi": "224787000",
@@ -47,19 +60,6 @@
    "nm": 18.5
   },
   {
-   "mmsi": "255805627",
-   "name": "SANTUCA B",
-   "type": "cargo",
-   "type_code": 71,
-   "lat": 28.28263,
-   "lon": -15.90224,
-   "cog": 104.1,
-   "sog": 14.9,
-   "heading": 103,
-   "t": "2026-12-02T07:14:12Z",
-   "nm": 26.4
-  },
-  {
    "mmsi": "538010230",
    "name": "ADVENTURE",
    "type": null,
@@ -74,14 +74,14 @@
   }
  ],
  "known": {
+  "255805627": {
+   "name": "SANTUCA B",
+   "t": "2026-12-02T08:22:47Z",
+   "type_code": 71
+  },
   "310378000": {
    "name": "LNG SOKOTO",
    "t": "2026-12-02T07:14:38Z"
-  },
-  "255805627": {
-   "name": "SANTUCA B",
-   "t": "2026-12-02T07:14:38Z",
-   "type_code": 71
   },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
