@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T02:11:36Z",
+ "generated_utc": "2026-12-02T03:50:31Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -19,6 +19,19 @@
    "heading": 359,
    "t": "2026-12-02T02:10:34Z",
    "nm": 0.6
+  },
+  {
+   "mmsi": "255916271",
+   "name": "MSC SALINA III",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.11175,
+   "lon": -15.39653,
+   "cog": 284.6,
+   "sog": 1.4,
+   "heading": 284,
+   "t": "2026-12-02T03:50:19Z",
+   "nm": 2.6
   },
   {
    "mmsi": "538010623",
@@ -48,6 +61,11 @@
   }
  ],
  "known": {
+  "255916271": {
+   "name": "MSC SALINA III",
+   "t": "2026-12-02T03:50:31Z",
+   "type_code": 70
+  },
   "432411000": {
    "name": "CHOKYU MARU NO.35",
    "t": "2026-12-02T02:11:36Z"
@@ -90,11 +108,6 @@
    "name": "CHOKYU MARU NO.7",
    "t": "2026-12-01T22:18:00Z",
    "type_code": 30
-  },
-  "255916271": {
-   "name": "MSC SALINA III",
-   "t": "2026-12-01T22:12:45Z",
-   "type_code": 70
   },
   "311000987": {
    "name": "BOREALIS",
