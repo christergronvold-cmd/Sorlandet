@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T14:16:38Z",
+ "generated_utc": "2026-12-02T14:26:59Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "247418400",
+   "name": "MANISA AURORA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.14555,
+   "lon": -15.42004,
+   "cog": 275.4,
+   "sog": 0.0,
+   "heading": 0,
+   "t": "2026-12-02T14:25:51Z",
+   "nm": 0.4
+  },
   {
    "mmsi": "224783000",
    "name": "MIGUEL DE CERVANTES",
@@ -48,6 +61,10 @@
   }
  ],
  "known": {
+  "247418400": {
+   "name": "MANISA AURORA",
+   "t": "2026-12-02T14:26:59Z"
+  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-12-02T14:16:38Z",
@@ -2849,11 +2866,6 @@
   "378112913": {
    "type_code": 37,
    "t": "2026-11-22T15:28:41Z"
-  },
-  "211229240": {
-   "type_code": 37,
-   "t": "2026-11-22T14:56:10Z",
-   "name": "RUBIN"
   }
  }
 }
