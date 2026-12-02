@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T00:42:14Z",
+ "generated_utc": "2026-12-02T00:49:49Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "538010623",
+   "name": "NOBLE  VALIANT",
+   "type": "other",
+   "type_code": 99,
+   "lat": 28.31862,
+   "lon": -15.32254,
+   "cog": 233.7,
+   "sog": 0.2,
+   "heading": 53,
+   "t": "2026-12-02T00:48:24Z",
+   "nm": 11.8
+  },
   {
    "mmsi": "224787000",
    "name": "BAHIA CARGO",
@@ -35,6 +48,11 @@
   }
  ],
  "known": {
+  "538010623": {
+   "name": "NOBLE  VALIANT",
+   "t": "2026-12-02T00:49:49Z",
+   "type_code": 99
+  },
   "224787000": {
    "name": "BAHIA CARGO",
    "t": "2026-12-01T23:32:20Z",
@@ -78,11 +96,6 @@
    "name": "BOREALIS",
    "t": "2026-12-01T20:40:23Z",
    "type_code": 60
-  },
-  "538010623": {
-   "name": "NOBLE  VALIANT",
-   "t": "2026-12-01T20:40:23Z",
-   "type_code": 99
   },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
