@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T06:39:36Z",
+ "generated_utc": "2026-12-02T07:14:38Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -34,6 +34,32 @@
    "nm": 13.4
   },
   {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.14237,
+   "lon": -15.77623,
+   "cog": 133.2,
+   "sog": null,
+   "heading": 129,
+   "t": "2026-12-02T07:14:31Z",
+   "nm": 18.5
+  },
+  {
+   "mmsi": "255805627",
+   "name": "SANTUCA B",
+   "type": "cargo",
+   "type_code": 71,
+   "lat": 28.28263,
+   "lon": -15.90224,
+   "cog": 104.1,
+   "sog": 14.9,
+   "heading": 103,
+   "t": "2026-12-02T07:14:12Z",
+   "nm": 26.4
+  },
+  {
    "mmsi": "538010230",
    "name": "ADVENTURE",
    "type": null,
@@ -48,6 +74,20 @@
   }
  ],
  "known": {
+  "310378000": {
+   "name": "LNG SOKOTO",
+   "t": "2026-12-02T07:14:38Z"
+  },
+  "255805627": {
+   "name": "SANTUCA B",
+   "t": "2026-12-02T07:14:38Z",
+   "type_code": 71
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-02T07:14:38Z",
+   "type_code": 40
+  },
   "224787000": {
    "name": "BAHIA CARGO",
    "t": "2026-12-02T06:39:36Z",
@@ -59,10 +99,6 @@
   },
   "255805929": {
    "name": "MSC MICHELA",
-   "t": "2026-12-02T06:39:36Z"
-  },
-  "310378000": {
-   "name": "LNG SOKOTO",
    "t": "2026-12-02T06:39:36Z"
   },
   "224388000": {
@@ -88,11 +124,6 @@
    "name": "NOBLE  VALIANT",
    "t": "2026-12-02T02:06:25Z",
    "type_code": 99
-  },
-  "255805627": {
-   "name": "SANTUCA B",
-   "t": "2026-12-01T23:32:20Z",
-   "type_code": 71
   },
   "538006053": {
    "name": "ARDMORE DAUNTLESS",
@@ -126,11 +157,6 @@
    "name": "BOLETTE",
    "t": "2026-12-01T19:48:31Z",
    "type_code": 69
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-01T19:40:43Z",
-   "type_code": 40
   },
   "538012843": {
    "name": "ACE ARISTOTELIS",
