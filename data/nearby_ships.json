@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T11:51:55Z",
+ "generated_utc": "2026-12-02T11:59:42Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -25,13 +25,13 @@
    "name": "MIGUEL DE CERVANTES",
    "type": null,
    "type_code": null,
-   "lat": 28.29816,
-   "lon": -15.70853,
-   "cog": 326.2,
-   "sog": 3.6,
-   "heading": 338,
-   "t": "2026-12-02T11:51:48Z",
-   "nm": 17.4
+   "lat": 28.30239,
+   "lon": -15.7154,
+   "cog": 298.5,
+   "sog": 3.5,
+   "heading": 312,
+   "t": "2026-12-02T11:58:47Z",
+   "nm": 17.9
   },
   {
    "mmsi": "224781000",
@@ -47,17 +47,43 @@
    "nm": 22.6
   },
   {
-   "mmsi": "636091621",
-   "name": "CONTI GREENLAND",
+   "mmsi": "210101000",
+   "name": "EINSTEIN",
+   "type": "cargo",
+   "type_code": 71,
+   "lat": 28.33647,
+   "lon": -15.82047,
+   "cog": 286.0,
+   "sog": 15.2,
+   "heading": 290,
+   "t": "2026-12-02T11:58:13Z",
+   "nm": 23.7
+  },
+  {
+   "mmsi": "211314620",
+   "name": null,
    "type": null,
    "type_code": null,
-   "lat": 28.33885,
-   "lon": -15.91906,
+   "lat": 28.19063,
+   "lon": -15.93081,
+   "cog": 286.3,
+   "sog": 5.3,
+   "heading": null,
+   "t": "2026-12-02T11:57:54Z",
+   "nm": 26.8
+  },
+  {
+   "mmsi": "636091621",
+   "name": "CONTI GREENLAND",
+   "type": "tanker",
+   "type_code": 80,
+   "lat": 28.33356,
+   "lon": -15.88836,
    "cog": 101.2,
    "sog": 13.2,
    "heading": 97,
-   "t": "2026-12-02T11:50:55Z",
-   "nm": 28.5
+   "t": "2026-12-02T11:58:24Z",
+   "nm": 26.8
   },
   {
    "mmsi": "630001340",
@@ -74,17 +100,23 @@
   }
  ],
  "known": {
-  "630001340": {
-   "name": "PACIFIC GUARDIAN",
-   "type_code": 70,
-   "t": "2026-12-02T11:51:55Z"
-  },
   "224783000": {
    "name": "MIGUEL DE CERVANTES",
-   "t": "2026-12-02T11:51:55Z"
+   "t": "2026-12-02T11:59:42Z"
   },
   "636091621": {
    "name": "CONTI GREENLAND",
+   "t": "2026-12-02T11:59:42Z",
+   "type_code": 80
+  },
+  "210101000": {
+   "name": "EINSTEIN",
+   "t": "2026-12-02T11:59:42Z",
+   "type_code": 71
+  },
+  "630001340": {
+   "name": "PACIFIC GUARDIAN",
+   "type_code": 70,
    "t": "2026-12-02T11:51:55Z"
   },
   "224388000": {
@@ -1837,11 +1869,6 @@
    "name": "OBORISHTE",
    "type_code": 70,
    "t": "2026-11-25T21:32:08Z"
-  },
-  "210101000": {
-   "name": "EINSTEIN",
-   "t": "2026-11-25T19:52:21Z",
-   "type_code": 71
   },
   "310562000": {
    "name": "VENTURA",
