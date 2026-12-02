@@ -1,92 +1,85 @@
 {
- "generated_utc": "2026-12-02T17:34:33Z",
+ "generated_utc": "2026-12-02T20:26:10Z",
  "source": "aisstream.io",
  "centre": [
-  28.145,
-  -15.4267
+  28.146,
+  -15.4276
  ],
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "224098930",
-   "name": "BERRIZ SAN FRANCISCO",
+   "mmsi": "432411000",
+   "name": "CHOKYU MARU NO.35",
    "type": null,
    "type_code": null,
-   "lat": 28.14645,
-   "lon": -15.4241,
-   "cog": null,
+   "lat": 28.13875,
+   "lon": -15.41747,
+   "cog": 125.9,
    "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-02T16:45:15Z",
-   "nm": 0.2
+   "heading": 0,
+   "t": "2026-12-02T20:24:51Z",
+   "nm": 0.7
   },
   {
-   "mmsi": "224131000",
-   "name": "BAJAMAR EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09919,
-   "lon": -15.71193,
-   "cog": 110.1,
-   "sog": 0.0,
-   "heading": 141,
-   "t": "2026-12-02T17:34:17Z",
-   "nm": 15.4
+   "mmsi": "224787000",
+   "name": "BAHIA CARGO",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.11703,
+   "lon": -15.38053,
+   "cog": 86.8,
+   "sog": 17.7,
+   "heading": 85,
+   "t": "2026-12-02T20:24:27Z",
+   "nm": 3.0
   },
   {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.15551,
-   "lon": -15.79538,
-   "cog": 310.2,
+   "lat": 28.20517,
+   "lon": -15.86893,
+   "cog": 310.8,
    "sog": null,
-   "heading": 310,
-   "t": "2026-12-02T16:11:03Z",
-   "nm": 19.5
+   "heading": 313,
+   "t": "2026-12-02T20:26:05Z",
+   "nm": 23.6
   },
   {
-   "mmsi": "630001340",
-   "name": "PACIFIC GUARDIAN",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.56002,
-   "lon": -15.50137,
-   "cog": 24.1,
-   "sog": 3.7,
-   "heading": 7,
-   "t": "2026-12-02T17:33:26Z",
-   "nm": 25.2
-  },
-  {
-   "mmsi": "266042000",
-   "name": "ALVA",
-   "type": null,
-   "type_code": null,
-   "lat": 27.7741,
-   "lon": -15.71163,
-   "cog": 255.6,
-   "sog": 3.1,
-   "heading": 264,
-   "t": "2026-12-02T16:46:04Z",
-   "nm": 26.9
-  },
-  {
-   "mmsi": "636024973",
-   "name": "ARAGON",
-   "type": null,
-   "type_code": null,
-   "lat": 28.29976,
-   "lon": -15.95745,
-   "cog": 38.7,
-   "sog": 13.3,
-   "heading": 40,
-   "t": "2026-12-02T16:54:47Z",
-   "nm": 29.6
+   "mmsi": "224781000",
+   "name": "VOLCAN DE TAGORO",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.35822,
+   "lon": -15.83338,
+   "cog": 290.3,
+   "sog": null,
+   "heading": 288,
+   "t": "2026-12-02T20:24:05Z",
+   "nm": 25.0
   }
  ],
  "known": {
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-02T20:26:10Z"
+  },
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-12-02T20:26:10Z",
+   "type_code": 40
+  },
+  "224787000": {
+   "name": "BAHIA CARGO",
+   "t": "2026-12-02T20:26:10Z",
+   "type_code": 79
+  },
+  "432411000": {
+   "name": "CHOKYU MARU NO.35",
+   "t": "2026-12-02T20:26:10Z"
+  },
   "224131000": {
    "name": "BAJAMAR EXPRESS",
    "t": "2026-12-02T17:34:33Z",
@@ -96,11 +89,6 @@
    "name": "PACIFIC GUARDIAN",
    "type_code": 70,
    "t": "2026-12-02T17:34:33Z"
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-12-02T16:55:48Z"
   },
   "636024973": {
    "name": "ARAGON",
@@ -113,11 +101,6 @@
   "224098930": {
    "name": "BERRIZ SAN FRANCISCO",
    "t": "2026-12-02T16:46:50Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-12-02T16:11:50Z",
-   "type_code": 40
   },
   "247062400": {
    "name": "MARITEA",
@@ -188,11 +171,6 @@
    "name": "LNG SOKOTO",
    "t": "2026-12-02T07:14:38Z"
   },
-  "224787000": {
-   "name": "BAHIA CARGO",
-   "t": "2026-12-02T06:39:36Z",
-   "type_code": 79
-  },
   "538010230": {
    "name": "ADVENTURE",
    "t": "2026-12-02T06:39:36Z"
@@ -205,10 +183,6 @@
    "name": "MSC SALINA III",
    "t": "2026-12-02T03:50:31Z",
    "type_code": 70
-  },
-  "432411000": {
-   "name": "CHOKYU MARU NO.35",
-   "t": "2026-12-02T02:11:36Z"
   },
   "538010623": {
    "name": "NOBLE  VALIANT",
