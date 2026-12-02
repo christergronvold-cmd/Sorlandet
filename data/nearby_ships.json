@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T09:21:42Z",
+ "generated_utc": "2026-12-02T09:58:21Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -45,9 +45,26 @@
    "heading": 207,
    "t": "2026-12-02T09:20:08Z",
    "nm": 25.8
+  },
+  {
+   "mmsi": "224783000",
+   "name": "MIGUEL DE CERVANTES",
+   "type": null,
+   "type_code": null,
+   "lat": 28.37692,
+   "lon": -15.90821,
+   "cog": 116.4,
+   "sog": 10.9,
+   "heading": 111,
+   "t": "2026-12-02T09:55:25Z",
+   "nm": 29.0
   }
  ],
  "known": {
+  "224783000": {
+   "name": "MIGUEL DE CERVANTES",
+   "t": "2026-12-02T09:58:21Z"
+  },
   "636015790": {
    "name": "TRITON",
    "t": "2026-12-02T09:21:42Z"
@@ -2853,10 +2870,6 @@
   "247433870": {
    "name": "LADY GIO'",
    "type_code": 36,
-   "t": "2026-11-22T14:56:10Z"
-  },
-  "319315900": {
-   "name": "MAIA",
    "t": "2026-11-22T14:56:10Z"
   }
  }
