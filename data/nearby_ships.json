@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-02T03:50:31Z",
+ "generated_utc": "2026-12-02T03:57:18Z",
  "source": "aisstream.io",
  "centre": [
   28.145,
@@ -19,6 +19,19 @@
    "heading": 359,
    "t": "2026-12-02T02:10:34Z",
    "nm": 0.6
+  },
+  {
+   "mmsi": "224271630",
+   "name": "VB DORAMAS",
+   "type": "tug",
+   "type_code": 52,
+   "lat": 28.1148,
+   "lon": -15.40348,
+   "cog": 264.5,
+   "sog": 3.2,
+   "heading": 276,
+   "t": "2026-12-02T03:54:57Z",
+   "nm": 2.2
   },
   {
    "mmsi": "255916271",
@@ -51,16 +64,26 @@
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.09918,
+   "lat": 28.09919,
    "lon": -15.71192,
-   "cog": 209.7,
+   "cog": 244.2,
    "sog": 0.0,
-   "heading": 141,
-   "t": "2026-12-02T02:05:56Z",
+   "heading": 142,
+   "t": "2026-12-02T03:54:32Z",
    "nm": 15.4
   }
  ],
  "known": {
+  "224388000": {
+   "name": "BANADEROS EXPRESS",
+   "t": "2026-12-02T03:57:18Z",
+   "type_code": 40
+  },
+  "224271630": {
+   "name": "VB DORAMAS",
+   "t": "2026-12-02T03:57:18Z",
+   "type_code": 52
+  },
   "255916271": {
    "name": "MSC SALINA III",
    "t": "2026-12-02T03:50:31Z",
@@ -69,11 +92,6 @@
   "432411000": {
    "name": "CHOKYU MARU NO.35",
    "t": "2026-12-02T02:11:36Z"
-  },
-  "224388000": {
-   "name": "BANADEROS EXPRESS",
-   "t": "2026-12-02T02:06:25Z",
-   "type_code": 40
   },
   "538010623": {
    "name": "NOBLE  VALIANT",
@@ -98,11 +116,6 @@
    "name": "MEIN SCHIFF 7",
    "t": "2026-12-01T22:59:50Z",
    "type_code": 60
-  },
-  "224271630": {
-   "name": "VB DORAMAS",
-   "t": "2026-12-01T22:21:57Z",
-   "type_code": 52
   },
   "431704520": {
    "name": "CHOKYU MARU NO.7",
