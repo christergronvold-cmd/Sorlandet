@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T06:27:54Z",
+ "generated_utc": "2026-12-03T06:35:39Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "629009356",
+   "name": "ATLANTIC WHALE",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.1434,
+   "lon": -15.4202,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": 0,
+   "t": "2026-12-03T06:35:04Z",
+   "nm": 0.4
+  },
   {
    "mmsi": "341224001",
    "name": "JOHN PAUL DE JORIA",
@@ -19,6 +32,19 @@
    "heading": 1,
    "t": "2026-12-03T05:53:02Z",
    "nm": 0.4
+  },
+  {
+   "mmsi": "256750000",
+   "name": "MEIN SCHIFF 7",
+   "type": "passenger",
+   "type_code": 60,
+   "lat": 28.13945,
+   "lon": -15.4214,
+   "cog": 326.0,
+   "sog": 0.0,
+   "heading": 136,
+   "t": "2026-12-03T06:33:32Z",
+   "nm": 0.5
   },
   {
    "mmsi": "432411000",
@@ -47,6 +73,19 @@
    "nm": 0.8
   },
   {
+   "mmsi": "352005985",
+   "name": "HARENGUS",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.15226,
+   "lon": -15.41206,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": 180,
+   "t": "2026-12-03T06:33:40Z",
+   "nm": 0.9
+  },
+  {
    "mmsi": "563176300",
    "name": "LOWLANDS FREEDOM",
    "type": "cargo",
@@ -64,13 +103,13 @@
    "name": "HERCULES SUN",
    "type": "tanker",
    "type_code": 80,
-   "lat": 28.15104,
-   "lon": -15.40042,
-   "cog": 254.0,
-   "sog": 3.0,
-   "heading": 217,
-   "t": "2026-12-03T06:26:44Z",
-   "nm": 1.5
+   "lat": 28.13884,
+   "lon": -15.40192,
+   "cog": 179.0,
+   "sog": 9.1,
+   "heading": 178,
+   "t": "2026-12-03T06:32:58Z",
+   "nm": 1.4
   },
   {
    "mmsi": "311001096",
@@ -88,8 +127,8 @@
   {
    "mmsi": "255805844",
    "name": "TROUPER",
-   "type": null,
-   "type_code": null,
+   "type": "cargo",
+   "type_code": 79,
    "lat": 28.20299,
    "lon": -15.3935,
    "cog": 110.0,
@@ -97,6 +136,19 @@
    "heading": 110,
    "t": "2026-12-03T05:52:45Z",
    "nm": 3.9
+  },
+  {
+   "mmsi": "503113460",
+   "name": null,
+   "type": null,
+   "type_code": null,
+   "lat": 28.19146,
+   "lon": -15.27439,
+   "cog": 251.0,
+   "sog": 4.0,
+   "heading": 251,
+   "t": "2026-12-03T06:35:18Z",
+   "nm": 8.6
   },
   {
    "mmsi": "255917359",
@@ -116,13 +168,13 @@
    "name": "NAUTILUS I",
    "type": null,
    "type_code": null,
-   "lat": 28.10837,
-   "lon": -15.2502,
-   "cog": 101.0,
-   "sog": 3.0,
-   "heading": 95,
-   "t": "2026-12-03T05:52:40Z",
-   "nm": 9.7
+   "lat": 28.10704,
+   "lon": -15.23093,
+   "cog": 73.0,
+   "sog": 0.3,
+   "heading": 41,
+   "t": "2026-12-03T06:35:01Z",
+   "nm": 10.7
   },
   {
    "mmsi": "503113310",
@@ -138,6 +190,19 @@
    "nm": 14.9
   },
   {
+   "mmsi": "636024905",
+   "name": "MSC ESHA III",
+   "type": "cargo",
+   "type_code": 74,
+   "lat": 28.31746,
+   "lon": -15.14372,
+   "cog": 56.0,
+   "sog": 8.9,
+   "heading": 55,
+   "t": "2026-12-03T06:34:01Z",
+   "nm": 18.2
+  },
+  {
    "mmsi": "225430000",
    "name": "VILLA DE TAZACORTE",
    "type": "cargo",
@@ -149,6 +214,45 @@
    "heading": 249,
    "t": "2026-12-03T05:17:10Z",
    "nm": 18.2
+  },
+  {
+   "mmsi": "368116130",
+   "name": "SMALL WORLD III",
+   "type": null,
+   "type_code": null,
+   "lat": 28.29631,
+   "lon": -15.12416,
+   "cog": 248.0,
+   "sog": 6.0,
+   "heading": 248,
+   "t": "2026-12-03T06:35:09Z",
+   "nm": 18.4
+  },
+  {
+   "mmsi": "368404560",
+   "name": "BLISS",
+   "type": null,
+   "type_code": null,
+   "lat": 28.26713,
+   "lon": -15.09334,
+   "cog": 237.0,
+   "sog": 3.4,
+   "heading": 237,
+   "t": "2026-12-03T06:33:33Z",
+   "nm": 19.1
+  },
+  {
+   "mmsi": "314881000",
+   "name": "PERMATA N",
+   "type": null,
+   "type_code": null,
+   "lat": 28.36973,
+   "lon": -15.12282,
+   "cog": 207.0,
+   "sog": 7.5,
+   "heading": 207,
+   "t": "2026-12-03T06:34:41Z",
+   "nm": 21.0
   },
   {
    "mmsi": "219033914",
@@ -216,32 +320,6 @@
    "nm": 26.4
   },
   {
-   "mmsi": "368404560",
-   "name": "BLISS",
-   "type": null,
-   "type_code": null,
-   "lat": 28.33451,
-   "lon": -14.97067,
-   "cog": 242.0,
-   "sog": 4.5,
-   "heading": 242,
-   "t": "2026-12-03T04:42:02Z",
-   "nm": 26.7
-  },
-  {
-   "mmsi": "368116130",
-   "name": "SMALL WORLD III",
-   "type": null,
-   "type_code": null,
-   "lat": 28.39646,
-   "lon": -14.9469,
-   "cog": 245.0,
-   "sog": 4.9,
-   "heading": 245,
-   "t": "2026-12-03T04:43:39Z",
-   "nm": 29.5
-  },
-  {
    "mmsi": "630001083",
    "name": "W M F EXPRESS",
    "type": null,
@@ -256,6 +334,62 @@
   }
  ],
  "known": {
+  "636021246": {
+   "name": "MSC PAMIRA III",
+   "type_code": 71,
+   "t": "2026-12-03T06:35:39Z"
+  },
+  "256173000": {
+   "name": "HERCULES SUN",
+   "t": "2026-12-03T06:35:39Z",
+   "type_code": 80
+  },
+  "636024905": {
+   "name": "MSC ESHA III",
+   "type_code": 74,
+   "t": "2026-12-03T06:35:39Z"
+  },
+  "636024690": {
+   "name": "NAUTILUS I",
+   "t": "2026-12-03T06:35:39Z"
+  },
+  "255805844": {
+   "name": "TROUPER",
+   "t": "2026-12-03T06:35:39Z",
+   "type_code": 79
+  },
+  "368404560": {
+   "name": "BLISS",
+   "t": "2026-12-03T06:35:39Z"
+  },
+  "368116130": {
+   "name": "SMALL WORLD III",
+   "t": "2026-12-03T06:35:39Z"
+  },
+  "256750000": {
+   "name": "MEIN SCHIFF 7",
+   "t": "2026-12-03T06:35:39Z",
+   "type_code": 60
+  },
+  "352005985": {
+   "name": "HARENGUS",
+   "t": "2026-12-03T06:35:39Z",
+   "type_code": 79
+  },
+  "629009356": {
+   "name": "ATLANTIC WHALE",
+   "t": "2026-12-03T06:35:39Z",
+   "type_code": 30
+  },
+  "314881000": {
+   "name": "PERMATA N",
+   "t": "2026-12-03T06:35:39Z"
+  },
+  "357847000": {
+   "name": "AMIS ELEGANCE",
+   "type_code": 70,
+   "t": "2026-12-03T06:35:39Z"
+  },
   "563176300": {
    "name": "LOWLANDS FREEDOM",
    "type_code": 70,
@@ -263,11 +397,6 @@
   },
   "503113310": {
    "name": "OKOLO",
-   "t": "2026-12-03T06:27:54Z"
-  },
-  "636021246": {
-   "name": "MSC PAMIRA III",
-   "type_code": 71,
    "t": "2026-12-03T06:27:54Z"
   },
   "224131000": {
@@ -284,23 +413,9 @@
    "t": "2026-12-03T06:27:54Z",
    "type_code": 90
   },
-  "256173000": {
-   "name": "HERCULES SUN",
-   "t": "2026-12-03T06:27:54Z",
-   "type_code": 80
-  },
-  "636024905": {
-   "name": "MSC ESHA III",
-   "type_code": 74,
-   "t": "2026-12-03T06:27:54Z"
-  },
   "319114300": {
    "name": "SEVEN SINS",
    "t": "2026-12-03T06:27:54Z"
-  },
-  "636024690": {
-   "name": "NAUTILUS I",
-   "t": "2026-12-03T05:54:10Z"
   },
   "255806505": {
    "name": "HELENA",
@@ -313,10 +428,6 @@
   "255917359": {
    "name": "MSC CADIZ VI",
    "type_code": 71,
-   "t": "2026-12-03T05:54:10Z"
-  },
-  "255805844": {
-   "name": "TROUPER",
    "t": "2026-12-03T05:54:10Z"
   },
   "341224001": {
@@ -352,14 +463,6 @@
   },
   "256838000": {
    "name": "LILLO SWAN",
-   "t": "2026-12-03T04:44:15Z"
-  },
-  "368404560": {
-   "name": "BLISS",
-   "t": "2026-12-03T04:44:15Z"
-  },
-  "368116130": {
-   "name": "SMALL WORLD III",
    "t": "2026-12-03T04:44:15Z"
   },
   "311024300": {
@@ -526,11 +629,6 @@
    "name": "ARDMORE DAUNTLESS",
    "t": "2026-12-01T22:59:50Z"
   },
-  "256750000": {
-   "name": "MEIN SCHIFF 7",
-   "t": "2026-12-01T22:59:50Z",
-   "type_code": 60
-  },
   "311000987": {
    "name": "BOREALIS",
    "t": "2026-12-01T20:40:23Z",
@@ -567,11 +665,6 @@
   "636022800": {
    "name": "JACOB OLDENDORFF",
    "t": "2026-12-01T16:53:44Z"
-  },
-  "352005985": {
-   "name": "HARENGUS",
-   "t": "2026-12-01T16:06:53Z",
-   "type_code": 79
   },
   "319077300": {
    "name": "I DYNASTY",
@@ -1172,11 +1265,6 @@
   "256153000": {
    "name": "OCCITAN LISTRAC",
    "t": "2026-11-26T12:11:53Z"
-  },
-  "629009356": {
-   "name": "ATLANTIC WHALE",
-   "t": "2026-11-26T12:11:53Z",
-   "type_code": 30
   },
   "636018365": {
    "name": "NESTOR I",
@@ -3037,16 +3125,6 @@
    "type_code": 37,
    "t": "2026-11-22T15:28:41Z",
    "name": "TWIN ELLI"
-  },
-  "347020170": {
-   "type_code": 37,
-   "t": "2026-11-22T15:28:41Z",
-   "name": "LOLA RASTA ALTERSAIL"
-  },
-  "235009170": {
-   "name": "HUMMINGBIRD",
-   "t": "2026-11-22T15:28:41Z",
-   "type_code": 36
   }
  }
 }
