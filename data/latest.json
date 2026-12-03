@@ -2,19 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-03T22:24:56Z",
+ "updated_utc": "2026-12-03T22:54:43Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 28.14601,
+  "lat": 28.14599,
   "lon": -15.42768,
-  "sog_kn": null,
-  "cog_deg": null,
-  "heading_deg": null,
-  "seen_utc": "2026-12-03T22:05:09Z",
-  "source": "foundation",
+  "sog_kn": 0.0,
+  "cog_deg": 359,
+  "heading_deg": 0,
   "nav_status": 5,
-  "nav_status_utc": "2026-12-03T21:17:55Z"
+  "seen_utc": "2026-12-03T22:38:50Z",
+  "source": "aisstream.io",
+  "nav_status_utc": "2026-12-03T22:38:50Z"
  },
  "voyage": {
   "destination": "ES LPA",
@@ -23,16 +23,16 @@
   "heard_utc": "2026-12-03T22:05:09Z"
  },
  "weather": {
-  "fetched_utc": "2026-12-03T22:21:55Z",
+  "fetched_utc": "2026-12-03T22:54:21Z",
   "sea": {
    "wave_height_m": 0.9,
-   "wave_direction_deg": 337,
-   "wave_period_s": 10.8,
+   "wave_direction_deg": 336,
+   "wave_period_s": 10.85,
    "swell_height_m": 0.8,
    "swell_period_s": 10.3,
    "wind_wave_height_m": 0.0,
    "sea_temp_c": 22.7,
-   "time_utc": "2026-12-03T22:15"
+   "time_utc": "2026-12-03T22:45"
   },
   "air": {
    "temp_c": 18.7,
@@ -46,7 +46,7 @@
    "weather_code": 45,
    "time_utc": "2026-12-03T22:00",
    "source": "met.no",
-   "fetched_utc": "2026-12-03T22:21:55Z"
+   "fetched_utc": "2026-12-03T22:54:23Z"
   }
  },
  "approach": {
@@ -55,12 +55,12 @@
  "sun": {
   "moon": {
    "age_days": 24.0,
-   "illumination": 0.31,
+   "illumination": 0.3,
    "phase": "waning crescent"
   }
  },
  "stats": {
-  "points": 913,
+  "points": 914,
   "distance_nm": 4334.2,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
