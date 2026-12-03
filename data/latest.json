@@ -2,7 +2,7 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-03T21:34:35Z",
+ "updated_utc": "2026-12-03T21:35:50Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
@@ -10,10 +10,11 @@
   "lon": -15.42766,
   "sog_kn": 0.0,
   "cog_deg": 359,
-  "heading_deg": 1,
-  "nav_status": 5,
+  "heading_deg": null,
   "seen_utc": "2026-12-03T21:17:55Z",
-  "source": "aisstream.io",
+  "source": "foundation",
+  "sog_derived": true,
+  "nav_status": 5,
   "nav_status_utc": "2026-12-03T21:17:55Z"
  },
  "voyage": {
@@ -23,7 +24,7 @@
   "heard_utc": "2026-12-03T19:50:54Z"
  },
  "weather": {
-  "fetched_utc": "2026-12-03T21:34:14Z",
+  "fetched_utc": "2026-12-03T21:35:29Z",
   "sea": {
    "wave_height_m": 0.9,
    "wave_direction_deg": 337,
@@ -46,7 +47,7 @@
    "weather_code": 2,
    "time_utc": "2026-12-03T21:00",
    "source": "met.no",
-   "fetched_utc": "2026-12-03T21:34:15Z"
+   "fetched_utc": "2026-12-03T21:35:30Z"
   }
  },
  "approach": {
