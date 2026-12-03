@@ -2,20 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-03T16:39:40Z",
+ "updated_utc": "2026-12-03T17:10:51Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 28.146,
-  "lon": -15.42766,
+  "lat": 28.14599,
+  "lon": -15.42767,
   "sog_kn": 0.0,
   "cog_deg": 359,
-  "heading_deg": null,
-  "seen_utc": "2026-12-03T15:56:52Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "heading_deg": 1,
   "nav_status": 5,
-  "nav_status_utc": "2026-12-03T15:56:52Z"
+  "seen_utc": "2026-12-03T16:56:49Z",
+  "source": "aisstream.io",
+  "nav_status_utc": "2026-12-03T16:56:49Z"
  },
  "voyage": {
   "destination": "ES LPA",
@@ -24,30 +23,30 @@
   "heard_utc": "2026-12-03T15:47:08Z"
  },
  "weather": {
-  "fetched_utc": "2026-12-03T16:39:17Z",
+  "fetched_utc": "2026-12-03T17:09:04Z",
   "sea": {
    "wave_height_m": 0.92,
-   "wave_direction_deg": 341,
-   "wave_period_s": 10.5,
+   "wave_direction_deg": 340,
+   "wave_period_s": 10.55,
    "swell_height_m": 0.78,
-   "swell_period_s": 10.25,
+   "swell_period_s": 10.35,
    "wind_wave_height_m": 0.0,
    "sea_temp_c": 22.8,
-   "time_utc": "2026-12-03T16:30"
+   "time_utc": "2026-12-03T17:00"
   },
   "air": {
-   "temp_c": 22.1,
-   "feels_c": 22.5,
-   "wind_ms": 2.02,
-   "gust_ms": 4.6,
-   "wind_direction_deg": 81,
-   "pressure_hpa": 1024.2,
-   "cloud_pct": 41,
+   "temp_c": 20.7,
+   "feels_c": null,
+   "wind_ms": 3.0,
+   "gust_ms": null,
+   "wind_direction_deg": 80,
+   "pressure_hpa": 1024.4,
+   "cloud_pct": 89.1,
    "precip_mm": 0.0,
-   "weather_code": 1,
-   "time_utc": "2026-12-03T16:30",
-   "source": "open-meteo",
-   "fetched_utc": "2026-12-03T16:39:17Z"
+   "weather_code": 3,
+   "time_utc": "2026-12-03T17:00",
+   "source": "met.no",
+   "fetched_utc": "2026-12-03T17:09:36Z"
   }
  },
  "approach": {
@@ -58,13 +57,7 @@
    "age_days": 23.8,
    "illumination": 0.33,
    "phase": "last quarter"
-  },
-  "civil_timezone": "Atlantic/Canary",
-  "civil_place": "Las Palmas",
-  "civil_country": "Gran Canaria",
-  "sunrise_utc": "2026-12-03T07:37",
-  "sunset_utc": "2026-12-03T18:05",
-  "daylight_hours": 10.5
+  }
  },
  "stats": {
   "points": 912,
