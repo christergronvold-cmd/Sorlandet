@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T01:49:15Z",
+ "generated_utc": "2026-12-03T02:22:56Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.09916,
+   "lon": -15.71195,
+   "cog": 66.3,
+   "sog": 0.0,
+   "heading": 142,
+   "t": "2026-12-03T02:21:09Z",
+   "nm": 15.3
+  },
   {
    "mmsi": "247391900",
    "name": "COSTA SMERALDA",
@@ -19,13 +32,56 @@
    "heading": 203,
    "t": "2026-12-03T01:35:31Z",
    "nm": 25.8
+  },
+  {
+   "mmsi": "578001100",
+   "name": "LE CHAMPLAIN",
+   "type": null,
+   "type_code": null,
+   "lat": 28.29582,
+   "lon": -14.95353,
+   "cog": 204.0,
+   "sog": 11.4,
+   "heading": 204,
+   "t": "2026-12-03T02:21:07Z",
+   "nm": 26.6
+  },
+  {
+   "mmsi": "255806331",
+   "name": "UAL CASTLE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.16609,
+   "lon": -14.90149,
+   "cog": 20.0,
+   "sog": 9.4,
+   "heading": 21,
+   "t": "2026-12-03T02:22:38Z",
+   "nm": 27.9
   }
  ],
  "known": {
   "247391900": {
    "name": "COSTA SMERALDA",
-   "t": "2026-12-03T01:38:19Z",
+   "t": "2026-12-03T02:22:56Z",
    "type_code": 60
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-03T02:22:56Z",
+   "type_code": 40
+  },
+  "578001100": {
+   "name": "LE CHAMPLAIN",
+   "t": "2026-12-03T02:22:56Z"
+  },
+  "503113310": {
+   "name": "OKOLO",
+   "t": "2026-12-03T02:22:56Z"
+  },
+  "255806331": {
+   "name": "UAL CASTLE",
+   "t": "2026-12-03T02:22:56Z"
   },
   "636024690": {
    "name": "NAUTILUS I",
@@ -34,11 +90,6 @@
   "255806484": {
    "name": "SAMSKIP TOUBKAL",
    "t": "2026-12-02T23:29:55Z"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-02T23:20:54Z",
-   "type_code": 40
   },
   "538010664": {
    "name": "NOBLE VENTURER",
@@ -2810,20 +2861,6 @@
    "name": "DEEPSEA",
    "t": "2026-11-22T15:28:41Z",
    "type_code": 36
-  },
-  "368416220": {
-   "name": "SENDER 2",
-   "t": "2026-11-22T15:28:41Z",
-   "type_code": 36
-  },
-  "224059550": {
-   "name": "MAS NUNCA",
-   "t": "2026-11-22T15:28:41Z",
-   "type_code": 36
-  },
-  "533110534": {
-   "type_code": 36,
-   "t": "2026-11-22T15:28:41Z"
   }
  }
 }
