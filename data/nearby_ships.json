@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T02:22:56Z",
+ "generated_utc": "2026-12-03T02:26:55Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -8,17 +8,56 @@
  "radius_nm": 30.0,
  "ships": [
   {
+   "mmsi": "431704520",
+   "name": "CHOKYU MARU NO.7",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14406,
+   "lon": -15.4213,
+   "cog": 177.6,
+   "sog": 0.0,
+   "heading": 4,
+   "t": "2026-12-03T02:24:36Z",
+   "nm": 0.4
+  },
+  {
    "mmsi": "224131000",
    "name": "BAJAMAR EXPRESS",
    "type": "high-speed craft",
    "type_code": 40,
    "lat": 28.09916,
    "lon": -15.71195,
-   "cog": 66.3,
+   "cog": 139.0,
    "sog": 0.0,
    "heading": 142,
-   "t": "2026-12-03T02:21:09Z",
+   "t": "2026-12-03T02:26:34Z",
    "nm": 15.3
+  },
+  {
+   "mmsi": "224823000",
+   "name": "BRENAS CARGO",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.29587,
+   "lon": -15.71299,
+   "cog": 290.8,
+   "sog": 19.5,
+   "heading": 289,
+   "t": "2026-12-03T02:25:43Z",
+   "nm": 17.6
+  },
+  {
+   "mmsi": "636018066",
+   "name": "OGINO PARK",
+   "type": null,
+   "type_code": null,
+   "lat": 28.28412,
+   "lon": -15.1123,
+   "cog": 39.0,
+   "sog": 13.5,
+   "heading": 40,
+   "t": "2026-12-03T02:26:08Z",
+   "nm": 18.6
   },
   {
    "mmsi": "247391900",
@@ -58,18 +97,54 @@
    "heading": 21,
    "t": "2026-12-03T02:22:38Z",
    "nm": 27.9
+  },
+  {
+   "mmsi": "311024300",
+   "name": "WADOWICE II",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.37103,
+   "lon": -14.92279,
+   "cog": 192.0,
+   "sog": 12.5,
+   "heading": 193,
+   "t": "2026-12-03T02:26:48Z",
+   "nm": 29.9
   }
  ],
  "known": {
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-03T02:26:55Z",
+   "type_code": 40
+  },
+  "431704520": {
+   "name": "CHOKYU MARU NO.7",
+   "t": "2026-12-03T02:26:55Z",
+   "type_code": 30
+  },
+  "224823000": {
+   "name": "BRENAS CARGO",
+   "t": "2026-12-03T02:26:55Z",
+   "type_code": 70
+  },
+  "677026300": {
+   "name": "ALKHDAIR",
+   "t": "2026-12-03T02:26:55Z"
+  },
+  "311024300": {
+   "name": "WADOWICE II",
+   "type_code": 70,
+   "t": "2026-12-03T02:26:55Z"
+  },
+  "636018066": {
+   "name": "OGINO PARK",
+   "t": "2026-12-03T02:26:55Z"
+  },
   "247391900": {
    "name": "COSTA SMERALDA",
    "t": "2026-12-03T02:22:56Z",
    "type_code": 60
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-03T02:22:56Z",
-   "type_code": 40
   },
   "578001100": {
    "name": "LE CHAMPLAIN",
@@ -232,11 +307,6 @@
    "t": "2026-12-01T22:59:50Z",
    "type_code": 60
   },
-  "431704520": {
-   "name": "CHOKYU MARU NO.7",
-   "t": "2026-12-01T22:18:00Z",
-   "type_code": 30
-  },
   "311000987": {
    "name": "BOREALIS",
    "t": "2026-12-01T20:40:23Z",
@@ -392,11 +462,6 @@
   "265318000": {
    "name": "GUNILLA",
    "t": "2026-12-01T02:52:24Z"
-  },
-  "224823000": {
-   "name": "BRENAS CARGO",
-   "t": "2026-12-01T02:52:24Z",
-   "type_code": 70
   },
   "477539900": {
    "name": "FRONT SIENA",
@@ -2847,20 +2912,6 @@
    "type_code": 36,
    "t": "2026-11-22T15:28:41Z",
    "name": "PANDORA CINCO"
-  },
-  "211256970": {
-   "name": "FORTUNA",
-   "t": "2026-11-22T15:28:41Z"
-  },
-  "503177640": {
-   "name": "OSPREY OF FALMOUTH",
-   "type_code": 37,
-   "t": "2026-11-22T15:28:41Z"
-  },
-  "210923000": {
-   "name": "DEEPSEA",
-   "t": "2026-11-22T15:28:41Z",
-   "type_code": 36
   }
  }
 }
