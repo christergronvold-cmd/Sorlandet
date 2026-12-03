@@ -2,7 +2,7 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-03T11:59:48Z",
+ "updated_utc": "2026-12-03T12:33:39Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
@@ -24,30 +24,30 @@
   "heard_utc": "2026-12-03T11:41:08Z"
  },
  "weather": {
-  "fetched_utc": "2026-12-03T11:59:27Z",
+  "fetched_utc": "2026-12-03T12:29:12Z",
   "sea": {
-   "wave_height_m": 0.92,
-   "wave_direction_deg": 341,
-   "wave_period_s": 10.65,
-   "swell_height_m": 0.78,
-   "swell_period_s": 10.35,
+   "wave_height_m": 0.9,
+   "wave_direction_deg": 345,
+   "wave_period_s": 10.15,
+   "swell_height_m": 0.74,
+   "swell_period_s": 10.1,
    "wind_wave_height_m": 0.0,
-   "sea_temp_c": 22.9,
-   "time_utc": "2026-12-03T11:45"
+   "sea_temp_c": 22.7,
+   "time_utc": "2026-12-03T12:15"
   },
   "air": {
-   "temp_c": 22.0,
-   "feels_c": 22.2,
-   "wind_ms": 2.86,
-   "gust_ms": 5.6,
-   "wind_direction_deg": 102,
-   "pressure_hpa": 1025.5,
-   "cloud_pct": 99,
+   "temp_c": 21.3,
+   "feels_c": null,
+   "wind_ms": 5.3,
+   "gust_ms": null,
+   "wind_direction_deg": 94,
+   "pressure_hpa": 1025.3,
+   "cloud_pct": 63.3,
    "precip_mm": 0.0,
-   "weather_code": 3,
-   "time_utc": "2026-12-03T11:45",
-   "source": "open-meteo",
-   "fetched_utc": "2026-12-03T11:59:27Z"
+   "weather_code": 2,
+   "time_utc": "2026-12-03T12:00",
+   "source": "met.no",
+   "fetched_utc": "2026-12-03T12:29:43Z"
   }
  },
  "approach": {
@@ -58,16 +58,10 @@
    "age_days": 23.6,
    "illumination": 0.35,
    "phase": "last quarter"
-  },
-  "civil_timezone": "Atlantic/Canary",
-  "civil_place": "Las Palmas",
-  "civil_country": "Gran Canaria",
-  "sunrise_utc": "2026-12-03T07:37",
-  "sunset_utc": "2026-12-03T18:05",
-  "daylight_hours": 10.5
+  }
  },
  "stats": {
-  "points": 911,
+  "points": 910,
   "distance_nm": 4334.0,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
