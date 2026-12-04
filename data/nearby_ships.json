@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T02:12:40Z",
+ "generated_utc": "2026-12-04T02:20:19Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "654017500",
+   "name": "AL AWAM",
+   "type": null,
+   "type_code": 0,
+   "lat": 28.14336,
+   "lon": -15.42523,
+   "cog": 336.0,
+   "sog": 0.0,
+   "heading": 180,
+   "t": "2026-12-04T02:19:49Z",
+   "nm": 0.2
+  },
   {
    "mmsi": "538012124",
    "name": "TOPAZ CAPTAIN",
@@ -21,17 +34,17 @@
    "nm": 0.2
   },
   {
-   "mmsi": "654017500",
-   "name": "AL AWAM",
-   "type": null,
-   "type_code": 0,
-   "lat": 28.14338,
-   "lon": -15.42525,
-   "cog": 336.0,
+   "mmsi": "629009356",
+   "name": "ATLANTIC WHALE",
+   "type": "fishing",
+   "type_code": 30,
+   "lat": 28.14346,
+   "lon": -15.42016,
+   "cog": null,
    "sog": 0.0,
-   "heading": 179,
-   "t": "2026-12-04T00:29:28Z",
-   "nm": 0.2
+   "heading": 0,
+   "t": "2026-12-04T02:20:14Z",
+   "nm": 0.4
   },
   {
    "mmsi": "311001586",
@@ -44,19 +57,6 @@
    "sog": 0.0,
    "heading": 0,
    "t": "2026-12-04T02:12:23Z",
-   "nm": 0.4
-  },
-  {
-   "mmsi": "629009356",
-   "name": "ATLANTIC WHALE",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.14344,
-   "lon": -15.42017,
-   "cog": null,
-   "sog": 0.0,
-   "heading": 0,
-   "t": "2026-12-04T01:17:16Z",
    "nm": 0.4
   },
   {
@@ -99,6 +99,32 @@
    "nm": 0.5
   },
   {
+   "mmsi": "224322230",
+   "name": "SPABUNKER SESENTA",
+   "type": "tanker",
+   "type_code": 80,
+   "lat": 28.14539,
+   "lon": -15.41283,
+   "cog": 44.0,
+   "sog": 0.0,
+   "heading": 132,
+   "t": "2026-12-04T02:19:45Z",
+   "nm": 0.8
+  },
+  {
+   "mmsi": "225016240",
+   "name": "EL KENTUCKY",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.13349,
+   "lon": -15.42623,
+   "cog": 8.0,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T02:20:01Z",
+   "nm": 0.8
+  },
+  {
    "mmsi": "225990063",
    "name": "DOS MIL CUATRO",
    "type": "sailing",
@@ -129,13 +155,26 @@
    "name": "LOWLANDS FREEDOM",
    "type": "cargo",
    "type_code": 70,
-   "lat": 28.14426,
-   "lon": -15.40801,
+   "lat": 28.14428,
+   "lon": -15.408,
    "cog": 199.0,
    "sog": 0.0,
    "heading": 181,
-   "t": "2026-12-04T00:29:13Z",
+   "t": "2026-12-04T02:19:52Z",
    "nm": 1.0
+  },
+  {
+   "mmsi": "236719000",
+   "name": "SELENE ROUGE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.12707,
+   "lon": -15.42528,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": 334,
+   "t": "2026-12-04T02:20:09Z",
+   "nm": 1.1
   },
   {
    "mmsi": "224290740",
@@ -174,19 +213,6 @@
    "sog": 0.0,
    "heading": 0,
    "t": "2026-12-04T01:06:50Z",
-   "nm": 1.1
-  },
-  {
-   "mmsi": "236719000",
-   "name": "SELENE ROUGE",
-   "type": null,
-   "type_code": null,
-   "lat": 28.127,
-   "lon": -15.42534,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": 335,
-   "t": "2026-12-04T00:29:21Z",
    "nm": 1.1
   },
   {
@@ -242,6 +268,19 @@
    "nm": 1.6
   },
   {
+   "mmsi": "636022061",
+   "name": "ORIS SYNERGY",
+   "type": "tanker",
+   "type_code": 80,
+   "lat": 28.1218,
+   "lon": -15.40508,
+   "cog": 67.0,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T02:20:09Z",
+   "nm": 1.9
+  },
+  {
    "mmsi": "538008915",
    "name": "NISSOS SIKINOS",
    "type": null,
@@ -266,6 +305,19 @@
    "heading": 0,
    "t": "2026-12-04T00:29:31Z",
    "nm": 1.9
+  },
+  {
+   "mmsi": "352006443",
+   "name": "BOW OCELOT",
+   "type": null,
+   "type_code": null,
+   "lat": 28.13022,
+   "lon": -15.38437,
+   "cog": 269.0,
+   "sog": 2.7,
+   "heading": 271,
+   "t": "2026-12-04T02:19:40Z",
+   "nm": 2.5
   },
   {
    "mmsi": "205684000",
@@ -333,6 +385,19 @@
    "nm": 9.7
   },
   {
+   "mmsi": "538010961",
+   "name": "KAZIM DADAYLI",
+   "type": null,
+   "type_code": null,
+   "lat": 28.12135,
+   "lon": -15.22686,
+   "cog": 260.0,
+   "sog": 8.7,
+   "heading": 260,
+   "t": "2026-12-04T02:19:41Z",
+   "nm": 10.7
+  },
+  {
    "mmsi": "538012009",
    "name": "WONDER MAIA",
    "type": "tanker",
@@ -344,19 +409,6 @@
    "heading": 10,
    "t": "2026-12-04T02:12:19Z",
    "nm": 10.8
-  },
-  {
-   "mmsi": "538010961",
-   "name": "KAZIM DADAYLI",
-   "type": null,
-   "type_code": null,
-   "lat": 28.12413,
-   "lon": -15.20466,
-   "cog": 264.0,
-   "sog": 9.6,
-   "heading": 266,
-   "t": "2026-12-04T02:12:01Z",
-   "nm": 11.9
   },
   {
    "mmsi": "224388000",
@@ -399,6 +451,63 @@
   }
  ],
  "known": {
+  "538010961": {
+   "name": "KAZIM DADAYLI",
+   "t": "2026-12-04T02:20:19Z"
+  },
+  "629009356": {
+   "name": "ATLANTIC WHALE",
+   "t": "2026-12-04T02:20:19Z",
+   "type_code": 30
+  },
+  "563176300": {
+   "name": "LOWLANDS FREEDOM",
+   "type_code": 70,
+   "t": "2026-12-04T02:20:19Z"
+  },
+  "236719000": {
+   "name": "SELENE ROUGE",
+   "t": "2026-12-04T02:20:19Z"
+  },
+  "654017500": {
+   "name": "AL AWAM",
+   "t": "2026-12-04T02:20:19Z",
+   "type_code": 0
+  },
+  "261009173": {
+   "type_code": 0,
+   "t": "2026-12-04T02:20:19Z",
+   "name": "ATALAYA"
+  },
+  "224322230": {
+   "name": "SPABUNKER SESENTA",
+   "t": "2026-12-04T02:20:19Z",
+   "type_code": 80
+  },
+  "636022061": {
+   "name": "ORIS SYNERGY",
+   "type_code": 80,
+   "t": "2026-12-04T02:20:19Z"
+  },
+  "224307270": {
+   "name": "XILVIA",
+   "type_code": 36,
+   "t": "2026-12-04T02:20:19Z"
+  },
+  "225993385": {
+   "name": "VB BANDAMA",
+   "t": "2026-12-04T02:20:19Z",
+   "type_code": 52
+  },
+  "225016240": {
+   "name": "EL KENTUCKY",
+   "t": "2026-12-04T02:20:19Z",
+   "type_code": 36
+  },
+  "352006443": {
+   "name": "BOW OCELOT",
+   "t": "2026-12-04T02:20:19Z"
+  },
   "247408300": {
    "name": "GRANDE HOUSTON",
    "t": "2026-12-04T02:12:40Z"
@@ -431,15 +540,6 @@
    "name": "CALLISTO",
    "t": "2026-12-04T02:12:40Z",
    "type_code": 70
-  },
-  "538010961": {
-   "name": "KAZIM DADAYLI",
-   "t": "2026-12-04T02:12:40Z"
-  },
-  "629009356": {
-   "name": "ATLANTIC WHALE",
-   "t": "2026-12-04T01:17:49Z",
-   "type_code": 30
   },
   "538010623": {
    "name": "NOBLE  VALIANT",
@@ -532,11 +632,6 @@
    "name": "YANBU",
    "t": "2026-12-04T01:06:59Z"
   },
-  "563176300": {
-   "name": "LOWLANDS FREEDOM",
-   "type_code": 70,
-   "t": "2026-12-04T00:29:45Z"
-  },
   "224787000": {
    "name": "BAHIA CARGO",
    "t": "2026-12-04T00:29:45Z",
@@ -561,10 +656,6 @@
    "t": "2026-12-04T00:29:45Z",
    "name": "ROBIN B"
   },
-  "236719000": {
-   "name": "SELENE ROUGE",
-   "t": "2026-12-04T00:29:45Z"
-  },
   "266263000": {
    "name": "ELIDA V",
    "t": "2026-12-04T00:29:45Z",
@@ -574,11 +665,6 @@
    "name": "FREJA",
    "type_code": 90,
    "t": "2026-12-04T00:29:45Z"
-  },
-  "654017500": {
-   "name": "AL AWAM",
-   "t": "2026-12-04T00:29:45Z",
-   "type_code": 0
   },
   "276008920": {
    "type_code": 36,
@@ -729,11 +815,6 @@
    "name": "BIKOK",
    "t": "2026-12-03T22:24:56Z",
    "type_code": 36
-  },
-  "261009173": {
-   "type_code": 0,
-   "t": "2026-12-03T22:24:56Z",
-   "name": "ATALAYA"
   },
   "636024690": {
    "name": "NAUTILUS I",
@@ -968,11 +1049,6 @@
    "t": "2026-12-03T21:02:22Z",
    "name": "EL SIROCO UNO"
   },
-  "224322230": {
-   "name": "SPABUNKER SESENTA",
-   "t": "2026-12-03T21:02:22Z",
-   "type_code": 80
-  },
   "228258650": {
    "name": "TI PUNCH",
    "t": "2026-12-03T21:02:22Z"
@@ -1050,11 +1126,6 @@
    "name": "ARDENTIA JULIETA",
    "t": "2026-12-03T19:27:48Z"
   },
-  "636022061": {
-   "name": "ORIS SYNERGY",
-   "type_code": 80,
-   "t": "2026-12-03T19:27:48Z"
-  },
   "249048000": {
    "name": "CELEBRITY INFINITY",
    "t": "2026-12-03T19:27:48Z"
@@ -1107,11 +1178,6 @@
    "t": "2026-12-03T18:52:50Z",
    "name": "AMA DABLAM"
   },
-  "224307270": {
-   "name": "XILVIA",
-   "type_code": 36,
-   "t": "2026-12-03T18:52:50Z"
-  },
   "533110458": {
    "name": "JOAN",
    "t": "2026-12-03T16:35:49Z",
@@ -1153,11 +1219,6 @@
   "265654800": {
    "name": "S/Y KATRINA",
    "t": "2026-12-03T16:31:51Z"
-  },
-  "225993385": {
-   "name": "VB BANDAMA",
-   "t": "2026-12-03T16:31:51Z",
-   "type_code": 52
   },
   "636026239": {
    "name": "XING FU",
@@ -2476,11 +2537,6 @@
    "t": "2026-11-26T08:57:12Z",
    "type_code": 52
   },
-  "225016240": {
-   "name": "EL KENTUCKY",
-   "t": "2026-11-26T08:57:12Z",
-   "type_code": 36
-  },
   "244260171": {
    "name": "ZEE VAN TIJD",
    "t": "2026-11-26T08:57:12Z",
@@ -3170,11 +3226,6 @@
    "name": "BB POWER",
    "t": "2026-11-23T12:56:25Z",
    "type_code": 52
-  },
-  "244060956": {
-   "name": "GIEBATEAU",
-   "type_code": 36,
-   "t": "2026-11-23T12:56:25Z"
   }
  }
 }
