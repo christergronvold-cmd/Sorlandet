@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T04:34:06Z",
+ "generated_utc": "2026-12-04T04:36:02Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -58,6 +58,19 @@
    "heading": 181,
    "t": "2026-12-04T03:14:19Z",
    "nm": 0.2
+  },
+  {
+   "mmsi": "224239000",
+   "name": "BARLOVENTO EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.14618,
+   "lon": -15.42129,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": 181,
+   "t": "2026-12-04T04:35:18Z",
+   "nm": 0.3
   },
   {
    "mmsi": "629009356",
@@ -775,6 +788,19 @@
    "nm": 3.5
   },
   {
+   "mmsi": "209987000",
+   "name": "KARPATHOS",
+   "type": "tanker",
+   "type_code": 81,
+   "lat": 28.21231,
+   "lon": -15.44026,
+   "cog": 114.0,
+   "sog": 10.9,
+   "heading": 115,
+   "t": "2026-12-04T04:35:41Z",
+   "nm": 4.0
+  },
+  {
    "mmsi": "538005702",
    "name": "BAHIA",
    "type": "cargo",
@@ -857,26 +883,13 @@
    "name": "HELENA",
    "type": null,
    "type_code": null,
-   "lat": 28.22185,
-   "lon": -15.54589,
-   "cog": 99.5,
-   "sog": 7.9,
+   "lat": 28.22103,
+   "lon": -15.53966,
+   "cog": 98.0,
+   "sog": 7.8,
    "heading": 97,
-   "t": "2026-12-04T04:33:29Z",
-   "nm": 7.7
-  },
-  {
-   "mmsi": "209987000",
-   "name": "KARPATHOS",
-   "type": "tanker",
-   "type_code": 81,
-   "lat": 28.24602,
-   "lon": -15.52157,
-   "cog": 116.4,
-   "sog": 10.7,
-   "heading": 115,
-   "t": "2026-12-04T04:09:45Z",
-   "nm": 7.8
+   "t": "2026-12-04T04:35:58Z",
+   "nm": 7.4
   },
   {
    "mmsi": "247408300",
@@ -906,14 +919,43 @@
   }
  ],
  "known": {
+  "255806505": {
+   "name": "HELENA",
+   "t": "2026-12-04T04:36:02Z"
+  },
+  "432045000": {
+   "name": "KORYO MARU NO.81",
+   "type_code": 0,
+   "t": "2026-12-04T04:36:02Z"
+  },
+  "209987000": {
+   "name": "KARPATHOS",
+   "t": "2026-12-04T04:36:02Z",
+   "type_code": 81
+  },
+  "224239000": {
+   "name": "BARLOVENTO EXPRESS",
+   "t": "2026-12-04T04:36:02Z",
+   "type_code": 40
+  },
+  "255916271": {
+   "name": "MSC SALINA III",
+   "t": "2026-12-04T04:36:02Z",
+   "type_code": 70
+  },
+  "203246410": {
+   "name": "AMADIE",
+   "t": "2026-12-04T04:36:02Z"
+  },
+  "249068000": {
+   "name": "SCOT MUNCHEN",
+   "type_code": 89,
+   "t": "2026-12-04T04:36:02Z"
+  },
   "224271630": {
    "name": "VB DORAMAS",
    "t": "2026-12-04T04:34:06Z",
    "type_code": 52
-  },
-  "255806505": {
-   "name": "HELENA",
-   "t": "2026-12-04T04:34:06Z"
   },
   "636022671": {
    "name": "MAYFAIR SPIRIT",
@@ -923,11 +965,6 @@
    "name": "HARENGUS",
    "t": "2026-12-04T04:34:06Z",
    "type_code": 79
-  },
-  "432045000": {
-   "name": "KORYO MARU NO.81",
-   "type_code": 0,
-   "t": "2026-12-04T04:34:06Z"
   },
   "224302000": {
    "name": "ROCKFISH",
@@ -1066,11 +1103,6 @@
    "name": "JEANVI",
    "t": "2026-12-04T04:11:54Z",
    "type_code": 36
-  },
-  "209987000": {
-   "name": "KARPATHOS",
-   "t": "2026-12-04T04:09:57Z",
-   "type_code": 81
   },
   "224456789": {
    "type_code": 0,
@@ -1444,11 +1476,6 @@
    "type_code": 36,
    "t": "2026-12-03T23:49:16Z"
   },
-  "224239000": {
-   "name": "BARLOVENTO EXPRESS",
-   "t": "2026-12-03T23:47:33Z",
-   "type_code": 40
-  },
   "224957000": {
    "name": "VOLCAN DE TAMADABA",
    "t": "2026-12-03T23:47:33Z",
@@ -1517,11 +1544,6 @@
    "name": "SIXTEEN",
    "t": "2026-12-03T22:24:56Z",
    "type_code": 36
-  },
-  "255916271": {
-   "name": "MSC SALINA III",
-   "t": "2026-12-03T22:24:56Z",
-   "type_code": 70
   },
   "355794000": {
    "name": "IRENE",
@@ -3675,15 +3697,6 @@
    "type_code": 36,
    "t": "2026-11-23T15:42:22Z",
    "name": "YAKAMOZ"
-  },
-  "228092240": {
-   "name": "SANJA 2",
-   "t": "2026-11-23T15:42:22Z"
-  },
-  "538005399": {
-   "name": "STI BRIXTON",
-   "t": "2026-11-23T15:05:58Z",
-   "type_code": 80
   }
  }
 }
