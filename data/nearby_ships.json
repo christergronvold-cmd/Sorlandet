@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T05:56:50Z",
+ "generated_utc": "2026-12-04T06:04:27Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -104,11 +104,11 @@
    "type": "high-speed craft",
    "type_code": 40,
    "lat": 28.14616,
-   "lon": -15.42129,
+   "lon": -15.4213,
    "cog": 0.0,
    "sog": 0.0,
-   "heading": 180,
-   "t": "2026-12-04T05:56:08Z",
+   "heading": 181,
+   "t": "2026-12-04T06:04:20Z",
    "nm": 0.3
   },
   {
@@ -409,6 +409,19 @@
    "heading": null,
    "t": "2026-12-04T04:37:15Z",
    "nm": 1.0
+  },
+  {
+   "mmsi": "224290740",
+   "name": "HOODWINK VEGA",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.12786,
+   "lon": -15.4264,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T06:03:42Z",
+   "nm": 1.1
   },
   {
    "mmsi": "224115370",
@@ -753,12 +766,12 @@
    "name": "VOLCAN DE TAGORO",
    "type": "high-speed craft",
    "type_code": 40,
-   "lat": 28.16065,
+   "lat": 28.16064,
    "lon": -15.40211,
    "cog": 191.0,
    "sog": 0.0,
    "heading": 178,
-   "t": "2026-12-04T05:56:44Z",
+   "t": "2026-12-04T06:04:17Z",
    "nm": 1.6
   },
   {
@@ -918,6 +931,19 @@
    "nm": 7.4
   },
   {
+   "mmsi": "311000153",
+   "name": "CS SATIRA",
+   "type": null,
+   "type_code": null,
+   "lat": 28.0178,
+   "lon": -15.3072,
+   "cog": 337.0,
+   "sog": 5.5,
+   "heading": 339,
+   "t": "2026-12-04T06:03:47Z",
+   "nm": 10.0
+  },
+  {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
    "type": "high-speed craft",
@@ -934,8 +960,27 @@
  "known": {
   "255784000": {
    "name": "CANDELARIA B",
-   "t": "2026-12-04T05:56:50Z",
+   "t": "2026-12-04T06:04:27Z",
    "type_code": 70
+  },
+  "224239000": {
+   "name": "BARLOVENTO EXPRESS",
+   "t": "2026-12-04T06:04:27Z",
+   "type_code": 40
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-04T06:04:27Z"
+  },
+  "224290740": {
+   "name": "HOODWINK VEGA",
+   "t": "2026-12-04T06:04:27Z",
+   "type_code": 36
+  },
+  "311000153": {
+   "name": "CS SATIRA",
+   "t": "2026-12-04T06:04:27Z"
   },
   "261004502": {
    "type_code": 36,
@@ -957,19 +1002,9 @@
    "t": "2026-12-04T05:56:50Z",
    "type_code": 0
   },
-  "224239000": {
-   "name": "BARLOVENTO EXPRESS",
-   "t": "2026-12-04T05:56:50Z",
-   "type_code": 40
-  },
   "341224001": {
    "name": "JOHN PAUL DE JORIA",
    "type_code": 56,
-   "t": "2026-12-04T05:56:50Z"
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
    "t": "2026-12-04T05:56:50Z"
   },
   "224115370": {
@@ -1493,11 +1528,6 @@
    "name": "FISHING FORCE",
    "t": "2026-12-04T03:05:51Z",
    "type_code": 30
-  },
-  "224290740": {
-   "name": "HOODWINK VEGA",
-   "t": "2026-12-04T02:56:59Z",
-   "type_code": 36
   },
   "218004210": {
    "type_code": 36,
@@ -3709,11 +3739,6 @@
    "name": "ASIAN PROMINENCE",
    "t": "2026-11-23T15:42:22Z",
    "type_code": 70
-  },
-  "227059110": {
-   "type_code": 36,
-   "t": "2026-11-23T15:42:22Z",
-   "name": "YAKAMOZ"
   }
  }
 }
