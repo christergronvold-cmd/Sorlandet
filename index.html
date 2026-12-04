@@ -812,6 +812,11 @@ function portStays(points, ports) {
     const cur = stays[stays.length - 1];
     // 1 at anchor, 5 moored. The ship's own word, the last time she gave one in this stay.
     if (pt.ns === 1 || pt.ns === 5) cur.said = pt.ns;
+    // The last moment she was seen lying still. That, not the last fix inside the five-mile
+    // circle, is when she left: on 4 December she cast off at half past twelve and then
+    // spent three hours working round La Isleta inside the circle, and the log would have
+    // put her departure at a quarter past three.
+    if (pt.ns === 1 || pt.ns === 5 || (pt.sog != null && pt.sog < 1.5)) cur.still = pt.t;
     if (!cur.berthIn && pt.ns !== 1 &&
         nm([pt.lat, pt.lon], [ports[pi].lat, ports[pi].lon]) <= BERTH_NM) {
       cur.berthIn = pt.t;                       // the first fix actually at the quay
@@ -859,7 +864,7 @@ function portCalls(points, ports) {
                text: v.berthed ? `Arrived ${v.port}, ${v.country}`
                                : `Anchored off ${v.port}, ${v.country}` });
     if (v.ended) {
-      out.push({ t: v.out, ic: "\u26F5", port: v.port, clock: true,
+      out.push({ t: v.still || v.out, ic: "\u26F5", port: v.port, clock: true,
                  text: `Left ${v.port}` });
     }
   }
@@ -1009,8 +1014,29 @@ function voyageState(points, ports, todayISO) {
 // Reconciling two sources is a job that has to be redone every time either one changes. The
 // number now exists in exactly one place, which is the only kind of agreement that stays
 // true. What is left here is what a log should hold: where she went and when.
-function milestones(points, ports, todayISO) {
-  const out = [];
+// What the bridge typed in as her next destination, in the log beside the calls.
+//
+// 4 December 2026: she declared for Mindelo at 10:38 UTC - the first word of the
+// crossing to Cape Verde - and the log still ended at "Arrived Las Palmas" on 18
+// November. The job had noticed and told one person; the page told nobody. The code is
+// what she transmits (UN/LOCODE, "CV MIN"); the port's name is added where the plan
+// knows it, and the code alone is shown where it does not.
+function declarations(log, ports) {
+  const named = code => {
+    const q = (ports || []).find(p => p.locode &&
+      p.locode.replace(/\s/g, "") === String(code).replace(/\s/g, ""));
+    return q ? `${q.name}, ${q.country}` : null;
+  };
+  return (log || []).filter(e => e && e.t && e.said).map(e => {
+    const name = named(e.said);
+    return { t: e.t, ic: "\u{1F9ED}", clock: true,
+             text: `Destination set: ${name ? `${name} <span style="color:var(--muted)">(${
+               e.said})</span>` : e.said}` };
+  });
+}
+
+function milestones(points, ports, todayISO, declared) {
+  const out = [...declarations(declared, ports)];
   if (points.length) {
     out.push({ t: points[0].t, ic: "⚓", text: "Tracking started" });
   }
@@ -1299,7 +1325,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "afcfdfce3a";
+const BUILD = "45c02b48ca";
 
 async function checkForNewBuild() {
   try {
@@ -3787,7 +3813,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   }
 
   // ---- ship's log
-  const marks = milestones(track.points || [], ports, todayISO);
+  const marks = milestones(track.points || [], ports, todayISO, d.voyage?.log);
   const logCard = marks.length ? wideCard("Ship's log", `
     <div style="font-size:13px;color:var(--muted);margin:-4px 0 9px">
       Where she has been and when, as her own track shows it. Greyed lines are from the

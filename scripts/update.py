@@ -1742,6 +1742,34 @@ def tell_him_she_declared(voyage: dict, plan: dict, track_points: list) -> None:
               file=sys.stderr)
 
 
+# Every destination the bridge has typed in, oldest first, for the ship's log on the page.
+#
+# 4 December 2026: she declared for Mindelo at 10:38 UTC, the job noticed and mailed
+# Christer - and the ship's log on the page still ended at "Arrived Las Palmas" on 18
+# November. The notice went to one person; the page said nothing to the families. The
+# declaration is the first word of the next passage, and it belongs in the log.
+#
+# The history before this existed is taken from the notices the job opened at the time;
+# their times are when the notice went out, a few minutes after she was heard.
+DECLARED_SEED = [
+    {"t": "2026-11-12T03:53:33Z", "said": "ES LPA"},
+    {"t": "2026-11-13T08:35:24Z", "said": "ES SVQ"},
+    {"t": "2026-11-13T10:34:47Z", "said": "ES LPA"},
+    {"t": "2026-12-04T10:38:17Z", "said": "CV MIN"},
+]
+
+
+def declared_log(voyage: dict) -> list:
+    """The destinations she has declared, each once, with when it was first heard."""
+    log = list(voyage.get("log") or DECLARED_SEED)
+    said = " ".join(str(voyage.get("destination") or "").split()).upper()
+    last = log[-1]["said"] if log else None
+    if len(said.replace(" ", "")) >= 3 and (
+            not last or "".join(said.split()) != "".join(last.split())):
+        log.append({"t": voyage.get("heard_utc") or iso(now_utc()), "said": said})
+    return log[-40:]
+
+
 def live_watch(plan: dict, track_points: list):
     """A watcher to hand the listener, so a notice goes out the minute she is heard.
 
@@ -5946,6 +5974,7 @@ def main() -> int:
     if fresh:
         voyage.update(fresh)
         voyage["heard_utc"] = position.get("seen_utc") or iso(now_utc())
+    voyage["log"] = declared_log(voyage)
 
     # Older points were stored with full float precision - up to sixteen digits of noise
     # on a position an AIS receiver knows to a few metres. Round the lot on the way out.

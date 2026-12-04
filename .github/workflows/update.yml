@@ -210,6 +210,7 @@ jobs:
               git commit -m "$1 $(date -u +'%Y-%m-%d %H:%M UTC')"
               for attempt in 1 2 3; do
                 if sync && timeout "$GIT_TIMEOUT" git push; then
+                  last_ok=$(date +%s)
                   return 0
                 fi
                 echo "::warning::push attempt $attempt stalled or failed, retrying"
@@ -219,6 +220,7 @@ jobs:
               echo "::warning::could not push this round; the next one will carry it"
             else
               echo "nothing new to save"
+              last_ok=$(date +%s)
             fi
             return 0
           }
@@ -261,6 +263,15 @@ jobs:
 
           stalls=0
           round=0
+          # The run watches itself, because nothing else reliably does.
+          #
+          # The hourly guard was meant to be the watchdog, and on 4 December it fired twice
+          # in a day: GitHub runs scheduled workflows when it gets round to it. A run that
+          # cannot get its work onto main for an hour is no use to anyone, whatever the
+          # reason - so it ends, and "Start the next run" below hands over to a fresh
+          # checkout of main straight away.
+          PUSH_DEAD_S=3600
+          last_ok=$(date +%s)
           while [ $(( END - $(date +%s) )) -gt 300 ]; do
             round=$((round + 1))
             echo "::group::Round $round"
@@ -282,6 +293,10 @@ jobs:
             fi
             save "Position"
             echo "::endgroup::"
+            if [ $(( $(date +%s) - last_ok )) -gt "$PUSH_DEAD_S" ]; then
+              echo "::warning::nothing has reached main for over an hour - ending this run so a fresh one takes over"
+              break
+            fi
             if [ "$stalls" -ge 2 ]; then
               echo "::warning::two rounds in a row had to be killed - ending this run early so the chain starts a fresh one"
               break
