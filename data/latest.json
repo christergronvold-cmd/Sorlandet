@@ -2,21 +2,18 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-04T16:36:41Z",
+ "updated_utc": "2026-12-04T16:38:42Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "TER",
   "lat": 28.21191,
   "lon": -15.57317,
   "sog_kn": 0.2,
-  "cog_deg": 25.0,
-  "heading_deg": 307,
-  "nav_status": 0,
-  "destination": "CV MIN",
-  "draught_m": 4.1,
+  "cog_deg": 25,
+  "heading_deg": null,
   "seen_utc": "2026-12-04T16:36:09Z",
-  "source": "vesselfinder",
+  "source": "foundation",
+  "nav_status": 0,
   "nav_status_utc": "2026-12-04T16:36:09Z"
  },
  "voyage": {
@@ -44,7 +41,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-04T16:36:20Z",
+  "fetched_utc": "2026-12-04T16:37:38Z",
   "sea": {
    "wave_height_m": 1.18,
    "wave_direction_deg": 333,
@@ -67,14 +64,14 @@
    "weather_code": 2,
    "time_utc": "2026-12-04T16:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-04T16:36:20Z"
+   "fetched_utc": "2026-12-04T16:37:38Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Las Palmas",
-  "nm": 7.7,
-  "why": "moving, 7.7 nm from Las Palmas"
+  "nm": 8.7,
+  "why": "moving, 8.7 nm from Las Palmas"
  },
  "sun": {
   "moon": {
