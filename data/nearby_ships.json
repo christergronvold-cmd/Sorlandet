@@ -1,12 +1,26 @@
 {
- "generated_utc": "2026-12-04T22:56:38Z",
+ "generated_utc": "2026-12-04T23:59:02Z",
  "source": "aisstream.io",
  "centre": [
-  28.0924,
-  -15.9852
+  28.0504,
+  -16.0706
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "255806006",
+   "name": "SANTA MARIA MANUELA",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.25844,
+   "lon": -16.32053,
+   "cog": 210.3,
+   "sog": 3.6,
+   "heading": 213,
+   "t": "2026-12-04T23:58:16Z",
+   "nm": 18.2,
+   "pic": "5312628-255806006-804bbf9b6441d79c835f05bb7c403ff2"
+  },
   {
    "mmsi": "224388000",
    "name": "BANADEROS EXPRESS",
@@ -18,8 +32,22 @@
    "sog": 0.0,
    "heading": 141,
    "t": "2026-12-04T22:56:19Z",
-   "nm": 14.5,
+   "nm": 19.2,
    "pic": "9874301-224388000-46f8b547205dbfe77a26292e7754a0fb"
+  },
+  {
+   "mmsi": "236719000",
+   "name": "SELENE ROUGE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.19511,
+   "lon": -15.70144,
+   "cog": 249.4,
+   "sog": 7.0,
+   "heading": 244,
+   "t": "2026-12-04T23:58:23Z",
+   "nm": 21.4,
+   "pic": "9606209-236719000-d719529f81eb1bf16accae249f98fba6"
   },
   {
    "mmsi": "538010941",
@@ -32,35 +60,7 @@
    "sog": 0.0,
    "heading": 231,
    "t": "2026-12-04T22:55:43Z",
-   "nm": 21.6
-  },
-  {
-   "mmsi": "236719000",
-   "name": "SELENE ROUGE",
-   "type": null,
-   "type_code": null,
-   "lat": 28.19828,
-   "lon": -15.55894,
-   "cog": 270.0,
-   "sog": 7.6,
-   "heading": 267,
-   "t": "2026-12-04T22:55:21Z",
-   "nm": 23.4,
-   "pic": "9606209-236719000-d719529f81eb1bf16accae249f98fba6"
-  },
-  {
-   "mmsi": "538010382",
-   "name": "YASA TOKYO",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.46608,
-   "lon": -16.18601,
-   "cog": 274.0,
-   "sog": 4.2,
-   "heading": 270,
-   "t": "2026-12-04T22:54:44Z",
-   "nm": 24.8,
-   "pic": "9948255-538010382-e91fc64088fec116e30347c84c349a54"
+   "nm": 23.1
   },
   {
    "mmsi": "224523830",
@@ -68,12 +68,12 @@
    "type": null,
    "type_code": null,
    "lat": 28.40059,
-   "lon": -16.3218,
+   "lon": -16.32179,
    "cog": null,
    "sog": 0.0,
    "heading": null,
-   "t": "2026-12-04T22:56:25Z",
-   "nm": 25.7,
+   "t": "2026-12-04T23:56:26Z",
+   "nm": 24.9,
    "pic": "0-224523830-d43561976551c6aca29aec43accdda9c"
   },
   {
@@ -87,22 +87,22 @@
    "sog": 0.0,
    "heading": null,
    "t": "2026-12-04T22:55:51Z",
-   "nm": 25.8,
+   "nm": 24.9,
    "pic": "0-225996166-acfd352d7e37793e54d7cf9487d0a594"
   },
   {
-   "mmsi": "351481000",
-   "name": "ATLANTICA DELTA",
-   "type": "other",
-   "type_code": 90,
-   "lat": 28.45852,
-   "lon": -16.24624,
-   "cog": 272.2,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:57Z",
-   "nm": 26.0,
-   "pic": "9672454-351481000-073a4ffe89a4d7ba53bd1535d4b3a1d2"
+   "mmsi": "538010382",
+   "name": "YASA TOKYO",
+   "type": "cargo",
+   "type_code": 70,
+   "lat": 28.46608,
+   "lon": -16.18601,
+   "cog": 274.0,
+   "sog": 4.2,
+   "heading": 270,
+   "t": "2026-12-04T22:54:44Z",
+   "nm": 25.7,
+   "pic": "9948255-538010382-e91fc64088fec116e30347c84c349a54"
   },
   {
    "mmsi": "215581000",
@@ -119,45 +119,32 @@
    "pic": "9413664-215581000-7e2b44cba5cd657a188bd4ec8c7cfdc2"
   },
   {
+   "mmsi": "351481000",
+   "name": "ATLANTICA DELTA",
+   "type": "other",
+   "type_code": 90,
+   "lat": 28.45852,
+   "lon": -16.24624,
+   "cog": 272.2,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T22:55:57Z",
+   "nm": 26.2,
+   "pic": "9672454-351481000-073a4ffe89a4d7ba53bd1535d4b3a1d2"
+  },
+  {
    "mmsi": "224550000",
    "name": "VB ALBORAN",
    "type": "tug",
    "type_code": 52,
    "lat": 28.46479,
-   "lon": -16.2445,
-   "cog": 194.0,
+   "lon": -16.24448,
+   "cog": 242.7,
    "sog": 0.1,
    "heading": null,
-   "t": "2026-12-04T22:54:44Z",
-   "nm": 26.2,
+   "t": "2026-12-04T23:58:54Z",
+   "nm": 26.5,
    "pic": "9158020-224550000-3727c4f28fce1316d66b780c6cf1a320"
-  },
-  {
-   "mmsi": "225987258",
-   "name": null,
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.46628,
-   "lon": -16.24399,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:03Z",
-   "nm": 26.3,
-   "pic": "0-225987258-5effa03514eeedc17353ec86bfaff49d"
-  },
-  {
-   "mmsi": "227540310",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.46592,
-   "lon": -16.24424,
-   "cog": 81.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:56:14Z",
-   "nm": 26.3
   },
   {
    "mmsi": "538073099",
@@ -170,21 +157,114 @@
    "sog": 0.0,
    "heading": 120,
    "t": "2026-12-04T20:30:14Z",
-   "nm": 26.3,
+   "nm": 26.5,
    "pic": "9971599-256760000-4296b812a3ae3d6bd47c2aed07b40567"
   },
   {
-   "mmsi": "271049314",
-   "name": null,
+   "mmsi": "225987258",
+   "name": "TURRUN TURRUN",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.46628,
+   "lon": -16.244,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T23:56:24Z",
+   "nm": 26.6,
+   "pic": "0-225987258-5effa03514eeedc17353ec86bfaff49d"
+  },
+  {
+   "mmsi": "211227940",
+   "name": "LAETITIA",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.46617,
+   "lon": -16.24482,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T23:56:24Z",
+   "nm": 26.6,
+   "pic": "0-211227940-c78b479ebf88a795a0081e206a99ead4"
+  },
+  {
+   "mmsi": "232036348",
+   "name": "AKELA",
    "type": null,
    "type_code": null,
+   "lat": 28.46644,
+   "lon": -16.24489,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T23:57:00Z",
+   "nm": 26.6
+  },
+  {
+   "mmsi": "265551760",
+   "name": "S/Y PUSAN",
+   "type": null,
+   "type_code": null,
+   "lat": 28.46664,
+   "lon": -16.24473,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T23:57:37Z",
+   "nm": 26.6
+  },
+  {
+   "mmsi": "227540310",
+   "name": "SCENTSTONE SOLO SAIL",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.46592,
+   "lon": -16.24424,
+   "cog": 81.0,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T22:56:14Z",
+   "nm": 26.6
+  },
+  {
+   "mmsi": "224105190",
+   "name": "BRIO PRIMERO",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.467,
+   "lon": -16.24473,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T23:56:18Z",
+   "nm": 26.7
+  },
+  {
+   "mmsi": "211594330",
+   "name": "VIVACE",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.46713,
+   "lon": -16.24424,
+   "cog": null,
+   "sog": 0.1,
+   "heading": null,
+   "t": "2026-12-04T23:56:26Z",
+   "nm": 26.7
+  },
+  {
+   "mmsi": "271049314",
+   "name": "LYKIA",
+   "type": "sailing",
+   "type_code": 36,
    "lat": 28.46771,
    "lon": -16.24404,
    "cog": null,
    "sog": 0.0,
    "heading": null,
    "t": "2026-12-04T22:55:31Z",
-   "nm": 26.4,
+   "nm": 26.7,
    "pic": "0-271049314-71df07026f1bc843ed5d230f8480f28f"
   },
   {
@@ -198,8 +278,22 @@
    "sog": 0.0,
    "heading": null,
    "t": "2026-12-04T20:30:53Z",
-   "nm": 26.4,
+   "nm": 26.7,
    "pic": "0-316009361-7463b31a28447f561bfa981950d12675"
+  },
+  {
+   "mmsi": "224131000",
+   "name": "BAJAMAR EXPRESS",
+   "type": "high-speed craft",
+   "type_code": 40,
+   "lat": 28.46993,
+   "lon": -16.2461,
+   "cog": 338.3,
+   "sog": 0.0,
+   "heading": 2,
+   "t": "2026-12-04T23:58:16Z",
+   "nm": 26.8,
+   "pic": "9874296-224131000-ec58c7ef4aa7d816aa38743fb4d80199"
   },
   {
    "mmsi": "224781000",
@@ -211,8 +305,8 @@
    "cog": 190.4,
    "sog": 0.0,
    "heading": 14,
-   "t": "2026-12-04T22:53:57Z",
-   "nm": 26.5,
+   "t": "2026-12-04T23:58:16Z",
+   "nm": 26.8,
    "pic": "9830111-224781000-3cc57552ba348d39e5995b56b45fc407"
   },
   {
@@ -226,8 +320,36 @@
    "sog": 0.0,
    "heading": 203,
    "t": "2026-12-04T22:54:11Z",
-   "nm": 26.5,
+   "nm": 26.8,
    "pic": "9070620-311378000-ddc8125c5c6aa2621146d4fd8c95a675"
+  },
+  {
+   "mmsi": "310610000",
+   "name": "AZURA",
+   "type": "passenger",
+   "type_code": 69,
+   "lat": 28.4718,
+   "lon": -16.24571,
+   "cog": 183.0,
+   "sog": 0.0,
+   "heading": 200,
+   "t": "2026-12-04T23:58:00Z",
+   "nm": 26.9,
+   "pic": "9424883-310610000-2d8304efe41ec78c989059decedde735"
+  },
+  {
+   "mmsi": "225019320",
+   "name": null,
+   "type": null,
+   "type_code": null,
+   "lat": 28.47746,
+   "lon": -16.24213,
+   "cog": 60.2,
+   "sog": 0.1,
+   "heading": null,
+   "t": "2026-12-04T23:57:33Z",
+   "nm": 27.2,
+   "pic": "0-225019320-c4380597d47fcbd7a40093d0820abc53"
   },
   {
    "mmsi": "224474000",
@@ -235,12 +357,12 @@
    "type": "tug",
    "type_code": 52,
    "lat": 28.47713,
-   "lon": -16.24243,
-   "cog": 237.0,
+   "lon": -16.24241,
+   "cog": 234.9,
    "sog": 0.0,
    "heading": null,
-   "t": "2026-12-04T22:55:54Z",
-   "nm": 26.8,
+   "t": "2026-12-04T23:58:36Z",
+   "nm": 27.2,
    "pic": "9181429-224474000-e79c6d1063010214e25cbe7076b3254c"
   },
   {
@@ -254,7 +376,7 @@
    "sog": 0.0,
    "heading": 234,
    "t": "2026-12-04T22:56:02Z",
-   "nm": 26.8,
+   "nm": 27.4,
    "pic": "9257498-305052300-256e419de92555469fe804d27cceacb1"
   },
   {
@@ -268,22 +390,8 @@
    "sog": 0.0,
    "heading": null,
    "t": "2026-12-04T22:56:03Z",
-   "nm": 26.9,
+   "nm": 27.7,
    "pic": "0-225996624-690cea6c4aa63cb69489b21e7d30532d"
-  },
-  {
-   "mmsi": "225992806",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.49824,
-   "lon": -16.20138,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:12:06Z",
-   "nm": 26.9,
-   "pic": "0-225992806-b272b1e4e5642a9904741a424740cebe"
   },
   {
    "mmsi": "261008084",
@@ -296,7 +404,7 @@
    "sog": 0.0,
    "heading": null,
    "t": "2026-12-04T22:56:23Z",
-   "nm": 27.0,
+   "nm": 27.7,
    "pic": "0-261008084-e9fe24d3f55e0ca8c486c168c8413ca2"
   },
   {
@@ -310,1425 +418,198 @@
    "sog": 0.1,
    "heading": null,
    "t": "2026-12-04T20:42:15Z",
-   "nm": 27.0
+   "nm": 27.7
   },
   {
-   "mmsi": "316014504",
-   "name": "SILENT SOUND",
+   "mmsi": "225992806",
+   "name": "ABUELO",
    "type": null,
    "type_code": null,
-   "lat": 28.15521,
-   "lon": -15.43558,
-   "cog": 119.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:11:52Z",
-   "nm": 29.3,
-   "pic": "0-316014504-db1c19ad0b8c37dcb06c1f31b0ce6cd5"
-  },
-  {
-   "mmsi": "227327600",
-   "name": "RENATA II",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13092,
-   "lon": -15.4271,
-   "cog": 212.6,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:54:43Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "265680850",
-   "name": "SINE CURA II",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12743,
-   "lon": -15.42686,
-   "cog": 59.2,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:44Z",
-   "nm": 29.6,
-   "pic": "0-265680850-50eb30622bc156bff87ad9bb39328fe3"
-  },
-  {
-   "mmsi": "276008920",
-   "name": "DON  QUIJOTE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13071,
-   "lon": -15.42758,
-   "cog": null,
-   "sog": 0.4,
-   "heading": null,
-   "t": "2026-12-04T18:03:27Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "244783000",
-   "name": "MIGHTY KING",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12684,
-   "lon": -15.42673,
+   "lat": 28.49824,
+   "lon": -16.20138,
    "cog": null,
    "sog": 0.0,
    "heading": null,
-   "t": "2026-12-04T20:39:46Z",
-   "nm": 29.6,
-   "pic": "0-244783000-8f58ff2376730899aa8e63602190bfe2"
-  },
-  {
-   "mmsi": "224115370",
-   "name": "ARVIK SOLO SAILOR",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12784,
-   "lon": -15.42763,
-   "cog": 352.8,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:40:26Z",
-   "nm": 29.6,
-   "pic": "0-224115370-f4e38619dfd72a90fdecbd59967189a2"
-  },
-  {
-   "mmsi": "227365220",
-   "name": "MASERVAL",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12788,
-   "lon": -15.42753,
-   "cog": 43.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:57:33Z",
-   "nm": 29.6,
-   "pic": "0-227365220-7e29df1e00ee382e2e0e4cf9b7baf27a"
-  },
-  {
-   "mmsi": "265654800",
-   "name": "S/Y KATRINA",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.13146,
-   "lon": -15.42742,
-   "cog": 111.2,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T16:59:50Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "230038100",
-   "name": "COLOMBA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12803,
-   "lon": -15.42735,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:18:09Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "338443033",
-   "name": "ERGUVAN",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12684,
-   "lon": -15.42698,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:28:39Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "224031240",
-   "name": "DRAGON",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12569,
-   "lon": -15.42674,
-   "cog": 242.9,
-   "sog": 0.2,
-   "heading": null,
-   "t": "2026-12-04T20:11:43Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "265640700",
-   "name": "TRIVENTO",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12785,
-   "lon": -15.42684,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:58:14Z",
-   "nm": 29.6,
-   "pic": "0-265640700-9f894a836e60290c693accf66fc1061b"
-  },
-  {
-   "mmsi": "265527970",
-   "name": "PADDINGTON",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12742,
-   "lon": -15.42689,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:03:42Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "211263360",
-   "name": "SABIR",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12687,
-   "lon": -15.42685,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:40:17Z",
-   "nm": 29.6,
-   "pic": "0-211263360-75476cd6644c1873f428a94aed4d391e"
-  },
-  {
-   "mmsi": "271050858",
-   "name": "AZURIS",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12623,
-   "lon": -15.4267,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T16:21:58Z",
-   "nm": 29.6
-  },
-  {
-   "mmsi": "503113310",
-   "name": "OKOLO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12884,
-   "lon": -15.42588,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:53:56Z",
-   "nm": 29.7,
-   "pic": "0-503113310-b3fa6f6be77c961efff3b29694583e3d"
-  },
-  {
-   "mmsi": "225991585",
-   "name": "HAIKU",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.13341,
-   "lon": -15.42594,
-   "cog": 217.1,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:53:57Z",
-   "nm": 29.7,
-   "pic": "0-225991585-f15e0323f786349dbed50fea154920c5"
-  },
-  {
-   "mmsi": "261019180",
-   "name": "PETIT PAPILLON",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.1287,
-   "lon": -15.42671,
-   "cog": null,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T22:54:04Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "265028580",
-   "name": "ELLI",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12888,
-   "lon": -15.42672,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:54:32Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "261012038",
-   "name": "YASTA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13382,
-   "lon": -15.42563,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:54:32Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "227156110",
-   "name": "FILOSOF",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12556,
-   "lon": -15.42482,
-   "cog": 101.1,
-   "sog": 0.0,
-   "heading": 269,
-   "t": "2026-12-04T22:55:00Z",
-   "nm": 29.7,
-   "pic": "0-227156110-64bb6ab64397fe141b86eb7a368bdb3c"
-  },
-  {
-   "mmsi": "368404560",
-   "name": "BLISS",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12714,
-   "lon": -15.42644,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:03Z",
-   "nm": 29.7,
-   "pic": "0-368404560-bc20535075ebaf3b3a5b6edc9ef6717e"
-  },
-  {
-   "mmsi": "227458420",
-   "name": "BEN Y HILL",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12637,
-   "lon": -15.42658,
-   "cog": 71.3,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:20Z",
-   "nm": 29.7,
-   "pic": "0-227458420-e6895558b8ffd2877befd2693712eb1b"
-  },
-  {
-   "mmsi": "261009173",
-   "name": "ATALAYA",
-   "type": null,
-   "type_code": 0,
-   "lat": 28.12563,
-   "lon": -15.42617,
-   "cog": 71.6,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T22:55:26Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "225997741",
-   "name": "ALBORAN MARY ANNE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12729,
-   "lon": -15.42593,
-   "cog": 138.5,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:56:00Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "261004502",
-   "name": "AMA DABLAM",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12585,
-   "lon": -15.42576,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:56:21Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "244003479",
-   "name": "KAVVADIAS",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12655,
-   "lon": -15.42622,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:56:30Z",
-   "nm": 29.7,
-   "pic": "0-244003479-ff7c7c300a188c3d94c161c699558b12"
-  },
-  {
-   "mmsi": "325740000",
-   "name": "MANGO TREE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12666,
-   "lon": -15.42605,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:56:34Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "218004210",
-   "name": "HOLLESSE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.1309,
-   "lon": -15.4261,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:56:34Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "231888000",
-   "name": "GRETTIR STERKI",
-   "type": "tug",
-   "type_code": 52,
-   "lat": 28.14678,
-   "lon": -15.42746,
-   "cog": 26.3,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T11:39:07Z",
-   "nm": 29.7,
-   "pic": "9171993-231888000-f38f2f6279365f92b8b3e89776230124"
-  },
-  {
-   "mmsi": "265318000",
-   "name": "GUNILLA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.14677,
-   "lon": -15.42695,
-   "cog": 172.0,
-   "sog": 0.0,
-   "heading": 94,
-   "t": "2026-12-04T16:12:24Z",
-   "nm": 29.7,
-   "pic": "5239515-265318000-643eb582f5671757d1d563a58b275c4f"
-  },
-  {
-   "mmsi": "368116130",
-   "name": "SMALL WORLD III",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12705,
-   "lon": -15.42654,
-   "cog": 97.7,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:42:14Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "227879530",
-   "name": "MAIMITI",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13119,
-   "lon": -15.42692,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:39:52Z",
-   "nm": 29.7,
-   "pic": "0-227879530-a4b135d91e081728835c65a5d7df05ea"
-  },
-  {
-   "mmsi": "224206650",
-   "name": "MAYCU",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13319,
-   "lon": -15.42635,
-   "cog": 190.4,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:40:08Z",
-   "nm": 29.7,
-   "pic": "0-224206650-0136bf3917240955bf2e3206c2583a36"
-  },
-  {
-   "mmsi": "224160680",
-   "name": "CANTAMANANA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13374,
-   "lon": -15.42622,
-   "cog": 228.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:28:40Z",
-   "nm": 29.7,
-   "pic": "0-224160680-130de980cc3b08820f73894dbe505f52"
-  },
-  {
-   "mmsi": "225933570",
-   "name": "CARPE VENTUM",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13328,
-   "lon": -15.42658,
-   "cog": 76.1,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:28:51Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "224276650",
-   "name": "MOJITO OCHO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13373,
-   "lon": -15.42642,
-   "cog": 286.1,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T19:41:18Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "225902390",
-   "name": "CHARADA",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.13364,
-   "lon": -15.42621,
-   "cog": null,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T19:10:34Z",
-   "nm": 29.7,
-   "pic": "0-225902390-54028ca87e9e428f1ff1397d4dc0b306"
-  },
-  {
-   "mmsi": "224853830",
-   "name": "MAYANTIGO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13302,
-   "lon": -15.4264,
-   "cog": 233.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:09:26Z",
-   "nm": 29.7,
-   "pic": "0-224853830-dcd5b28f1951e4bfe9eccad217d6653d"
-  },
-  {
-   "mmsi": "225016240",
-   "name": "EL KENTUCKY",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13348,
-   "lon": -15.42624,
-   "cog": 8.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:52:58Z",
-   "nm": 29.7,
-   "pic": "0-225016240-95f59b1d9e0da7b0377a163906c77d91"
-  },
-  {
-   "mmsi": "225994849",
-   "name": "HASTA LA VISTA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13361,
-   "lon": -15.4264,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T10:28:58Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "232027549",
-   "name": "SAUDADE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13353,
-   "lon": -15.42591,
-   "cog": 211.9,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:40:07Z",
-   "nm": 29.7,
-   "pic": "0-232027549-97abbd0130ea54ada9d0ad66713250bd"
-  },
-  {
-   "mmsi": "269938000",
-   "name": "GIOCONDA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13171,
-   "lon": -15.42651,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:38:35Z",
-   "nm": 29.7,
-   "pic": "0-269938000-e9832cdfc5126c556c83a7db8ab05725"
-  },
-  {
-   "mmsi": "225922990",
-   "name": "KING EDWARD",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13319,
-   "lon": -15.42538,
-   "cog": 287.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:30:32Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "244170792",
-   "name": "MASARAP",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12891,
-   "lon": -15.42625,
-   "cog": 297.6,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:28:15Z",
-   "nm": 29.7,
-   "pic": "0-244170792-3a6607315e38424068bdfa4849f0542b"
-  },
-  {
-   "mmsi": "244860338",
-   "name": "OBELIX",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.1285,
-   "lon": -15.42642,
-   "cog": 28.3,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:28:22Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "224224940",
-   "name": "PERENQUEN CUATRO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13396,
-   "lon": -15.42556,
-   "cog": 204.6,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:11:18Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "271053954",
-   "name": "KAPTAN-I DERYA 1",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12633,
-   "lon": -15.4264,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:11:39Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "224440540",
-   "name": "KANDINSKE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13335,
-   "lon": -15.42577,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:41:16Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "225990063",
-   "name": "DOS MIL CUATRO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13361,
-   "lon": -15.42585,
-   "cog": null,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T19:41:25Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "257566910",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.12896,
-   "lon": -15.42668,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:18:30Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "224191320",
-   "name": "ELFOS",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13372,
-   "lon": -15.42564,
-   "cog": 348.6,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T19:08:28Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "218037590",
-   "name": "JEANVI",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12862,
-   "lon": -15.42665,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:58:06Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "211749180",
-   "name": "COLETTE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12701,
-   "lon": -15.4265,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:41:09Z",
-   "nm": 29.7,
-   "pic": "0-211749180-da7a32addfcfeed297d5fcd89f1c330b"
-  },
-  {
-   "mmsi": "244048159",
-   "name": "DA CAPO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12899,
-   "lon": -15.42632,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:08:11Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "227335300",
-   "name": "TI FLOT II",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12855,
-   "lon": -15.42618,
-   "cog": 257.2,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:47:50Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "224395000",
-   "name": "SOMNIARE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.1279,
-   "lon": -15.42639,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:09:18Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "227278740",
-   "name": "PANORAMIX",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12797,
-   "lon": -15.42651,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T11:49:02Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "225982705",
-   "name": "ALBORAN NINI",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12709,
-   "lon": -15.42617,
-   "cog": 181.2,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:42:06Z",
-   "nm": 29.7,
-   "pic": "0-225982705-2fd19746404fa6bb7379d7a6f93460a5"
-  },
-  {
-   "mmsi": "503113460",
-   "name": "THE CUNNING PLAN",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12833,
-   "lon": -15.42555,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:42:14Z",
-   "nm": 29.7,
-   "pic": "0-503113460-fbf9e64a99a4893f25f1a521e29138d8"
-  },
-  {
-   "mmsi": "266263000",
-   "name": "ELIDA V",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12655,
-   "lon": -15.42502,
-   "cog": 270.8,
-   "sog": 0.0,
-   "heading": 261,
-   "t": "2026-12-04T20:42:14Z",
-   "nm": 29.7,
-   "pic": "9443190-266263000-259fa28109d58d56785f8cd990b2e5b4"
-  },
-  {
-   "mmsi": "224101420",
-   "name": "CENDRO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12566,
-   "lon": -15.42596,
-   "cog": 22.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:57:33Z",
-   "nm": 29.7,
-   "pic": "0-224101420-0920db9f793f46e31152ae2fb72aae3c"
-  },
-  {
-   "mmsi": "269117340",
-   "name": "MRS JONES",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12892,
-   "lon": -15.42565,
-   "cog": null,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T18:48:13Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "232058300",
-   "name": "RISING STAR",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12657,
-   "lon": -15.42631,
-   "cog": 222.4,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T18:09:36Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "265041210",
-   "name": "S/Y VIKING",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12896,
-   "lon": -15.42579,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:42:00Z",
-   "nm": 29.7,
-   "pic": "0-265041210-23b52bffa0c8fb355f88069e2430db0d"
-  },
-  {
-   "mmsi": "265028150",
-   "name": "PENELOPE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12871,
-   "lon": -15.42583,
-   "cog": 228.7,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:38:41Z",
-   "nm": 29.7,
-   "pic": "0-265028150-ba3fc2883a038442bcbe1bcc580e6fa9"
-  },
-  {
-   "mmsi": "265654100",
-   "name": "SHADDOCK SWE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12782,
-   "lon": -15.42611,
-   "cog": null,
-   "sog": 0.0,
-   "heading": 338,
-   "t": "2026-12-04T17:40:27Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "316034897",
-   "name": "LIBERTE 55",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.12634,
-   "lon": -15.42635,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T16:19:56Z",
-   "nm": 29.7,
-   "pic": "0-316034897-57af902b4b11ab959c078333972b3b8e"
-  },
-  {
-   "mmsi": "257997090",
-   "name": "MOONRAKER",
-   "type": null,
-   "type_code": null,
-   "lat": 28.12662,
-   "lon": -15.42621,
-   "cog": 156.6,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T12:14:01Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "227417250",
-   "name": "BIKOK",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12848,
-   "lon": -15.42491,
-   "cog": 147.6,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:30:25Z",
-   "nm": 29.7,
-   "pic": "0-227417250-7e1128f8bf2179caa12aa32fe5d4d25e"
-  },
-  {
-   "mmsi": "244630059",
-   "name": "MAAIKE-S",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12497,
-   "lon": -15.42478,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:57:01Z",
-   "nm": 29.7,
-   "pic": "0-244630059-c4b565956a24c99bcd0e33a785f101a5"
-  },
-  {
-   "mmsi": "538072913",
-   "name": "KEMOSABE",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.1252,
-   "lon": -15.42486,
-   "cog": 165.1,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:47:59Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "228060890",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.12666,
-   "lon": -15.4252,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:58:15Z",
-   "nm": 29.7,
-   "pic": "0-228060890-151b03d0e38dad2ddfbcf67eca15735c"
-  },
-  {
-   "mmsi": "225992328",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.12708,
-   "lon": -15.42508,
-   "cog": 82.5,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T18:03:55Z",
-   "nm": 29.7,
-   "pic": "0-225992328-c75bd214f29fb5beb3a47cc606ca1f5c"
-  },
-  {
-   "mmsi": "203245928",
-   "name": "EHMI",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12511,
-   "lon": -15.42579,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:28:10Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "261011541",
-   "name": "VISTA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12504,
-   "lon": -15.42481,
-   "cog": 169.8,
-   "sog": 0.0,
-   "heading": 264,
-   "t": "2026-12-04T18:09:30Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "432045000",
-   "name": "KORYO MARU NO.81",
-   "type": null,
-   "type_code": 0,
-   "lat": 28.14416,
-   "lon": -15.4253,
-   "cog": 0.0,
-   "sog": 0.6,
-   "heading": 80,
-   "t": "2026-12-04T22:54:18Z",
-   "nm": 29.8,
-   "pic": "9243710-432045000-ef5b14f8da39619ed9733c6ef3879ece"
-  },
-  {
-   "mmsi": "654017500",
-   "name": "AL AWAM",
-   "type": null,
-   "type_code": 0,
-   "lat": 28.14339,
-   "lon": -15.42522,
-   "cog": 336.0,
-   "sog": 0.0,
-   "heading": 179,
-   "t": "2026-12-04T22:55:08Z",
-   "nm": 29.8,
-   "pic": "0-654017500-a20be9c676ca1bc7a75cacd8723a3260"
-  },
-  {
-   "mmsi": "244620105",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.1301,
-   "lon": -15.42466,
-   "cog": 271.2,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:45Z",
-   "nm": 29.8,
-   "pic": "0-244620105-d0d763be5594ddee96080bc7ea25f373"
-  },
-  {
-   "mmsi": "232044540",
-   "name": "LYFE AT SEA",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.14651,
-   "lon": -15.42595,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T16:50:11Z",
-   "nm": 29.8,
-   "pic": "0-232044540-847abcef6712adb04377897a50b0df16"
-  },
-  {
-   "mmsi": "224053260",
-   "name": "ARDENTIA LAGOA",
-   "type": "other",
-   "type_code": 90,
-   "lat": 28.14294,
-   "lon": -15.42449,
-   "cog": 276.7,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T18:58:18Z",
-   "nm": 29.8,
-   "pic": "0-224053260-39d72bbd94cfbd0b1af46766bd1fafa9"
-  },
-  {
-   "mmsi": "224878630",
-   "name": "ARDENTIA JULIETA",
-   "type": "port tender",
-   "type_code": 53,
-   "lat": 28.14283,
-   "lon": -15.42443,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T11:58:18Z",
-   "nm": 29.8,
-   "pic": "0-224878630-4669cf72baa2bb6733eda8e61ad7c072"
-  },
-  {
-   "mmsi": "225994676",
-   "name": "AQUILON",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13362,
-   "lon": -15.42526,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T20:30:50Z",
-   "nm": 29.8,
-   "pic": "0-225994676-24a81207dfbeb47d325b247a8d4b0dc9"
-  },
-  {
-   "mmsi": "225988520",
-   "name": "FIRING EXERCISE",
-   "type": null,
-   "type_code": null,
-   "lat": 28.135,
-   "lon": -15.4248,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": 173,
-   "t": "2026-12-04T20:30:33Z",
-   "nm": 29.8,
-   "pic": "0-225988520-f8d823ac5e83de29882bdecec9f1464d"
-  },
-  {
-   "mmsi": "227030720",
-   "name": "VALERIAN",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13199,
-   "lon": -15.4245,
-   "cog": 261.8,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T11:58:17Z",
-   "nm": 29.8,
-   "pic": "0-227030720-b403aa1b1c6369b8fb699779a68ea3f2"
-  },
-  {
-   "mmsi": "203246410",
-   "name": "AMADIE",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13032,
-   "lon": -15.42383,
-   "cog": null,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T20:30:19Z",
-   "nm": 29.8,
-   "pic": "0-203246410-690d7910b25810a279f32a83de158c7d"
-  },
-  {
-   "mmsi": "228258650",
-   "name": "TI PUNCH",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.13059,
-   "lon": -15.42436,
-   "cog": 259.3,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T17:40:45Z",
-   "nm": 29.8
-  },
-  {
-   "mmsi": "265654160",
-   "name": "EN MER",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12483,
-   "lon": -15.42371,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T16:19:56Z",
-   "nm": 29.8,
-   "pic": "0-265654160-9cefad1c17778964708ebcd10cd6665d"
-  },
-  {
-   "mmsi": "261006129",
-   "name": "PASSION",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.12436,
-   "lon": -15.42339,
-   "cog": 286.4,
-   "sog": 0.1,
-   "heading": 286,
-   "t": "2026-12-04T16:52:13Z",
-   "nm": 29.8,
-   "pic": "0-261006129-e894a2b71819920f3edf4a459d98c5d9"
-  },
-  {
-   "mmsi": "224098930",
-   "name": "BERRIZ SAN FRANCISCO",
-   "type": null,
-   "type_code": null,
-   "lat": 28.14641,
-   "lon": -15.42408,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:00Z",
-   "nm": 29.9,
-   "pic": "9297450-0-b7e2f06e54ce748619ed7f4a854759ac"
-  },
-  {
-   "mmsi": "224016190",
-   "name": "ITARA",
-   "type": null,
-   "type_code": 57,
-   "lat": 28.14313,
-   "lon": -15.42329,
-   "cog": 165.7,
-   "sog": 7.6,
-   "heading": null,
-   "t": "2026-12-04T22:55:58Z",
-   "nm": 29.9,
-   "pic": "0-224016190-dad01e64e9c65fa605bef561a34e10b0"
-  },
-  {
-   "mmsi": "225984883",
-   "name": "SAPCAN VI",
-   "type": null,
-   "type_code": 54,
-   "lat": 28.14668,
-   "lon": -15.42411,
-   "cog": 308.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T19:47:57Z",
-   "nm": 29.9,
-   "pic": "0-225984883-d8a5c959997f468f71a599f5e398e2af"
-  },
-  {
-   "mmsi": "244810415",
-   "name": "AGE OF UNION",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.14568,
-   "lon": -15.42409,
-   "cog": 203.9,
-   "sog": 0.0,
-   "heading": 0,
-   "t": "2026-12-04T17:28:16Z",
-   "nm": 29.9,
-   "pic": "9053452-244810415-03403e14e6aada6bf50305164200a665"
-  },
-  {
-   "mmsi": "538004897",
-   "name": "GRONA KESTREL",
-   "type": "cargo",
-   "type_code": 79,
-   "lat": 28.14434,
-   "lon": -15.42406,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:49:52Z",
-   "nm": 29.9,
-   "pic": "9381811-538004897-22c86dd953876b5bd843b842190904b2"
-  },
-  {
-   "mmsi": "224069670",
-   "name": "ARDENTA ALBORADA",
-   "type": "towing",
-   "type_code": 31,
-   "lat": 28.14286,
-   "lon": -15.42431,
-   "cog": null,
-   "sog": 0.1,
-   "heading": null,
-   "t": "2026-12-04T19:08:21Z",
-   "nm": 29.9,
-   "pic": "0-224069670-58ef0f195c83d55bb3eaac39176833b6"
-  },
-  {
-   "mmsi": "275503000",
-   "name": "KAPITAN MORGUN",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.14334,
-   "lon": -15.42411,
-   "cog": 0.0,
-   "sog": 0.0,
-   "heading": 181,
-   "t": "2026-12-04T18:58:04Z",
-   "nm": 29.9,
-   "pic": "9120308-275503000-30671beff040cbe8bc39425935044bc2"
-  },
-  {
-   "mmsi": "312676000",
-   "name": "FISHING FORCE",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.1433,
-   "lon": -15.42402,
-   "cog": 79.1,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:27:54Z",
-   "nm": 29.9,
-   "pic": "8721208-312676000-d5e8542f25ec865a0df7bf62dcd5b94d"
-  },
-  {
-   "mmsi": "538012124",
-   "name": "TOPAZ CAPTAIN",
-   "type": "cargo",
-   "type_code": 73,
-   "lat": 28.14479,
-   "lon": -15.42382,
-   "cog": 35.6,
-   "sog": 0.0,
-   "heading": 3,
-   "t": "2026-12-04T11:57:59Z",
-   "nm": 29.9,
-   "pic": "9255115-538005873-9d7ab3398c33590fe790170420134872"
-  },
-  {
-   "mmsi": "355794000",
-   "name": "IRENE",
-   "type": "other",
-   "type_code": 99,
-   "lat": 28.14451,
-   "lon": -15.42307,
-   "cog": 351.4,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T17:27:55Z",
-   "nm": 29.9,
-   "pic": "8304749-355794000-0838f2f59df4e582db658a0c1bd1a419"
-  },
-  {
-   "mmsi": "677030500",
-   "name": "LADY MINA",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.14623,
-   "lon": -15.42258,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:40Z",
-   "nm": 30.0,
-   "pic": "8801113-304665000-d6eeae1526e935b9ed35ee711b9d1db5"
-  },
-  {
-   "mmsi": "431249000",
-   "name": "GOEI MARU NO,78",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.14475,
-   "lon": -15.42254,
-   "cog": 33.7,
-   "sog": 0.0,
-   "heading": 160,
-   "t": "2026-12-04T20:42:02Z",
-   "nm": 30.0
-  },
-  {
-   "mmsi": "431395000",
-   "name": "SUMIYOSHI MARU NO.81",
-   "type": "fishing",
-   "type_code": 30,
-   "lat": 28.14419,
-   "lon": -15.42239,
-   "cog": 267.8,
-   "sog": 0.0,
-   "heading": 180,
-   "t": "2026-12-04T20:28:14Z",
-   "nm": 30.0,
-   "pic": "9189079-431395000-882996ce3edb4b2ad759a77367867880"
+   "t": "2026-12-04T20:12:06Z",
+   "nm": 27.8,
+   "pic": "0-225992806-b272b1e4e5642a9904741a424740cebe"
   }
  ],
  "known": {
   "261008084": {
    "name": "PACIENCIA",
-   "t": "2026-12-04T22:56:38Z",
+   "t": "2026-12-04T23:59:02Z",
    "type_code": 36,
    "pic": "0-261008084-e9fe24d3f55e0ca8c486c168c8413ca2"
+  },
+  "224474000": {
+   "name": "VB TENERIFE",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 52,
+   "pic": "9181429-224474000-e79c6d1063010214e25cbe7076b3254c"
+  },
+  "261005847": {
+   "name": "ISLAY",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 36,
+   "pic": ""
+  },
+  "351481000": {
+   "name": "ATLANTICA DELTA",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 90,
+   "pic": "9672454-351481000-073a4ffe89a4d7ba53bd1535d4b3a1d2"
+  },
+  "224131000": {
+   "name": "BAJAMAR EXPRESS",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 40,
+   "pic": "9874296-224131000-ec58c7ef4aa7d816aa38743fb4d80199"
+  },
+  "255806006": {
+   "name": "SANTA MARIA MANUELA",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 36,
+   "pic": "5312628-255806006-804bbf9b6441d79c835f05bb7c403ff2"
+  },
+  "538010941": {
+   "name": "SAFFEN ATHENA 2",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 90,
+   "pic": ""
+  },
+  "210753000": {
+   "name": "PEPITA CASTELLVI",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 40
+  },
+  "224550000": {
+   "name": "VB ALBORAN",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 52,
+   "pic": "9158020-224550000-3727c4f28fce1316d66b780c6cf1a320"
+  },
+  "236719000": {
+   "name": "SELENE ROUGE",
+   "t": "2026-12-04T23:59:02Z",
+   "pic": "9606209-236719000-d719529f81eb1bf16accae249f98fba6"
+  },
+  "225990369": {
+   "type_code": 37,
+   "t": "2026-12-04T23:59:02Z",
+   "name": "RUMBO TRES"
+  },
+  "235105468": {
+   "name": "STEBIN",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 36
+  },
+  "224781000": {
+   "name": "VOLCAN DE TAGORO",
+   "type_code": 40,
+   "t": "2026-12-04T23:59:02Z",
+   "pic": "9830111-224781000-3cc57552ba348d39e5995b56b45fc407"
+  },
+  "224523830": {
+   "name": "JOY",
+   "t": "2026-12-04T23:59:02Z",
+   "pic": "0-224523830-d43561976551c6aca29aec43accdda9c"
+  },
+  "225987258": {
+   "type_code": 36,
+   "t": "2026-12-04T23:59:02Z",
+   "pic": "0-225987258-5effa03514eeedc17353ec86bfaff49d",
+   "name": "TURRUN TURRUN"
+  },
+  "211227940": {
+   "name": "LAETITIA",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 36,
+   "pic": "0-211227940-c78b479ebf88a795a0081e206a99ead4"
+  },
+  "227540310": {
+   "pic": "",
+   "t": "2026-12-04T23:59:02Z",
+   "name": "SCENTSTONE SOLO SAIL",
+   "type_code": 36
+  },
+  "271049314": {
+   "pic": "0-271049314-71df07026f1bc843ed5d230f8480f28f",
+   "t": "2026-12-04T23:59:02Z",
+   "name": "LYKIA",
+   "type_code": 36
+  },
+  "205719470": {
+   "name": "CYBELE",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 37
+  },
+  "211594330": {
+   "name": "VIVACE",
+   "type_code": 36,
+   "t": "2026-12-04T23:59:02Z",
+   "pic": ""
+  },
+  "228296700": {
+   "name": "CAP MEJEAN",
+   "type_code": 80,
+   "t": "2026-12-04T23:59:02Z"
+  },
+  "249581000": {
+   "name": "ALAND",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 89
+  },
+  "225992806": {
+   "pic": "0-225992806-b272b1e4e5642a9904741a424740cebe",
+   "t": "2026-12-04T23:59:02Z",
+   "name": "ABUELO"
+  },
+  "310610000": {
+   "name": "AZURA",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 69,
+   "pic": "9424883-310610000-2d8304efe41ec78c989059decedde735"
+  },
+  "224105190": {
+   "name": "BRIO PRIMERO",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 36,
+   "pic": ""
+  },
+  "215596000": {
+   "name": "LADY 8",
+   "t": "2026-12-04T23:59:02Z",
+   "type_code": 36
+  },
+  "319268500": {
+   "name": "MAMALUNA",
+   "type_code": 37,
+   "t": "2026-12-04T23:59:02Z"
+  },
+  "232036348": {
+   "name": "AKELA",
+   "t": "2026-12-04T23:59:02Z",
+   "pic": ""
+  },
+  "232024250": {
+   "type_code": 36,
+   "t": "2026-12-04T23:59:02Z"
+  },
+  "265551760": {
+   "name": "S/Y PUSAN",
+   "t": "2026-12-04T23:59:02Z",
+   "pic": ""
+  },
+  "225019320": {
+   "pic": "0-225019320-c4380597d47fcbd7a40093d0820abc53",
+   "t": "2026-12-04T23:59:02Z"
   },
   "227156110": {
    "name": "FILOSOF",
    "t": "2026-12-04T22:56:38Z",
    "type_code": 36,
    "pic": "0-227156110-64bb6ab64397fe141b86eb7a368bdb3c"
-  },
-  "224474000": {
-   "name": "VB TENERIFE",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 52,
-   "pic": "9181429-224474000-e79c6d1063010214e25cbe7076b3254c"
-  },
-  "261005847": {
-   "name": "ISLAY",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 36,
-   "pic": ""
-  },
-  "351481000": {
-   "name": "ATLANTICA DELTA",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 90,
-   "pic": "9672454-351481000-073a4ffe89a4d7ba53bd1535d4b3a1d2"
   },
   "224388000": {
    "name": "BANADEROS EXPRESS",
@@ -1741,12 +622,6 @@
    "t": "2026-12-04T22:56:38Z",
    "type_code": 81,
    "pic": "9382140-209987000-e2d7a9156015c348e1d61baed5c61bfa"
-  },
-  "224131000": {
-   "name": "BAJAMAR EXPRESS",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 40,
-   "pic": "9874296-224131000-ec58c7ef4aa7d816aa38743fb4d80199"
   },
   "224098930": {
    "name": "BERRIZ SAN FRANCISCO",
@@ -1769,34 +644,11 @@
    "type_code": 37,
    "t": "2026-12-04T22:56:38Z"
   },
-  "255806006": {
-   "name": "SANTA MARIA MANUELA",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 36,
-   "pic": "5312628-255806006-804bbf9b6441d79c835f05bb7c403ff2"
-  },
-  "538010941": {
-   "name": "SAFFEN ATHENA 2",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 90,
-   "pic": ""
-  },
-  "210753000": {
-   "name": "PEPITA CASTELLVI",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 40
-  },
   "265680850": {
    "name": "SINE CURA II",
    "t": "2026-12-04T22:56:38Z",
    "type_code": 37,
    "pic": "0-265680850-50eb30622bc156bff87ad9bb39328fe3"
-  },
-  "224550000": {
-   "name": "VB ALBORAN",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 52,
-   "pic": "9158020-224550000-3727c4f28fce1316d66b780c6cf1a320"
   },
   "275503000": {
    "name": "KAPITAN MORGUN",
@@ -1851,11 +703,6 @@
    "type_code": 0,
    "pic": "0-654017500-a20be9c676ca1bc7a75cacd8723a3260"
   },
-  "236719000": {
-   "name": "SELENE ROUGE",
-   "t": "2026-12-04T22:56:38Z",
-   "pic": "9606209-236719000-d719529f81eb1bf16accae249f98fba6"
-  },
   "338443033": {
    "name": "ERGUVAN",
    "t": "2026-12-04T22:56:38Z",
@@ -1886,11 +733,6 @@
    "type_code": 70,
    "pic": "8801113-304665000-d6eeae1526e935b9ed35ee711b9d1db5"
   },
-  "225990369": {
-   "type_code": 37,
-   "t": "2026-12-04T22:56:38Z",
-   "name": "RUMBO TRES"
-  },
   "224440540": {
    "name": "KANDINSKE",
    "t": "2026-12-04T22:56:38Z",
@@ -1909,11 +751,6 @@
    "type_code": 36,
    "pic": ""
   },
-  "235105468": {
-   "name": "STEBIN",
-   "t": "2026-12-04T22:56:38Z",
-   "type_code": 36
-  },
   "230038100": {
    "type_code": 36,
    "t": "2026-12-04T22:56:38Z",
@@ -1925,12 +762,6 @@
    "type_code": 99,
    "t": "2026-12-04T22:56:38Z",
    "pic": "9621546-352004192-89ceddaafccd2d13b52470ae47e8b964"
-  },
-  "224781000": {
-   "name": "VOLCAN DE TAGORO",
-   "type_code": 40,
-   "t": "2026-12-04T22:56:38Z",
-   "pic": "9830111-224781000-3cc57552ba348d39e5995b56b45fc407"
   },
   "227335300": {
    "name": "TI FLOT II",
@@ -2052,20 +883,10 @@
    "t": "2026-12-04T22:56:38Z",
    "pic": "9948255-538010382-e91fc64088fec116e30347c84c349a54"
   },
-  "224523830": {
-   "name": "JOY",
-   "t": "2026-12-04T22:56:38Z",
-   "pic": "0-224523830-d43561976551c6aca29aec43accdda9c"
-  },
   "249129000": {
    "name": "MEIN SCHIFF RELAX",
    "type_code": 60,
    "t": "2026-12-04T22:56:38Z"
-  },
-  "225987258": {
-   "type_code": 36,
-   "t": "2026-12-04T22:56:38Z",
-   "pic": "0-225987258-5effa03514eeedc17353ec86bfaff49d"
   },
   "249359000": {
    "type_code": 36,
@@ -2076,20 +897,8 @@
    "t": "2026-12-04T22:56:38Z",
    "pic": "9257498-305052300-256e419de92555469fe804d27cceacb1"
   },
-  "211227940": {
-   "name": "LAETITIA",
-   "t": "2026-12-04T22:56:38Z"
-  },
   "225996166": {
    "pic": "0-225996166-acfd352d7e37793e54d7cf9487d0a594",
-   "t": "2026-12-04T22:56:38Z"
-  },
-  "227540310": {
-   "pic": "",
-   "t": "2026-12-04T22:56:38Z"
-  },
-  "271049314": {
-   "pic": "0-271049314-71df07026f1bc843ed5d230f8480f28f",
    "t": "2026-12-04T22:56:38Z"
   },
   "255784000": {
@@ -2214,11 +1023,6 @@
    "t": "2026-12-04T20:40:30Z",
    "pic": "9625243-538013150-929299a48eb763466af09984968d892e"
   },
-  "205719470": {
-   "name": "CYBELE",
-   "t": "2026-12-04T20:40:30Z",
-   "type_code": 37
-  },
   "244170792": {
    "name": "MASARAP",
    "t": "2026-12-04T20:40:30Z",
@@ -2306,11 +1110,6 @@
    "t": "2026-12-04T20:40:30Z",
    "type_code": 40,
    "pic": "9237644-224239000-5c0a81ac3f4bc5130f1b84e0c814d57b"
-  },
-  "211594330": {
-   "name": "VIVACE",
-   "type_code": 36,
-   "t": "2026-12-04T20:40:30Z"
   },
   "636015892": {
    "name": "AFRICAN KALMIA",
@@ -2501,21 +1300,11 @@
    "t": "2026-12-04T20:28:58Z",
    "pic": "9255816-249068000-4c840f5460ed21069faad218c729f504"
   },
-  "228296700": {
-   "name": "CAP MEJEAN",
-   "type_code": 80,
-   "t": "2026-12-04T20:28:58Z"
-  },
   "224302000": {
    "name": "ROCKFISH",
    "t": "2026-12-04T20:12:17Z",
    "type_code": 89,
    "pic": "1059773-224302000-f78829353fcc89c492697258901a9202"
-  },
-  "249581000": {
-   "name": "ALAND",
-   "t": "2026-12-04T20:12:17Z",
-   "type_code": 89
   },
   "636014475": {
    "name": "NOBLE GLOBETROTTER I",
@@ -2579,10 +1368,6 @@
    "name": "NORDIC NULUUJAAK",
    "t": "2026-12-04T20:12:17Z",
    "pic": "9884966-538009326-964b028e039655ccc5d27e1de911d6da"
-  },
-  "225992806": {
-   "pic": "0-225992806-b272b1e4e5642a9904741a424740cebe",
-   "t": "2026-12-04T20:12:17Z"
   },
   "538006140": {
    "name": "RUBY",
@@ -2707,17 +1492,8 @@
    "type_code": 80,
    "pic": "9916147-256173000-37d1495adb163139dc7756870315142c"
   },
-  "310610000": {
-   "name": "AZURA",
-   "t": "2026-12-04T19:41:30Z",
-   "type_code": 69
-  },
   "229204000": {
    "name": "DENSA SEA LION",
-   "t": "2026-12-04T19:41:30Z"
-  },
-  "224105190": {
-   "name": "BRIO PRIMERO",
    "t": "2026-12-04T19:41:30Z"
   },
   "311046800": {
@@ -2733,10 +1509,6 @@
    "name": "STI HAMMERSMITH",
    "t": "2026-12-04T19:18:37Z",
    "type_code": 80
-  },
-  "215596000": {
-   "name": "LADY 8",
-   "t": "2026-12-04T19:18:37Z"
   },
   "225344000": {
    "name": "BETANCURIA EXPRESS",
@@ -4682,27 +3454,6 @@
    "name": "SPIEKEROOG",
    "type_code": 70,
    "t": "2026-11-24T21:04:35Z"
-  },
-  "205862010": {
-   "name": "MAKOKI",
-   "t": "2026-11-24T20:26:55Z"
-  },
-  "247193750": {
-   "name": "CEIBA",
-   "t": "2026-11-24T20:26:55Z"
-  },
-  "212667000": {
-   "name": "ESL EUROPA",
-   "t": "2026-11-24T19:21:21Z",
-   "type_code": 70
-  },
-  "548704000": {
-   "name": "EPSON TRADER",
-   "t": "2026-11-24T18:48:54Z"
-  },
-  "255915833": {
-   "name": "DEJIMA CONFIDENCE",
-   "t": "2026-11-24T18:48:54Z"
   }
  }
 }
