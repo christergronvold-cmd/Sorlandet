@@ -341,6 +341,8 @@
     text-transform:uppercase; letter-spacing:.06em}
   .windbar .barhead .note{color:var(--muted); font-size:11.5px; background:none; border:0;
     padding:0; margin:0; border-radius:0; box-shadow:none}
+  .ship-photo{display:block; margin:0 0 6px}
+  .ship-photo img{display:block; width:220px; height:165px; object-fit:cover; border-radius:6px; background:#dde6ec}
   .nearby-ship svg{overflow:visible; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
   /* Now sits to the LEFT of the slider and is always present. It used to appear only once
      you had moved away from now, which both hid the way back and reflowed the whole bar at
@@ -1297,7 +1299,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "fa9fe6ae12";
+const BUILD = "51932a9df9";
 
 async function checkForNewBuild() {
   try {
@@ -2847,6 +2849,12 @@ let layers = [];
 // how old each one is, and anything heard more than two hours ago is not drawn at all.
 const SHIPS_KEY = "sorlandet.ships";
 const SHIPS_MAX_AGE_H = 2;
+// A ship lying still is drawn for a day: in Las Palmas aisstream hears a moored ship only
+// now and then, and a ship at a quay is where she was. Older than two hours, she is drawn
+// fainter, and the popup says how long ago she was heard.
+const SHIPS_STILL_MAX_AGE_H = 24;
+const SHIPS_STILL_KN = 0.5;
+const shipStill = x => x.sog != null && x.sog < SHIPS_STILL_KN;
 let shipsOn = false, shipsLayer = null, shipsMem = false;
 try { shipsOn = localStorage.getItem(SHIPS_KEY) === "1"; } catch { shipsOn = shipsMem; }
 
@@ -2895,22 +2903,28 @@ function drawShips(file) {
   if (!shipsOn) { note.hidden = true; return; }
   map.attributionControl.addAttribution(SHIPS_CREDIT);
   const fresh = ((file && file.ships) || []).filter(x =>
-    x && x.lat != null && x.lon != null && (Date.now() - Date.parse(x.t)) / 36e5 <= SHIPS_MAX_AGE_H);
+    x && x.lat != null && x.lon != null
+      && (Date.now() - Date.parse(x.t)) / 36e5 <= (shipStill(x) ? SHIPS_STILL_MAX_AGE_H : SHIPS_MAX_AGE_H));
   shipsLayer = L.layerGroup(fresh.map(x => {
     const deg = x.heading != null ? x.heading : x.cog;
     return L.marker([x.lat, x.lon], { icon: nearbyIcon(x.sog > 0.5 || x.heading != null ? deg : null),
-                                      zIndexOffset: -200, keyboard: false })
+                                      zIndexOffset: -200, keyboard: false,
+                                      opacity: (Date.now() - Date.parse(x.t)) / 36e5 > SHIPS_MAX_AGE_H ? 0.55 : 1 })
       // A ship at the quay still reports a course over ground - 201° for one lying in
       // Las Palmas at 0.0 kn - and it means nothing. Under half a knot she is lying still.
       // AIS carries no photograph, so the picture, owner and history are a link away, on
       // VesselFinder's page for that MMSI.
-      .bindPopup(`<b>${x.name || `MMSI ${x.mmsi}`}</b>${x.type ? `<br>${x.type}` : ""}`
+      .bindPopup((/^[A-Za-z0-9-]+$/.test(x.pic || "")
+          ? `<a class="ship-photo" href="https://www.vesselfinder.com/vessels/details/${encodeURIComponent(x.mmsi)}"`
+            + ` target="_blank" rel="noopener"><img src="https://static.vesselfinder.net/ship-photo/${x.pic}/1"`
+            + ` alt="" loading="lazy" onerror="this.parentNode.remove()"></a>` : "")
+        + `<b>${x.name || `MMSI ${x.mmsi}`}</b>${x.type ? `<br>${x.type}` : ""}`
         + `<br>${x.sog == null ? "speed unknown"
                  : x.sog < 0.5 ? "lying still"
                  : `${N(x.sog)} kn${x.cog != null ? ` · course ${Math.round(x.cog)}°` : ""}`}`
         + `<br><span style="color:var(--muted)">position ${shipAge(x.t)} · MMSI ${x.mmsi}</span>`
         + `<br><a href="https://www.vesselfinder.com/vessels/details/${encodeURIComponent(x.mmsi)}"`
-        + ` target="_blank" rel="noopener">Photo and details on VesselFinder</a>`
+        + ` target="_blank" rel="noopener">${x.pic ? "More" : "Photo and details"} on VesselFinder</a>`
         + `<br><span style="color:var(--muted);font-size:11px">Ships: aisstream.io</span>`);
   })).addTo(map);
   note.hidden = false;

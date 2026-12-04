@@ -5287,6 +5287,14 @@ NEARBY_SECONDS = int(os.environ.get("NEARBY_SECONDS", "180"))
 # heard again, at the position and with the age it was heard at. The page draws nothing
 # older than two hours either, so the two limits agree.
 NEARBY_KEEP_H = float(os.environ.get("NEARBY_KEEP_H", "2"))
+# ...except a ship lying still, which is kept for a day. 4 December, Las Palmas: in thirty
+# hours aisstream had heard 96 ships lying still within a mile of her, but only 32 of them
+# in the last two - the shore stations catch a moored ship now and then, not every three
+# minutes. VesselFinder showed Maltese Falcon, John Paul de Joria, Age of Union and the
+# rest at their quays; we showed empty basins. A ship at a quay does not move, so a fix a
+# day old is still where she is, and the page says how old it is and draws it fainter.
+NEARBY_KEEP_STILL_H = float(os.environ.get("NEARBY_KEEP_STILL_H", "24"))
+NEARBY_STILL_KN = 0.5
 NEARBY_MESSAGES = ["PositionReport", "StandardClassBPositionReport",
                    "ExtendedClassBPositionReport", "ShipStaticData", "StaticDataReport"]
 
@@ -5437,6 +5445,49 @@ NEARBY_KNOWN_DAYS = 30
 NEARBY_KNOWN_MAX = 600
 
 
+# A photograph in the popup, not only a link to one. AIS carries none; VesselFinder keeps
+# one for most ships, under an id that its map asks for by MMSI. The page cannot ask -
+# VesselFinder's answer carries no CORS header - so the job asks, once per ship, and the id
+# is remembered with the name and type. An empty id means "no photo": asked, and not asked
+# again while the ship is remembered. A few per round, with a short timeout, so a slow or
+# refusing VesselFinder costs the round seconds and never her position.
+SHIP_PHOTO_URL = "https://www.vesselfinder.com/api/pub/click/{mmsi}"
+SHIP_PHOTO_PER_ROUND = int(os.environ.get("SHIP_PHOTO_PER_ROUND", "25"))
+SHIP_PHOTO_SECONDS = 45
+
+
+def ship_photo_ids(known: dict, mmsis: list) -> int:
+    """Fill known[mmsi]["pic"] for ships not yet asked about. Returns how many were asked."""
+    asked, start = 0, time.monotonic()
+    for mmsi in mmsis:
+        if asked >= SHIP_PHOTO_PER_ROUND or time.monotonic() - start > SHIP_PHOTO_SECONDS:
+            break
+        k = known.setdefault(mmsi, {})
+        if "pic" in k or not str(mmsi).isdigit():
+            continue
+        asked += 1
+        try:
+            status, _, body = _http(SHIP_PHOTO_URL.format(mmsi=mmsi), timeout=8)
+        except Exception as exc:
+            print(f"  ! ship photo: no answer for {mmsi} ({exc}) - not asking more this round",
+                  file=sys.stderr)
+            break
+        if status == 404:
+            k["pic"] = ""
+            continue
+        if not 200 <= status < 300:
+            print(f"  ! ship photo: HTTP {status} for {mmsi} - not asking more this round",
+                  file=sys.stderr)
+            break
+        try:
+            pic = str(json.loads(body.decode("utf-8")).get("pic") or "")
+        except Exception:
+            pic = ""
+        # The id goes into a URL on the page: letters, digits and hyphens only.
+        k["pic"] = pic if re.fullmatch(r"[A-Za-z0-9-]{1,120}", pic) else ""
+    return asked
+
+
 def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> None:
     """Write data/nearby_ships.json, or leave it be. Never raises."""
     key = (api_key or os.environ.get("AISSTREAM_KEY") or "").strip()
@@ -5476,10 +5527,13 @@ def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> N
         # are young enough and still inside the circle round where she is now.
         fresh = {x["mmsi"] for x in ships}
         keep_from = iso(now_utc() - timedelta(hours=NEARBY_KEEP_H))
+        keep_still_from = iso(now_utc() - timedelta(hours=NEARBY_KEEP_STILL_H))
         carried = 0
         for x in old.get("ships") or []:
             try:
-                if x["mmsi"] in fresh or str(x["mmsi"]) == str(MMSI) or x.get("t", "") < keep_from:
+                still = x.get("sog") is not None and float(x["sog"]) < NEARBY_STILL_KN
+                if (x["mmsi"] in fresh or str(x["mmsi"]) == str(MMSI)
+                        or x.get("t", "") < (keep_still_from if still else keep_from)):
                     continue
                 d = nm_between((lat, lon), (float(x["lat"]), float(x["lon"])))
             except Exception:
@@ -5494,6 +5548,12 @@ def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> N
             ships.append({**x, "nm": round(d, 1)})
             carried += 1
         ships.sort(key=lambda x: x["nm"])
+        photos_asked = ship_photo_ids(known, [x["mmsi"] for x in ships])
+        for x in ships:
+            k = known.get(x["mmsi"]) or {}
+            if k.get("pic"):
+                x["pic"] = k["pic"]
+            k.setdefault("t", stamp)
         cutoff = iso(now_utc() - timedelta(days=NEARBY_KNOWN_DAYS))
         known = dict(sorted(((m, k) for m, k in known.items() if (k.get("t") or "") >= cutoff),
                             key=lambda mk: mk[1].get("t") or "", reverse=True)[:NEARBY_KNOWN_MAX])
@@ -5505,7 +5565,8 @@ def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> N
         typed = sum(1 for x in ships if x.get("type"))
         print(f"  -> nearby ships: {len(ships)} in the list ({len(ships) - carried} heard now,"
               f" {carried} kept from earlier rounds); {named} named, {typed} typed"
-              f" ({filled} filled in from earlier rounds; {len(known)} ships remembered)")
+              f" ({filled} filled in from earlier rounds; {len(known)} ships remembered);"
+              f" {sum(1 for x in ships if x.get('pic'))} with a photo ({photos_asked} asked now)")
     except Exception as exc:
         print(f"  ! nearby ships failed: {exc}", file=sys.stderr)
 

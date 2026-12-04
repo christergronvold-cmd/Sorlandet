@@ -24,6 +24,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+LOCAL = ("http://127.0.0.1", "http://localhost")
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -33,6 +34,21 @@ fails = []
 TMP = Path(tempfile.mkdtemp())
 U.NEARBY = TMP / "nearby_ships.json"
 U.NEARBY_SECONDS = 1
+# VesselFinder's photo ids, asked once per ship. Never the real server in a test.
+PHOTO_ASKED = []
+
+
+def fake_http(url, headers=None, timeout=30):
+    PHOTO_ASKED.append(url)
+    mmsi = url.rsplit("/", 1)[-1]
+    pics = {"224000001": "9000001-224000001-abc123", "538000002": "",
+            "244000003": "bad id\"><script>"}
+    if mmsi in pics:
+        return 200, {}, json.dumps({"name": "X", "pic": pics[mmsi]}).encode()
+    return 404, {}, b""
+
+
+U._http = fake_http
 NOW = U.now_utc()
 HERE = (28.1453, -15.4277)          # Las Palmas
 T = lambda mins: (NOW - timedelta(minutes=mins)).strftime("%Y-%m-%d %H:%M:%S.000000000 +0000 UTC")
@@ -147,6 +163,18 @@ check("a class B name from report A", c.get("name"), "BLUE MOON")
 check("a class B type from report B", c.get("type"), "sailing")
 if "nearby ships: 3 within 30 nm" not in out:
     fails.append(f"the log does not say what was heard: {out!r}")
+check("a ship with a photo on VesselFinder gets its photo id", a.get("pic"),
+      "9000001-224000001-abc123")
+if t.get("pic"):
+    fails.append(f"a ship with no photo got a photo id: {t.get('pic')!r}")
+if c.get("pic"):
+    fails.append(f"a photo id that is not letters, digits and hyphens went into the file: {c.get('pic')!r}")
+check("each ship's photo is asked about once", len(PHOTO_ASKED), 3)
+_, out = quiet(U.update_nearby_ships, "KEY", HERE[0], HERE[1], connect=opener(MESSAGES, []))
+check("...and not again on the next round", len(PHOTO_ASKED), 3)
+check("...but the id is still on the ship",
+      {x["mmsi"]: x for x in json.loads(U.NEARBY.read_text())["ships"]}["224000001"].get("pic"),
+      "9000001-224000001-abc123")
 
 # Names and types come every six minutes, positions every few seconds. What was heard
 # on an earlier round is remembered and filled in.
@@ -171,7 +199,11 @@ f4["ships"].append({"mmsi": "777000007", "name": "MOORED QUIET", "type": "cargo"
                     "type_code": 70, "lat": 28.15, "lon": -15.42, "cog": None, "sog": 0.0,
                     "heading": 180, "t": U.iso(NOW - timedelta(minutes=50)), "nm": 0.4})
 f4["ships"].append({"mmsi": "888000008", "name": "LONG GONE", "lat": 28.15, "lon": -15.41,
-                    "sog": 0.0, "t": U.iso(NOW - timedelta(hours=3)), "nm": 0.9})
+                    "sog": 0.0, "t": U.iso(NOW - timedelta(hours=30)), "nm": 0.9})
+f4["ships"].append({"mmsi": "666000006", "name": "AT THE QUAY", "lat": 28.15, "lon": -15.41,
+                    "sog": 0.0, "t": U.iso(NOW - timedelta(hours=20)), "nm": 0.9})
+f4["ships"].append({"mmsi": "555000005", "name": "SAILED ON", "lat": 28.15, "lon": -15.41,
+                    "sog": 11.0, "t": U.iso(NOW - timedelta(hours=3)), "nm": 0.9})
 f4["ships"].append({"mmsi": "999000009", "name": "FAR NOW", "lat": 29.5, "lon": -15.4,
                     "sog": 0.0, "t": U.iso(NOW - timedelta(minutes=10)), "nm": 1.0})
 U.write_json(U.NEARBY, f4)
@@ -179,10 +211,15 @@ _, out = quiet(U.update_nearby_ships, "KEY", HERE[0], HERE[1], connect=opener(on
 f5 = {x["mmsi"]: x for x in json.loads(U.NEARBY.read_text())["ships"]}
 if "777000007" not in f5:
     fails.append("a ship at the quay, heard 50 minutes ago and not this round, was dropped")
-elif f5["777000007"]["t"] != f4["ships"][-3]["t"]:
+elif f5["777000007"]["t"] != f4["ships"][-5]["t"]:
     fails.append("a ship kept from an earlier round was given a new time - it would look fresh")
 if "888000008" in f5:
-    fails.append("a ship last heard three hours ago is still in the list")
+    fails.append("a ship lying still, last heard thirty hours ago, is still in the list")
+if "666000006" not in f5:
+    fails.append("a ship lying still at a quay, heard twenty hours ago, was dropped -"
+                 " aisstream hears moored ships in Las Palmas only now and then")
+if "555000005" in f5:
+    fails.append("a moving ship last heard three hours ago is still in the list")
 if "999000009" in f5:
     fails.append("a ship now more than 30 nm from her is still in the list")
 if "kept from earlier rounds" not in out:
@@ -250,7 +287,11 @@ iso = lambda mins: U.iso(NOW - timedelta(minutes=mins))
          "t": iso(30), "nm": 7.0},
         {"mmsi": "999000009", "name": "LONG GONE", "type": "cargo",
          "lat": plat + 0.1, "lon": plon - 0.1, "cog": 90, "sog": 9, "heading": 90,
-         "t": iso(180), "nm": 8.0}]}), encoding="utf-8")
+         "t": iso(180), "nm": 8.0},
+        {"mmsi": "249555000", "name": "MALTESE FALCON", "type": "sailing",
+         "pic": "9384552-249555000-42f5b0dc1e27711d425a154bc5ec253d",
+         "lat": plat + 0.002, "lon": plon + 0.002, "cog": 201, "sog": 0.0, "heading": None,
+         "t": iso(600), "nm": 0.2}]}), encoding="utf-8")
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -265,8 +306,6 @@ socketserver.TCPServer.allow_reuse_address = True
 httpd = socketserver.TCPServer(("127.0.0.1", 0), Quiet)
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
-BLOCK = ("**://*.tile.openstreetmap.org/**", "**://tiles.openseamap.org/**",
-         "**://gibs.earthdata.nasa.gov/**", "**://gc.zgo.at/**")
 
 STATE = """() => {
     const b = document.getElementById('shipstoggle');
@@ -297,8 +336,17 @@ with sync_playwright() as pw:
     pg = ctx.new_page()
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.on("request", lambda r: asked.append(r.url) if "nearby_ships" in r.url else None)
-    for p in BLOCK:
-        pg.route(p, lambda r: r.abort())
+    # Nothing leaves the machine (as in test_lens): a live camera stream never lets
+    # the page go idle on a slow line, and the tiles are beside the point.
+    pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
+    # A tiny stand-in for VesselFinder's photo, so the test does not need the network.
+    PNG = bytes.fromhex("89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+                        "1f15c4890000000d49444154789c6360f8cf000000030101005b0d0a2d"
+                        "0000000049454e44ae426082")
+    photos = []
+    pg.route("**://static.vesselfinder.net/**",
+             lambda r: (photos.append(r.request.url),
+                        r.fulfill(status=200, content_type="image/png", body=PNG)))
     pg.goto(URL, wait_until="load")
     pg.wait_for_timeout(2000)
     s = pg.evaluate(STATE)
@@ -326,7 +374,12 @@ with sync_playwright() as pw:
     s = pg.evaluate(STATE)
     if not s["on"] or "✓" not in s["text"]:
         fails.append(f"the button does not show it is on: {s['text']!r}")
-    check("two ships drawn (the one heard three hours ago is not)", len(s["markers"]), 2)
+    check("three ships drawn (the moving one heard three hours ago is not; the moored one"
+          " heard ten hours ago is)", len(s["markers"]), 3)
+    faint = pg.evaluate("""() => [...document.querySelectorAll('.nearby-ship')]
+        .map(m => parseFloat(getComputedStyle(m).opacity))""")
+    if not (faint and faint[-1] < 0.8 and faint[0] == 1):
+        fails.append(f"a moored ship heard ten hours ago is not drawn fainter: {faint}")
     if not any("rotate(270deg)" in m for m in s["markers"]):
         fails.append(f"the moving ship is not turned to its heading: {s['markers']}")
     size = pg.evaluate("""() => { const m = document.querySelector('.nearby-ship svg');
@@ -340,7 +393,7 @@ with sync_playwright() as pw:
         fails.append(f"the ships are not pink (like VesselFinder's): fill {fill!r}")
     if "Ships: aisstream.io" not in s["credit"]:
         fails.append(f"the map does not credit aisstream.io: {s['credit']!r}")
-    if "2 ships" not in (s["note"] or ""):
+    if "3 ships" not in (s["note"] or ""):
         fails.append(f"the note beside the button does not count them: {s['note']!r}")
     pg.evaluate("() => document.querySelectorAll('.nearby-ship')[0].dispatchEvent(new MouseEvent('click', {bubbles: true}))")
     pg.wait_for_timeout(300)
@@ -363,11 +416,33 @@ with sync_playwright() as pw:
     else:
         fails.append(f"could not open the tanker's popup: {still!r}")
 
+    # The moored ship with a photo: the photo is in the popup, not only a link to it.
+    pg.evaluate("""() => { const m = [...document.querySelectorAll('.nearby-ship')];
+        m[m.length - 1].dispatchEvent(new MouseEvent('click', {bubbles: true})); }""")
+    pg.wait_for_timeout(600)
+    img = pg.evaluate("""() => { const i = document.querySelector('.leaflet-popup-content .ship-photo img');
+        return i ? {src: i.src, w: i.getBoundingClientRect().width, ok: i.complete && i.naturalWidth > 0} : null; }""")
+    if not img:
+        fails.append("a ship with a photo on VesselFinder shows no photo in its popup")
+    else:
+        check("the photo is VesselFinder's for this ship", img["src"],
+              "https://static.vesselfinder.net/ship-photo/9384552-249555000-42f5b0dc1e27711d425a154bc5ec253d/1")
+        if img["w"] < 150 or not img["ok"]:
+            fails.append(f"the photo is not shown at a size you can see: {img}")
+    # A ship without one has no photo box (and the page asks for no photo it has no id for).
+    pg.evaluate("""() => document.querySelectorAll('.nearby-ship')[0]
+        .dispatchEvent(new MouseEvent('click', {bubbles: true}))""")
+    pg.wait_for_timeout(300)
+    if pg.evaluate("() => !!document.querySelector('.leaflet-popup-content .ship-photo')"):
+        fails.append("a ship with no photo id got a photo box in its popup")
+    if any("249555000" not in u for u in photos):
+        fails.append(f"photos were asked for that no ship has: {photos}")
+
     # Remembered, and off again.
     pg.goto(URL, wait_until="load")
     pg.wait_for_timeout(2000)
     s = pg.evaluate(STATE)
-    if not s["on"] or len(s["markers"]) != 2:
+    if not s["on"] or len(s["markers"]) != 3:
         fails.append(f"Ships was not remembered as on: {s['on']}, {len(s['markers'])} ships")
     pg.click("#shipstoggle")
     pg.wait_for_timeout(400)
@@ -380,21 +455,23 @@ with sync_playwright() as pw:
     c2.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });")
     p2 = c2.new_page()
     p2.on("pageerror", lambda e: errors.append("(no storage) " + str(e)))
-    for p in BLOCK:
-        p2.route(p, lambda r: r.abort())
+    # Nothing leaves the machine (as in test_lens): a live camera stream never lets
+    # the page go idle on a slow line, and the tiles are beside the point.
+    p2.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
     p2.goto(URL, wait_until="load")
     p2.wait_for_timeout(2000)
     p2.click("#shipstoggle")
     p2.wait_for_timeout(600)
-    if len(p2.evaluate(STATE)["markers"]) != 2:
+    if len(p2.evaluate(STATE)["markers"]) != 3:
         fails.append("with storage blocked the Ships button does nothing")
     c2.close()
 
     # A phone: the bar wraps, and the row is still its own line, last, on screen.
     c3 = br.new_context(viewport={"width": 375, "height": 800})
     p3 = c3.new_page()
-    for p in BLOCK:
-        p3.route(p, lambda r: r.abort())
+    # Nothing leaves the machine (as in test_lens): a live camera stream never lets
+    # the page go idle on a slow line, and the tiles are beside the point.
+    p3.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
     p3.goto(URL, wait_until="load")
     p3.wait_for_timeout(2000)
     lay = p3.evaluate("""() => {

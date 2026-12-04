@@ -25,6 +25,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+LOCAL = ("http://127.0.0.1", "http://localhost")
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -356,9 +357,9 @@ with sync_playwright() as pw:
         (site / "data" / "ahead.json").write_text(ahead_file(**meta), encoding="utf-8")
         pg = br.new_page(viewport={"width": 1280, "height": 1400})
         pg.on("pageerror", lambda e: errors.append(str(e)))
-        for pattern in ("**://*.tile.openstreetmap.org/**", "**://tiles.openseamap.org/**",
-                        "**://gibs.earthdata.nasa.gov/**", "**://gc.zgo.at/**"):
-            pg.route(pattern, lambda r: r.abort())
+        # Nothing leaves the machine (as in test_lens): a live camera stream never lets
+        # the page go idle on a slow line, and the tiles are beside the point.
+        pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
         pg.goto(url, wait_until="networkidle")
         pg.wait_for_timeout(2000)
         pg.evaluate("() => document.querySelectorAll('details').forEach(d => d.open = true)")

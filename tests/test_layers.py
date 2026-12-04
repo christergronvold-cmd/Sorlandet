@@ -15,6 +15,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+LOCAL = ("http://127.0.0.1", "http://localhost")
 
 ROOT = Path(__file__).resolve().parent.parent
 WANT = {"wind": True, "waves": False, "weather": True, "sat": False}
@@ -44,9 +45,9 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(args=["--no-sandbox"])
     pg = b.new_page(viewport={"width": 1280, "height": 1000})
     # Tiles and the weather API are unreachable from here and irrelevant to this.
-    for pattern in ("**://*.tile.openstreetmap.org/**", "**://tiles.openseamap.org/**",
-                    "**://gibs.earthdata.nasa.gov/**"):
-        pg.route(pattern, lambda r: r.abort())
+    # Nothing leaves the machine (as in test_lens): a live camera stream never lets
+    # the page go idle on a slow line, and the tiles are beside the point.
+    pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
     pg.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="load")
     pg.wait_for_timeout(3000)
 
