@@ -2,19 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-04T15:12:42Z",
+ "updated_utc": "2026-12-04T15:19:39Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 28.21305,
-  "lon": -15.42754,
-  "sog_kn": 6.4,
-  "cog_deg": 279,
+  "lat": 28.2151,
+  "lon": -15.44305,
+  "sog_kn": 7.3,
+  "cog_deg": 284.2,
   "heading_deg": 274,
   "nav_status": 0,
-  "seen_utc": "2026-12-04T15:09:51Z",
+  "seen_utc": "2026-12-04T15:16:49Z",
   "source": "aisstream.io",
-  "nav_status_utc": "2026-12-04T15:09:51Z"
+  "nav_status_utc": "2026-12-04T15:16:49Z"
  },
  "voyage": {
   "destination": "CV MIN",
@@ -23,7 +23,7 @@
   "heard_utc": "2026-12-04T15:05:09Z"
  },
  "weather": {
-  "fetched_utc": "2026-12-04T15:12:21Z",
+  "fetched_utc": "2026-12-04T15:19:18Z",
   "sea": {
    "wave_height_m": 1.24,
    "wave_direction_deg": 331,
@@ -32,28 +32,28 @@
    "swell_period_s": 10.05,
    "wind_wave_height_m": 0.08,
    "sea_temp_c": 22.7,
-   "time_utc": "2026-12-04T15:00"
+   "time_utc": "2026-12-04T15:15"
   },
   "air": {
    "temp_c": 21.4,
-   "feels_c": 22.1,
-   "wind_ms": 2.72,
-   "gust_ms": 4.3,
-   "wind_direction_deg": 107,
+   "feels_c": 22.0,
+   "wind_ms": 2.69,
+   "gust_ms": 3.9,
+   "wind_direction_deg": 112,
    "pressure_hpa": 1024.7,
-   "cloud_pct": 76,
+   "cloud_pct": 75,
    "precip_mm": 0.0,
    "weather_code": 2,
-   "time_utc": "2026-12-04T15:00",
+   "time_utc": "2026-12-04T15:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-04T15:12:21Z"
+   "fetched_utc": "2026-12-04T15:19:18Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Las Palmas",
-  "nm": 4.0,
-  "why": "moving, 4.0 nm from Las Palmas"
+  "nm": 4.1,
+  "why": "moving, 4.1 nm from Las Palmas"
  },
  "sun": {
   "moon": {
@@ -69,8 +69,8 @@
   "daylight_hours": 10.4
  },
  "stats": {
-  "points": 930,
-  "distance_nm": 4330.8,
+  "points": 941,
+  "distance_nm": 4338.1,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
