@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T03:52:12Z",
+ "generated_utc": "2026-12-04T04:08:01Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -203,19 +203,6 @@
    "nm": 0.7
   },
   {
-   "mmsi": "225990063",
-   "name": "DOS MIL CUATRO",
-   "type": "sailing",
-   "type_code": 36,
-   "lat": 28.1336,
-   "lon": -15.42584,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T02:56:26Z",
-   "nm": 0.7
-  },
-  {
    "mmsi": "224111730",
    "name": "KEIKI",
    "type": null,
@@ -240,6 +227,32 @@
    "heading": 130,
    "t": "2026-12-04T02:22:54Z",
    "nm": 0.7
+  },
+  {
+   "mmsi": "225966730",
+   "name": "FELIPEVA SEXTA",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.13344,
+   "lon": -15.42523,
+   "cog": 242.0,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T04:07:19Z",
+   "nm": 0.8
+  },
+  {
+   "mmsi": "225990063",
+   "name": "DOS MIL CUATRO",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.1336,
+   "lon": -15.42584,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T02:56:26Z",
+   "nm": 0.8
   },
   {
    "mmsi": "225994676",
@@ -775,6 +788,19 @@
    "nm": 6.9
   },
   {
+   "mmsi": "209987000",
+   "name": "KARPATHOS",
+   "type": "tanker",
+   "type_code": 81,
+   "lat": 28.24891,
+   "lon": -15.5282,
+   "cog": 116.9,
+   "sog": 10.7,
+   "heading": 115,
+   "t": "2026-12-04T04:07:35Z",
+   "nm": 8.2
+  },
+  {
    "mmsi": "636022671",
    "name": "MAYFAIR SPIRIT",
    "type": null,
@@ -786,19 +812,6 @@
    "heading": 316,
    "t": "2026-12-04T03:36:46Z",
    "nm": 9.3
-  },
-  {
-   "mmsi": "209987000",
-   "name": "KARPATHOS",
-   "type": "tanker",
-   "type_code": 81,
-   "lat": 28.27319,
-   "lon": -15.57328,
-   "cog": 123.8,
-   "sog": 10.7,
-   "heading": 121,
-   "t": "2026-12-04T03:52:01Z",
-   "nm": 10.8
   },
   {
    "mmsi": "538012009",
@@ -854,6 +867,16 @@
   }
  ],
  "known": {
+  "209987000": {
+   "name": "KARPATHOS",
+   "t": "2026-12-04T04:08:01Z",
+   "type_code": 81
+  },
+  "225966730": {
+   "name": "FELIPEVA SEXTA",
+   "t": "2026-12-04T04:08:01Z",
+   "type_code": 36
+  },
   "224456789": {
    "type_code": 0,
    "t": "2026-12-04T03:52:12Z"
@@ -872,11 +895,6 @@
    "name": "MAAIKE-S",
    "t": "2026-12-04T03:52:12Z",
    "type_code": 36
-  },
-  "209987000": {
-   "name": "KARPATHOS",
-   "t": "2026-12-04T03:52:12Z",
-   "type_code": 81
   },
   "432045000": {
    "name": "KORYO MARU NO.81",
@@ -1691,11 +1709,6 @@
    "type_code": 37,
    "t": "2026-12-03T16:31:51Z",
    "name": "HAIKU"
-  },
-  "225966730": {
-   "name": "FELIPEVA SEXTA",
-   "t": "2026-12-03T16:31:51Z",
-   "type_code": 36
   },
   "265527970": {
    "type_code": 36,
