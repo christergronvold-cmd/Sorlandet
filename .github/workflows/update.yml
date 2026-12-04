@@ -23,7 +23,9 @@ name: Update position
 
 on:
   schedule:
-    - cron: "5 * * * *"
+    # Every twenty minutes rather than hourly: the guard is a few seconds of work, and it
+    # is also the watchdog now (see below), which is only as quick as its next look.
+    - cron: "5,25,45 * * * *"
   workflow_dispatch:
     inputs:
       hours:
@@ -68,8 +70,46 @@ jobs:
                  || echo 0)
           echo "other runs already working: ${busy:-0}"
           if [ "${busy:-0}" -gt 0 ]; then
-            echo "the chain is alive - the hourly backstop stands down"
-            echo "go=no" >> "$GITHUB_OUTPUT"
+            # A run that is working is not the same as a run that is saving.
+            #
+            # 4 December 2026. She sailed from Las Palmas at one o'clock and the map kept
+            # her at the quay all afternoon, while VesselFinder's own page had her a
+            # minute old north of La Isleta. The run was alive the whole time: it listened
+            # every round, heard her, committed - and could not push, because a hand edit
+            # to data/shore.json had landed under it and every rebase stopped on the same
+            # conflict. Forty-five failed pushes in two and a quarter hours, and to this
+            # guard it looked exactly like a healthy chain.
+            #
+            # So the guard asks the question that matters: when did the bot last get a
+            # commit onto main? Every round writes latest.json, so a working chain saves
+            # every half hour - the longest gap in the five days before was 35 minutes.
+            # Past STALE_MIN the run is cancelled, and this run becomes the chain. Its
+            # successor queues behind the concurrency group exactly as a hand-started one
+            # does, and only one of them can ever be working at a time.
+            STALE_MIN=75
+            last=$(gh api "repos/$GITHUB_REPOSITORY/commits?per_page=100" \
+                     --jq '[.[] | select(.commit.author.email == "bot@users.noreply.github.com")][0].commit.committer.date // empty' \
+                   2>/dev/null || true)
+            if [ -z "$last" ]; then
+              echo "could not tell when the bot last saved - leaving the chain alone"
+              echo "go=no" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 60 ))
+            echo "the bot last saved to main $age min ago ($last)"
+            if [ "$age" -lt "$STALE_MIN" ]; then
+              echo "the chain is alive and saving - the backstop stands down"
+              echo "go=no" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::warning::a run is working but nothing has reached main for $age min - cancelling it"
+            for id in $(gh run list --repo "$GITHUB_REPOSITORY" \
+                          --workflow "Update position" --status in_progress \
+                          --json databaseId \
+                          --jq ".[] | select(.databaseId != ${{ github.run_id }}) | .databaseId"); do
+              gh run cancel "$id" --repo "$GITHUB_REPOSITORY" || true
+            done
+            echo "go=yes" >> "$GITHUB_OUTPUT"
           else
             echo "nothing is running - the backstop takes over as the chain"
             echo "go=yes" >> "$GITHUB_OUTPUT"
@@ -132,6 +172,35 @@ jobs:
           git config http.lowSpeedLimit 1000
           git config http.lowSpeedTime 30
 
+          # Bring this checkout up to date with main, and do not let a conflict wedge it.
+          #
+          # On 4 December a hand edit to data/shore.json landed while the job held its own
+          # commit of the same file. The rebase stopped, was aborted, and was tried again
+          # every round on the same commit - which could never apply - so nothing at all
+          # reached main for two and a quarter hours.
+          #
+          # Every file the job writes is rebuilt from scratch each round, so on a conflict
+          # main's side of the clashing lines wins (-X ours: in a rebase "ours" is the
+          # branch being rebased onto) and the job's other changes are kept. If even that
+          # will not go, the local commit is dropped: one round lost, and the next one
+          # starts clean on main, instead of every round after it lost as well.
+          sync() {
+            if timeout "$GIT_TIMEOUT" git pull --rebase --autostash origin main; then
+              return 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "::warning::rebase onto main failed - retrying with main's side of any conflict"
+            if timeout "$GIT_TIMEOUT" git pull --rebase --autostash -X ours origin main; then
+              return 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            if timeout "$GIT_TIMEOUT" git fetch origin main; then
+              echo "::warning::still no good - dropping this round's commit and starting from main"
+              git reset --hard origin/main
+            fi
+            return 1
+          }
+
           save() {
             # images/shore too: the job rewrites an oversized snapshot into something a
             # phone can afford, and staging only data/ would commit an album entry pointing
@@ -140,8 +209,7 @@ jobs:
               git add data/ images/
               git commit -m "$1 $(date -u +'%Y-%m-%d %H:%M UTC')"
               for attempt in 1 2 3; do
-                if timeout "$GIT_TIMEOUT" git pull --rebase --autostash origin main \
-                   && timeout "$GIT_TIMEOUT" git push; then
+                if sync && timeout "$GIT_TIMEOUT" git push; then
                   return 0
                 fi
                 echo "::warning::push attempt $attempt stalled or failed, retrying"
@@ -167,9 +235,7 @@ jobs:
           # Twenty seconds at the top of every round, whether or not she has been heard.
           # Publishing then costs half an hour at worst instead of a working day.
           fresh() {
-            timeout "$GIT_TIMEOUT" git pull --rebase --autostash origin main \
-              || { echo "::warning::could not pull before this round - running on the code already here"
-                   git rebase --abort 2>/dev/null || true; }
+            sync || echo "::warning::could not pull before this round - running on the code already here"
           }
 
           # A quick pass first. update.py spends its whole listening window before it

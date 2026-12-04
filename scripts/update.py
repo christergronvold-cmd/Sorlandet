@@ -2648,6 +2648,33 @@ def update_history(weather: dict, points: list, fixes: list | None = None) -> No
 
 
 
+RECOVERED = DATA / "recovered.json"
+
+
+def merge_recovered(points: list) -> list:
+    """Puts back positions that were heard but never published.
+
+    4 December 2026: from 12:50 to 15:03 UTC every push stopped on a rebase conflict, and
+    when the stuck run was cancelled its commits went with it - two hours of her sailing
+    out past La Isleta, gone from the map. The run's own log still had one position per
+    round, and those are written to data/recovered.json.
+
+    They cannot simply be pasted into track.json by hand: the job rewrites that file every
+    few minutes, and a hand edit to it is exactly what wedged the push in the first place.
+    This file the job only reads. Any time already in the track is skipped, so it can stay
+    where it is.
+    """
+    extra = (read_json(RECOVERED, {}) or {}).get("points") or []
+    have = {pt.get("t") for pt in points}
+    new = [dict(pt) for pt in extra
+           if pt.get("t") and pt["t"] not in have
+           and pt.get("lat") is not None and pt.get("lon") is not None]
+    if not new:
+        return points
+    print(f"  -> put back {len(new)} recovered position(s) from {RECOVERED.name}")
+    return sorted(points + new, key=lambda pt: pt.get("t") or "")
+
+
 def drop_spikes(points: list) -> list:
     """Drops a lone fix that jumps away from a ship lying still and comes straight back.
 
@@ -5888,6 +5915,8 @@ def main() -> int:
         points = [pt for _, pt in merged_pts]
         print(f"  -> added {added} of {len(collected)} collected positions to the track")
         points = thin_track(drop_spikes(points))
+
+    points = merge_recovered(points)
 
     # A backfill can leave the track newer than the position we just derived; keep the
     # two in step so the marker never sits behind the end of its own line - and take the
