@@ -1299,7 +1299,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "51932a9df9";
+const BUILD = "a1bcc6f9d7";
 
 async function checkForNewBuild() {
   try {
@@ -4189,7 +4189,12 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     // the list flip back and forth between refreshes.
     fromNorth = !alongside && p.lat > camPort.lat + 0.02;
     // The live view above the map is the headline now, so this is the rest of them.
-    cameraCard = wideCard(
+    //
+    // ...and none of it once she is tied up. On 4 December she lay moored in Las Palmas
+    // and the page still gave her a live camera and a card saying "she has arrived" - a
+    // lens on a quay is worth watching while she comes in, not for the days she sits at
+    // it. Christer asked for it off, and he is right: the log already says she arrived.
+    if (!alongside) cameraCard = wideCard(
       passing ? `Cameras \u2014 ${camPort.name}` : `More cameras in ${camPort.name}`, `
       <div style="font-size:13px;color:var(--muted);margin:-4px 0 10px">
         ${passing
@@ -4211,8 +4216,6 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
                ? ` <span style="color:var(--muted)">(From ${declaredAnchor.lying_off.source}
                    — her satellite positions out here are hours apart and cannot show
                    it.)</span>` : ""}`
-          : alongside
-          ? `She has arrived in ${camPort.name}.`
           : `She is ${Math.round(off)} nm from ${camPort.name} in a straight line, closing at
              ${N(closing)} knots${!timedFix() || minsOut > APPROACH_MIN
                ? ` — <b>near enough to be in shot</b>${timedFix() && isFinite(minsOut) && minsOut > 120
@@ -4283,7 +4286,6 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
         note: preview ? "preview"
             : passing ? "passing now"
             : lyingOff ? `lying off ${camPort.name}`
-            : alongside ? "she has arrived"
             : !timedFix() || minsOut > APPROACH_MIN ? "in sight"
             : minsOut < 12 ? "coming in now"
             : `~${Math.round(minsOut / 5) * 5} min out` });
@@ -4303,7 +4305,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   // The live view above the map. render() works out the facts; buildFeed owns the box,
   // because the reader can change which camera it shows and that must not have to wait for
   // the next fix to take effect.
-  if (camPort) {
+  if (camPort && !alongside) {
     buildFeed({
       port: camPort,
       ordered: camOrder(camPort.cameras, alongside, fromNorth,
@@ -4313,7 +4315,6 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
         : passing ? "passing now"
         : (lyingOff && !feedAsked) ? "at anchor \u2014 tap to watch"
         : lyingOff ? "at anchor off " + camPort.name
-        : alongside ? "she has arrived"
         : !timedFix() || minsOut > APPROACH_MIN ? "close enough to be in shot"
         : minsOut < 12 ? "coming in now"
         : `about ${Math.round(minsOut / 5) * 5} min out`,

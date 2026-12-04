@@ -2648,6 +2648,43 @@ def update_history(weather: dict, points: list, fixes: list | None = None) -> No
 
 
 
+def drop_spikes(points: list) -> list:
+    """Drops a lone fix that jumps away from a ship lying still and comes straight back.
+
+    25 November 2026, 02:49 UTC. She lay moored in Las Palmas, broadcasting NAVSTAT 5 at
+    nought knots, and one report put her 2.6 nm due north - the same longitude to the
+    fifth decimal, the latitude off by exactly 0.043 degrees - and the next one, forty
+    minutes later, had her back at the quay. A garbled position, not a passage. The map
+    drew it as a needle sticking north out of the harbour for nine days.
+
+    The test is deliberately narrow: the fixes either side within a few cables of each
+    other, the one between them more than a mile from both, and none of the three
+    claiming she was moving. A ship really sailing out and back reports speed - on 2
+    November she came up the Guadalquivir at four knots, anchored five miles on and later
+    went back, and that one has to stay.
+    """
+    if len(points) < 3:
+        return points
+    kept = [points[0]]
+    dropped = 0
+    for i in range(1, len(points) - 1):
+        a, b, c = kept[-1], points[i], points[i + 1]
+        try:
+            pa, pb, pc = ((x["lat"], x["lon"]) for x in (a, b, c))
+            still = all(x.get("sog") is None or float(x["sog"]) < 1.0 for x in (a, b, c))
+            if (still and nm_between(pa, pc) < 0.3
+                    and nm_between(pa, pb) > 1.0 and nm_between(pb, pc) > 1.0):
+                dropped += 1
+                continue
+        except Exception:
+            pass
+        kept.append(b)
+    kept.append(points[-1])
+    if dropped:
+        print(f"  -> dropped {dropped} stray position(s) from the track")
+    return kept
+
+
 def thin_track(points: list) -> list:
     """Keeps recent points as they are and spaces out the older ones."""
     if not points:
@@ -5850,7 +5887,7 @@ def main() -> int:
 
         points = [pt for _, pt in merged_pts]
         print(f"  -> added {added} of {len(collected)} collected positions to the track")
-        points = thin_track(points)
+        points = thin_track(drop_spikes(points))
 
     # A backfill can leave the track newer than the position we just derived; keep the
     # two in step so the marker never sits behind the end of its own line - and take the
