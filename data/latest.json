@@ -2,21 +2,18 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-04T12:30:46Z",
+ "updated_utc": "2026-12-04T12:32:02Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
   "lat": 28.14483,
   "lon": -15.42643,
-  "sog_kn": null,
-  "cog_deg": null,
+  "sog_kn": 0.7,
+  "cog_deg": 222,
   "heading_deg": null,
+  "seen_utc": "2026-12-04T12:27:58Z",
+  "source": "foundation",
   "nav_status": 0,
-  "seen_utc": "2026-12-04T12:28:35Z",
-  "source": "aisstream.io",
-  "destination": "CV MIN",
-  "draught_m": 4.1,
-  "eta_text": "13.12 10:00",
   "nav_status_utc": "2026-12-04T12:27:58Z"
  },
  "voyage": {
@@ -26,7 +23,7 @@
   "heard_utc": "2026-12-04T12:28:35Z"
  },
  "weather": {
-  "fetched_utc": "2026-12-04T12:30:25Z",
+  "fetched_utc": "2026-12-04T12:31:41Z",
   "sea": {
    "wave_height_m": 0.92,
    "wave_direction_deg": 337,
@@ -49,13 +46,13 @@
    "weather_code": 2,
    "time_utc": "2026-12-04T12:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-04T12:30:25Z"
+   "fetched_utc": "2026-12-04T12:31:41Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Las Palmas",
-  "nm": 0.0,
+  "nm": 0.1,
   "why": "due to sail from Las Palmas today"
  },
  "sun": {
