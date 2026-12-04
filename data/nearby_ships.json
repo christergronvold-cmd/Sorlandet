@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-04T06:43:59Z",
+ "generated_utc": "2026-12-04T06:54:27Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
-  -15.4276
+  -15.4277
  ],
  "radius_nm": 30.0,
  "ships": [
@@ -121,7 +121,7 @@
    "cog": 0.0,
    "sog": 0.0,
    "heading": null,
-   "t": "2026-12-04T06:29:39Z",
+   "t": "2026-12-04T06:53:49Z",
    "nm": 0.5
   },
   {
@@ -162,6 +162,32 @@
    "heading": null,
    "t": "2026-12-04T06:20:00Z",
    "nm": 0.8
+  },
+  {
+   "mmsi": "265654800",
+   "name": "S/Y KATRINA",
+   "type": "pleasure craft",
+   "type_code": 37,
+   "lat": 28.13147,
+   "lon": -15.42735,
+   "cog": 249.0,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T06:53:56Z",
+   "nm": 0.9
+  },
+  {
+   "mmsi": "224302000",
+   "name": "ROCKFISH",
+   "type": "tanker",
+   "type_code": 89,
+   "lat": 28.13749,
+   "lon": -15.41268,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T06:54:19Z",
+   "nm": 0.9
   },
   {
    "mmsi": "255784000",
@@ -216,19 +242,6 @@
    "nm": 0.9
   },
   {
-   "mmsi": "265654800",
-   "name": "S/Y KATRINA",
-   "type": "pleasure craft",
-   "type_code": 37,
-   "lat": 28.13154,
-   "lon": -15.4272,
-   "cog": 145.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T05:17:59Z",
-   "nm": 0.9
-  },
-  {
    "mmsi": "224292160",
    "name": "V.B. TAMARAN",
    "type": "tug",
@@ -279,6 +292,19 @@
    "heading": 294,
    "t": "2026-12-04T05:17:57Z",
    "nm": 1.0
+  },
+  {
+   "mmsi": "236719000",
+   "name": "SELENE ROUGE",
+   "type": null,
+   "type_code": null,
+   "lat": 28.12702,
+   "lon": -15.42531,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": 335,
+   "t": "2026-12-04T06:53:42Z",
+   "nm": 1.1
   },
   {
    "mmsi": "244860338",
@@ -580,6 +606,19 @@
    "nm": 2.0
   },
   {
+   "mmsi": "249912000",
+   "name": "PETROMAR",
+   "type": "tanker",
+   "type_code": 80,
+   "lat": 28.10062,
+   "lon": -15.39056,
+   "cog": 207.0,
+   "sog": 0.0,
+   "heading": 348,
+   "t": "2026-12-04T06:54:19Z",
+   "nm": 3.4
+  },
+  {
    "mmsi": "538005702",
    "name": "BAHIA",
    "type": "cargo",
@@ -619,6 +658,19 @@
    "nm": 4.8
   },
   {
+   "mmsi": "538004433",
+   "name": "ENSCO DS-11",
+   "type": "other",
+   "type_code": 99,
+   "lat": 28.06784,
+   "lon": -15.37892,
+   "cog": 258.0,
+   "sog": 0.0,
+   "heading": 348,
+   "t": "2026-12-04T06:54:06Z",
+   "nm": 5.4
+  },
+  {
    "mmsi": "538010623",
    "name": "NOBLE  VALIANT",
    "type": "other",
@@ -648,8 +700,71 @@
  "known": {
   "255784000": {
    "name": "CANDELARIA B",
-   "t": "2026-12-04T06:43:59Z",
+   "t": "2026-12-04T06:54:27Z",
    "type_code": 70
+  },
+  "224456789": {
+   "type_code": 0,
+   "t": "2026-12-04T06:54:27Z"
+  },
+  "218037590": {
+   "name": "JEANVI",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 36
+  },
+  "538005702": {
+   "name": "BAHIA",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 70
+  },
+  "265654800": {
+   "name": "S/Y KATRINA",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 37
+  },
+  "265063220": {
+   "name": "NEVERLAND",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 36
+  },
+  "244810415": {
+   "name": "AGE OF UNION",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 37
+  },
+  "224302000": {
+   "name": "ROCKFISH",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 89
+  },
+  "236719000": {
+   "name": "SELENE ROUGE",
+   "t": "2026-12-04T06:54:27Z"
+  },
+  "225994849": {
+   "name": "HASTA LA VISTA",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 36
+  },
+  "249912000": {
+   "name": "PETROMAR",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 80
+  },
+  "276008920": {
+   "type_code": 36,
+   "t": "2026-12-04T06:54:27Z",
+   "name": "DON  QUIJOTE"
+  },
+  "265527970": {
+   "type_code": 36,
+   "t": "2026-12-04T06:54:27Z",
+   "name": "PADDINGTON"
+  },
+  "538004433": {
+   "name": "ENSCO DS-11",
+   "t": "2026-12-04T06:54:27Z",
+   "type_code": 99
   },
   "224781000": {
    "name": "VOLCAN DE TAGORO",
@@ -723,10 +838,6 @@
    "t": "2026-12-04T06:30:28Z",
    "type_code": 50
   },
-  "224456789": {
-   "type_code": 0,
-   "t": "2026-12-04T06:30:28Z"
-  },
   "311000594": {
    "name": "Q7000",
    "t": "2026-12-04T06:30:28Z",
@@ -741,11 +852,6 @@
    "type_code": 36,
    "t": "2026-12-04T06:30:28Z",
    "name": "CARPE VENTUM"
-  },
-  "218037590": {
-   "name": "JEANVI",
-   "t": "2026-12-04T06:30:28Z",
-   "type_code": 36
   },
   "244630059": {
    "name": "MAAIKE-S",
@@ -954,11 +1060,6 @@
    "name": "KAVVADIAS",
    "t": "2026-12-04T05:27:00Z"
   },
-  "538005702": {
-   "name": "BAHIA",
-   "t": "2026-12-04T05:27:00Z",
-   "type_code": 70
-  },
   "325740000": {
    "name": "MANGO TREE",
    "t": "2026-12-04T05:27:00Z",
@@ -968,11 +1069,6 @@
    "name": "MARIA IMMACULATA",
    "t": "2026-12-04T05:27:00Z",
    "type_code": 80
-  },
-  "265654800": {
-   "name": "S/Y KATRINA",
-   "t": "2026-12-04T05:18:08Z",
-   "type_code": 37
   },
   "225993385": {
    "name": "VB BANDAMA",
@@ -997,11 +1093,6 @@
    "name": "NICOBAR",
    "type_code": 52,
    "t": "2026-12-04T04:39:54Z"
-  },
-  "265063220": {
-   "name": "NEVERLAND",
-   "t": "2026-12-04T04:39:54Z",
-   "type_code": 36
   },
   "224101420": {
    "type_code": 36,
@@ -1031,10 +1122,6 @@
    "name": "BANADEROS EXPRESS",
    "t": "2026-12-04T04:37:58Z",
    "type_code": 40
-  },
-  "244810415": {
-   "name": "AGE OF UNION",
-   "t": "2026-12-04T04:37:58Z"
   },
   "265068670": {
    "name": "HEART OF GOLD",
@@ -1075,19 +1162,10 @@
    "t": "2026-12-04T04:34:06Z",
    "type_code": 79
   },
-  "224302000": {
-   "name": "ROCKFISH",
-   "t": "2026-12-04T04:34:06Z",
-   "type_code": 89
-  },
   "225992299": {
    "name": "LATITUD28",
    "t": "2026-12-04T04:34:06Z",
    "type_code": 36
-  },
-  "236719000": {
-   "name": "SELENE ROUGE",
-   "t": "2026-12-04T04:34:06Z"
   },
   "311001586": {
    "name": "CALLISTO",
@@ -1207,11 +1285,6 @@
    "name": "GRANDE HOUSTON",
    "t": "2026-12-04T03:35:01Z"
   },
-  "225994849": {
-   "name": "HASTA LA VISTA",
-   "t": "2026-12-04T03:35:01Z",
-   "type_code": 36
-  },
   "244170792": {
    "name": "MASARAP",
    "t": "2026-12-04T03:35:01Z",
@@ -1245,11 +1318,6 @@
    "type_code": 36,
    "t": "2026-12-04T03:24:54Z",
    "name": "KAPTAN-I DERYA 1"
-  },
-  "249912000": {
-   "name": "PETROMAR",
-   "t": "2026-12-04T03:14:43Z",
-   "type_code": 80
   },
   "316014504": {
    "name": "SILENT SOUND",
@@ -1344,11 +1412,6 @@
    "name": "ELIDA V",
    "t": "2026-12-04T00:29:45Z",
    "type_code": 36
-  },
-  "276008920": {
-   "type_code": 36,
-   "t": "2026-12-04T00:29:45Z",
-   "name": "DON  QUIJOTE"
   },
   "247391900": {
    "name": "COSTA SMERALDA",
@@ -1587,11 +1650,6 @@
    "t": "2026-12-03T16:31:51Z",
    "name": "HAIKU"
   },
-  "265527970": {
-   "type_code": 36,
-   "t": "2026-12-03T16:31:51Z",
-   "name": "PADDINGTON"
-  },
   "225981977": {
    "name": "SAPCAN IV",
    "t": "2026-12-03T16:31:51Z"
@@ -1797,11 +1855,6 @@
    "name": "VB LA GRACIOSA",
    "type_code": 53,
    "t": "2026-12-03T10:00:52Z"
-  },
-  "538004433": {
-   "name": "ENSCO DS-11",
-   "t": "2026-12-03T10:00:52Z",
-   "type_code": 99
   },
   "538012843": {
    "name": "ACE ARISTOTELIS",
