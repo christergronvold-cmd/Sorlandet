@@ -2,7 +2,7 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-04T16:04:42Z",
+ "updated_utc": "2026-12-04T16:06:02Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
@@ -10,10 +10,10 @@
   "lon": -15.55007,
   "sog_kn": 7.8,
   "cog_deg": 267,
-  "heading_deg": 262,
-  "nav_status": 0,
+  "heading_deg": null,
   "seen_utc": "2026-12-04T16:01:43Z",
-  "source": "aisstream.io",
+  "source": "foundation",
+  "nav_status": 0,
   "nav_status_utc": "2026-12-04T16:01:43Z"
  },
  "voyage": {
@@ -41,7 +41,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-04T16:04:21Z",
+  "fetched_utc": "2026-12-04T16:05:41Z",
   "sea": {
    "wave_height_m": 1.18,
    "wave_direction_deg": 332,
@@ -64,14 +64,14 @@
    "weather_code": 2,
    "time_utc": "2026-12-04T16:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-04T16:04:21Z"
+   "fetched_utc": "2026-12-04T16:05:41Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Las Palmas",
-  "nm": 5.8,
-  "why": "moving, 5.8 nm from Las Palmas"
+  "nm": 7.7,
+  "why": "moving, 7.7 nm from Las Palmas"
  },
  "sun": {
   "moon": {
