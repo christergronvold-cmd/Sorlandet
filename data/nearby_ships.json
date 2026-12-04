@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T03:44:35Z",
+ "generated_utc": "2026-12-04T03:52:12Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -121,7 +121,7 @@
    "cog": 0.0,
    "sog": 0.0,
    "heading": null,
-   "t": "2026-12-04T03:36:50Z",
+   "t": "2026-12-04T03:51:29Z",
    "nm": 0.5
   },
   {
@@ -281,6 +281,19 @@
    "nm": 0.8
   },
   {
+   "mmsi": "352005985",
+   "name": "HARENGUS",
+   "type": "cargo",
+   "type_code": 79,
+   "lat": 28.15222,
+   "lon": -15.41208,
+   "cog": 0.0,
+   "sog": 0.0,
+   "heading": 180,
+   "t": "2026-12-04T03:51:48Z",
+   "nm": 0.9
+  },
+  {
    "mmsi": "224302000",
    "name": "ROCKFISH",
    "type": "tanker",
@@ -422,6 +435,19 @@
    "heading": 181,
    "t": "2026-12-04T03:14:32Z",
    "nm": 1.0
+  },
+  {
+   "mmsi": "224115370",
+   "name": "ARVIK SOLO SAILOR",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.12782,
+   "lon": -15.42767,
+   "cog": 347.0,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T03:51:54Z",
+   "nm": 1.1
   },
   {
    "mmsi": "265680850",
@@ -762,6 +788,19 @@
    "nm": 9.3
   },
   {
+   "mmsi": "209987000",
+   "name": "KARPATHOS",
+   "type": "tanker",
+   "type_code": 81,
+   "lat": 28.27319,
+   "lon": -15.57328,
+   "cog": 123.8,
+   "sog": 10.7,
+   "heading": 121,
+   "t": "2026-12-04T03:52:01Z",
+   "nm": 10.8
+  },
+  {
    "mmsi": "538012009",
    "name": "WONDER MAIA",
    "type": "tanker",
@@ -815,6 +854,30 @@
   }
  ],
  "known": {
+  "224456789": {
+   "type_code": 0,
+   "t": "2026-12-04T03:52:12Z"
+  },
+  "224115370": {
+   "name": "ARVIK SOLO SAILOR",
+   "type_code": 36,
+   "t": "2026-12-04T03:52:12Z"
+  },
+  "352005985": {
+   "name": "HARENGUS",
+   "t": "2026-12-04T03:52:12Z",
+   "type_code": 79
+  },
+  "244630059": {
+   "name": "MAAIKE-S",
+   "t": "2026-12-04T03:52:12Z",
+   "type_code": 36
+  },
+  "209987000": {
+   "name": "KARPATHOS",
+   "t": "2026-12-04T03:52:12Z",
+   "type_code": 81
+  },
   "432045000": {
    "name": "KORYO MARU NO.81",
    "type_code": 0,
@@ -886,10 +949,6 @@
    "name": "VB BANDAMA",
    "t": "2026-12-04T03:36:58Z",
    "type_code": 52
-  },
-  "224456789": {
-   "type_code": 0,
-   "t": "2026-12-04T03:36:58Z"
   },
   "225992299": {
    "name": "LATITUD28",
@@ -1330,11 +1389,6 @@
    "t": "2026-12-03T22:24:56Z",
    "name": "MIGHTY KING"
   },
-  "224115370": {
-   "name": "ARVIK SOLO SAILOR",
-   "type_code": 36,
-   "t": "2026-12-03T22:24:56Z"
-  },
   "636024690": {
    "name": "NAUTILUS I",
    "t": "2026-12-03T22:24:56Z"
@@ -1356,11 +1410,6 @@
   "255701240": {
    "name": "NIEVES B",
    "t": "2026-12-03T22:24:56Z"
-  },
-  "352005985": {
-   "name": "HARENGUS",
-   "t": "2026-12-03T22:24:56Z",
-   "type_code": 79
   },
   "538005087": {
    "name": "ATWOOD ADMIRAL",
@@ -1429,10 +1478,6 @@
    "name": "R/V GYRE",
    "t": "2026-12-03T22:19:47Z",
    "type_code": 0
-  },
-  "244630059": {
-   "name": "MAAIKE-S",
-   "t": "2026-12-03T22:19:47Z"
   },
   "636024583": {
    "name": "BRANDS HATCH",
@@ -2100,11 +2145,6 @@
   "308785000": {
    "name": "BALMORAL",
    "t": "2026-12-01T18:56:46Z"
-  },
-  "209987000": {
-   "name": "KARPATHOS",
-   "t": "2026-12-01T17:12:08Z",
-   "type_code": 81
   },
   "636022800": {
    "name": "JACOB OLDENDORFF",
