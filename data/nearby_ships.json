@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T02:20:19Z",
+ "generated_utc": "2026-12-04T02:23:32Z",
  "source": "aisstream.io",
  "centre": [
   28.146,
@@ -7,6 +7,19 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "232044540",
+   "name": "LYFE AT SEA",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 28.14646,
+   "lon": -15.42595,
+   "cog": null,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-04T02:23:11Z",
+   "nm": 0.1
+  },
   {
    "mmsi": "654017500",
    "name": "AL AWAM",
@@ -99,6 +112,19 @@
    "nm": 0.5
   },
   {
+   "mmsi": "248637000",
+   "name": "PANAMA 100",
+   "type": "tanker",
+   "type_code": 80,
+   "lat": 28.14265,
+   "lon": -15.41445,
+   "cog": 333.0,
+   "sog": 0.0,
+   "heading": 130,
+   "t": "2026-12-04T02:22:54Z",
+   "nm": 0.7
+  },
+  {
    "mmsi": "224322230",
    "name": "SPABUNKER SESENTA",
    "type": "tanker",
@@ -142,12 +168,25 @@
    "name": "V.B. ADRIATICO",
    "type": "tug",
    "type_code": 52,
-   "lat": 28.13829,
-   "lon": -15.41364,
+   "lat": 28.13831,
+   "lon": -15.41365,
    "cog": null,
    "sog": 0.0,
    "heading": null,
-   "t": "2026-12-04T01:17:09Z",
+   "t": "2026-12-04T02:23:00Z",
+   "nm": 0.9
+  },
+  {
+   "mmsi": "225993385",
+   "name": "VB BANDAMA",
+   "type": "tug",
+   "type_code": 52,
+   "lat": 28.14055,
+   "lon": -15.41271,
+   "cog": 218.0,
+   "sog": 2.0,
+   "heading": 222,
+   "t": "2026-12-04T02:23:16Z",
    "nm": 0.9
   },
   {
@@ -162,6 +201,19 @@
    "heading": 181,
    "t": "2026-12-04T02:19:52Z",
    "nm": 1.0
+  },
+  {
+   "mmsi": "232057812",
+   "name": "PACIFIC DISCOVERY",
+   "type": "tug",
+   "type_code": 52,
+   "lat": 28.15196,
+   "lon": -15.4086,
+   "cog": 164.0,
+   "sog": 0.0,
+   "heading": 338,
+   "t": "2026-12-04T02:22:52Z",
+   "nm": 1.1
   },
   {
    "mmsi": "236719000",
@@ -389,13 +441,13 @@
    "name": "KAZIM DADAYLI",
    "type": null,
    "type_code": null,
-   "lat": 28.12135,
-   "lon": -15.22686,
-   "cog": 260.0,
-   "sog": 8.7,
-   "heading": 260,
-   "t": "2026-12-04T02:19:41Z",
-   "nm": 10.7
+   "lat": 28.11974,
+   "lon": -15.23638,
+   "cog": 259.0,
+   "sog": 8.6,
+   "heading": 261,
+   "t": "2026-12-04T02:23:11Z",
+   "nm": 10.2
   },
   {
    "mmsi": "538012009",
@@ -453,7 +505,37 @@
  "known": {
   "538010961": {
    "name": "KAZIM DADAYLI",
-   "t": "2026-12-04T02:20:19Z"
+   "t": "2026-12-04T02:23:32Z"
+  },
+  "225993385": {
+   "name": "VB BANDAMA",
+   "t": "2026-12-04T02:23:32Z",
+   "type_code": 52
+  },
+  "224870000": {
+   "name": "V.B. ADRIATICO",
+   "t": "2026-12-04T02:23:32Z",
+   "type_code": 52
+  },
+  "232057812": {
+   "name": "PACIFIC DISCOVERY",
+   "t": "2026-12-04T02:23:32Z",
+   "type_code": 52
+  },
+  "310610000": {
+   "name": "AZURA",
+   "t": "2026-12-04T02:23:32Z",
+   "type_code": 69
+  },
+  "232044540": {
+   "type_code": 36,
+   "t": "2026-12-04T02:23:32Z",
+   "name": "LYFE AT SEA"
+  },
+  "248637000": {
+   "name": "PANAMA 100",
+   "type_code": 80,
+   "t": "2026-12-04T02:23:32Z"
   },
   "629009356": {
    "name": "ATLANTIC WHALE",
@@ -493,11 +575,6 @@
    "name": "XILVIA",
    "type_code": 36,
    "t": "2026-12-04T02:20:19Z"
-  },
-  "225993385": {
-   "name": "VB BANDAMA",
-   "t": "2026-12-04T02:20:19Z",
-   "type_code": 52
   },
   "225016240": {
    "name": "EL KENTUCKY",
@@ -558,11 +635,6 @@
    "name": "DOS MIL CUATRO",
    "t": "2026-12-04T01:17:49Z",
    "type_code": 36
-  },
-  "224870000": {
-   "name": "V.B. ADRIATICO",
-   "t": "2026-12-04T01:17:49Z",
-   "type_code": 52
   },
   "224290740": {
    "name": "HOODWINK VEGA",
@@ -680,11 +752,6 @@
    "t": "2026-12-03T23:49:16Z",
    "type_code": 60
   },
-  "232057812": {
-   "name": "PACIFIC DISCOVERY",
-   "t": "2026-12-03T23:49:16Z",
-   "type_code": 52
-  },
   "265088990": {
    "name": "NOLA",
    "t": "2026-12-03T23:49:16Z",
@@ -795,11 +862,6 @@
   "431249000": {
    "name": "GOEI MARU NO,78",
    "t": "2026-12-03T22:24:56Z"
-  },
-  "310610000": {
-   "name": "AZURA",
-   "t": "2026-12-03T22:24:56Z",
-   "type_code": 69
   },
   "244783000": {
    "type_code": 36,
@@ -957,11 +1019,6 @@
    "type_code": 36,
    "t": "2026-12-03T22:15:38Z",
    "name": "ROQUE DE GANDO"
-  },
-  "232044540": {
-   "type_code": 36,
-   "t": "2026-12-03T22:15:38Z",
-   "name": "LYFE AT SEA"
   },
   "224191320": {
    "type_code": 36,
@@ -1163,11 +1220,6 @@
    "name": "SHADDOCK SWE",
    "t": "2026-12-03T18:52:50Z",
    "type_code": 36
-  },
-  "248637000": {
-   "name": "PANAMA 100",
-   "type_code": 80,
-   "t": "2026-12-03T18:52:50Z"
   },
   "636021182": {
    "name": "MVPROTECTOR",
