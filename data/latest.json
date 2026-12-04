@@ -2,63 +2,66 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-04T12:42:47Z",
+ "updated_utc": "2026-12-04T15:05:41Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 28.13806,
-  "lon": -15.41943,
-  "sog_kn": 4.3,
-  "cog_deg": 166,
-  "heading_deg": 172,
+  "ais_src": "TER",
+  "lat": 28.21179,
+  "lon": -15.41831,
+  "sog_kn": 6.2,
+  "cog_deg": 277.6,
+  "heading_deg": 275,
   "nav_status": 0,
-  "seen_utc": "2026-12-04T12:39:21Z",
-  "source": "aisstream.io",
-  "nav_status_utc": "2026-12-04T12:39:21Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-04T15:05:09Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-04T15:05:09Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-04T12:28:35Z"
+  "heard_utc": "2026-12-04T15:05:09Z"
  },
  "weather": {
-  "fetched_utc": "2026-12-04T12:42:25Z",
+  "fetched_utc": "2026-12-04T15:05:19Z",
   "sea": {
-   "wave_height_m": 0.92,
-   "wave_direction_deg": 337,
-   "wave_period_s": 10.9,
-   "swell_height_m": 0.82,
-   "swell_period_s": 10.1,
-   "wind_wave_height_m": 0.02,
+   "wave_height_m": 1.24,
+   "wave_direction_deg": 331,
+   "wave_period_s": 11.25,
+   "swell_height_m": 1.1,
+   "swell_period_s": 10.05,
+   "wind_wave_height_m": 0.08,
    "sea_temp_c": 22.7,
-   "time_utc": "2026-12-04T12:30"
+   "time_utc": "2026-12-04T15:00"
   },
   "air": {
-   "temp_c": 22.4,
-   "feels_c": 23.1,
-   "wind_ms": 3.01,
-   "gust_ms": 6.0,
-   "wind_direction_deg": 111,
-   "pressure_hpa": 1025.8,
-   "cloud_pct": 64,
+   "temp_c": 21.4,
+   "feels_c": 22.1,
+   "wind_ms": 2.72,
+   "gust_ms": 4.3,
+   "wind_direction_deg": 107,
+   "pressure_hpa": 1024.7,
+   "cloud_pct": 76,
    "precip_mm": 0.0,
    "weather_code": 2,
-   "time_utc": "2026-12-04T12:30",
+   "time_utc": "2026-12-04T15:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-04T12:42:25Z"
+   "fetched_utc": "2026-12-04T15:05:19Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Las Palmas",
-  "nm": 0.1,
+  "nm": 0.6,
   "why": "due to sail from Las Palmas today"
  },
  "sun": {
   "moon": {
-   "age_days": 24.6,
-   "illumination": 0.25,
+   "age_days": 24.7,
+   "illumination": 0.24,
    "phase": "waning crescent"
   },
   "civil_timezone": "Atlantic/Canary",
@@ -66,11 +69,11 @@
   "civil_country": "Gran Canaria",
   "sunrise_utc": "2026-12-04T07:38",
   "sunset_utc": "2026-12-04T18:05",
-  "daylight_hours": 10.5
+  "daylight_hours": 10.4
  },
  "stats": {
   "points": 929,
-  "distance_nm": 4331.1,
+  "distance_nm": 4330.3,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
