@@ -55,10 +55,15 @@ if "3000 credits" not in line or "30 sea days" not in line and "31 sea days" not
     fails.append(f"the log line does not show the sum: {line!r}")
 check("a large balance: as often as allowed, no more", U.vf_sea_spacing_h({"credits": 50000}, PLAN)[0],
       U.VF_SEA_MIN_H)
-check("a small balance: as seldom as allowed", U.vf_sea_spacing_h({"credits": 600}, PLAN)[0],
-      U.VF_SEA_MAX_H)
-check("an empty balance: as seldom as allowed", U.vf_sea_spacing_h({"credits": 0}, PLAN)[0],
-      U.VF_SEA_MAX_H)
+# A thin balance is spent as seldom as the sum says, up to once a day - not every six
+# hours regardless, which is how it would have run dry before Kristiansand.
+check("a small balance: as seldom as the sum says", U.vf_sea_spacing_h({"credits": 600}, PLAN)[0],
+      U.VF_SEA_POOR_H)
+check("an empty balance: once a day", U.vf_sea_spacing_h({"credits": 0}, PLAN)[0],
+      U.VF_SEA_POOR_H)
+check("between: past six hours when the sum needs it",
+      round(U.vf_sea_spacing_h({"credits": 1200}, PLAN)[0], 1),
+      round(24 / ((1200 - U.VF_RESERVE - 11 * U.VF_PORT_DAY_COST) / U.VF_ASK_COST / 30.5), 1))
 check("no balance on record: the old four hours", U.vf_sea_spacing_h({}, PLAN)[0], U.VF_SEA_H)
 check("no plan: the old four hours", U.vf_sea_spacing_h({"credits": 3000}, [])[0], U.VF_SEA_H)
 more = U.vf_sea_spacing_h({"credits": 4000}, PLAN)[0]
@@ -107,12 +112,26 @@ if "every 3.1 h at sea" not in log:
 urls, _ = run(3000, 2.5)
 check("2.5 h of silence with a 3.1 h budget: no request", len(urls), 0)
 
-# 600 credits: every 6 h. Heard 5 h ago -> wait; the interval stays at its 240 ceiling.
-urls, _ = run(600, 5)
-check("5 h of silence with a 6 h budget: no request", len(urls), 0)
-urls, _ = run(600, 7)
+# 1200 credits: about every 10 h - past the old six-hour ceiling, because the sum says so.
+# Heard 7 h ago -> wait (the old ceiling would have bought one); 11 h ago -> ask, and the
+# interval stays at its 240 ceiling.
+urls, _ = run(1200, 7)
+check("7 h of silence with a 10 h budget: no request", len(urls), 0)
+urls, _ = run(1200, 11)
 iv = parse_qs(urlparse(urls[0]).query).get("interval") if urls else None
-check("with a 6 h spacing the interval stays at the 240 ceiling", iv, ["240"])
+check("with a long spacing the interval stays at the 240 ceiling", iv, ["240"])
+# 600 credits: nothing to spare after the port days and the reserve - once a day.
+urls, _ = run(600, 20)
+check("20 h of silence with a balance at its floor: no request", len(urls), 0)
+
+# Near a port the cadence is set by what she is doing, not by the sea budget - so the
+# reserve needs its own floor there, or the half-hourly close-in asks would spend it.
+urls, _ = run(9000, 8, MINDELO_NEAR)
+check("near Mindelo, 8 h of silence, plenty of credits: ask", len(urls) > 0, True)
+urls, log = run(250, 8, MINDELO_NEAR)
+check("near Mindelo, 8 h of silence, down to the reserve: once a day only", len(urls), 0)
+if "down to 250 credits" not in log:
+    fails.append(f"the log does not say why it held back at the reserve: {log[-300:]!r}")
 
 if fails:
     print("FAILURES")

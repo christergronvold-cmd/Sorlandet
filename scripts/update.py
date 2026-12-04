@@ -672,6 +672,13 @@ VF_SEA_H = float(os.environ.get("VF_SEA_H", "4"))
 VF_SEA_MIN_H = float(os.environ.get("VF_SEA_MIN_H", "2"))
 VF_SEA_MAX_H = float(os.environ.get("VF_SEA_MAX_H", "6"))
 VF_RESERVE = float(os.environ.get("VF_RESERVE", "300"))      # never planned to be spent
+# ...and what happens when the money is short. VF_SEA_MAX_H used to be a hard ceiling, which
+# meant a thin balance went on being spent every six hours whatever the sum said - and the
+# close-in cadences (half an hour under way near a port) never looked at the balance at
+# all. "Pass på at vi ikke går tom for kreditt hos VesselFinder før hun er i havn i
+# Kristiansand", 4 December 2026. So: when the budget says seldom, it means seldom, up to
+# once a day; and at the reserve, once a day is all anything gets, near a port or not.
+VF_SEA_POOR_H = float(os.environ.get("VF_SEA_POOR_H", "24"))
 VF_ASK_COST = float(os.environ.get("VF_ASK_COST", "11"))     # shore (1) then satellite (10)
 VF_PORT_DAY_COST = float(os.environ.get("VF_PORT_DAY_COST", "10"))
 # What counts as lying still, on the days the ship herself does not say: every fix we
@@ -925,6 +932,25 @@ def _vf_balance(receipt: dict) -> dict:
     worry = []
     if left is not None and left < VF_LOW_CREDITS:
         worry.append(f"{left:.0f} credits left")
+    elif left is not None:
+        # Months early, not at the last 150: will what is left pay for the rest of the
+        # voyage at the SPARSEST useful rate - a fix every VF_SEA_MAX_H at sea, the port
+        # days, and the reserve? If not, it is time to top up while there is time to.
+        try:
+            plan_ports = (read_json(DATA / "ports.json", {}) or {}).get("ports") or []
+            ends = [datetime.strptime(q[k], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                    + timedelta(days=1) for q in plan_ports for k in ("arrive", "depart")
+                    if q.get(k)]
+            if ends:
+                sea, port = _voyage_days_left(plan_ports, max(ends))
+                need = (VF_RESERVE + port * VF_PORT_DAY_COST
+                        + sea * (24 / VF_SEA_MAX_H) * VF_ASK_COST)
+                if left < need:
+                    worry.append(f"{left:.0f} credits left, and the rest of the voyage needs"
+                                 f" about {need:.0f} ({sea:.0f} sea days, {port:.0f} port"
+                                 f" days) - top up before the crossings")
+        except Exception:
+            pass
     if days is not None and days < VF_SOON_DAYS:
         worry.append(f"the key expires in {days:.1f} days ({out['expires']})")
     if worry:
@@ -1008,10 +1034,11 @@ def vf_sea_spacing_h(receipt: dict, plan_ports: list) -> tuple[float, str]:
         return VF_SEA_MIN_H, f"{credits:.0f} credits and no sea days left in the plan"
     spare = credits - VF_RESERVE - port * VF_PORT_DAY_COST
     if spare <= 0:
-        return VF_SEA_MAX_H, (f"{credits:.0f} credits, all needed for {port:.0f} port days"
-                              f" and the reserve - every {VF_SEA_MAX_H:.1f} h")
+        return VF_SEA_POOR_H, (f"{credits:.0f} credits, all needed for {port:.0f} port days"
+                               f" and the reserve - every {VF_SEA_POOR_H:.1f} h")
     per_day = spare / VF_ASK_COST / sea
-    hours = min(VF_SEA_MAX_H, max(VF_SEA_MIN_H, 24 / per_day))
+    # Up to VF_SEA_MAX_H as before; past it only because the sum says so, never past a day.
+    hours = min(VF_SEA_POOR_H, max(VF_SEA_MIN_H, 24 / per_day))
     return hours, (f"{credits:.0f} credits for {sea:.0f} sea days and {port:.0f} port days"
                    f" left - every {hours:.1f} h at sea")
 
@@ -1113,6 +1140,15 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
         wait_min, state = VF_WATCH_MIN, "lying still, waiting to go in"
     else:
         wait_min, state = VF_QUIET_H * 60, "lying still"
+    # The floor under everything above. At the reserve, a position a day and no more - in
+    # port, near one, under way or not - so the account is still alive the day she is.
+    try:
+        balance = float(receipt.get("credits"))
+    except (TypeError, ValueError):
+        balance = None
+    if balance is not None and balance <= VF_RESERVE and wait_min < VF_SEA_POOR_H * 60:
+        wait_min = VF_SEA_POOR_H * 60
+        state += f", and the account is down to {balance:.0f} credits"
     if quiet_min < wait_min:
         print(f"  -> VesselFinder: not needed, she is {state} and we last had her"
               f" {quiet_min:.0f} min ago (asking every {wait_min:.0f} min while {state})")
