@@ -5072,6 +5072,7 @@ def build_shore() -> None:
             cams.append((site, cam))
 
     slug = ascii_slug
+    port_ids = {id(q) for q in (plan.get("ports") or [])}
 
     old = {f.get("file"): f for f in ((read_json(SHORE, {}) or {}).get("frames") or [])}
     frames, warned = [], []
@@ -5147,6 +5148,12 @@ def build_shore() -> None:
         found = None
         if want:
             for port, cam in cams:
+                # A frame in one port's folder is never from another PORT's camera.
+                # 4 December: "2026-12-04-1230-avgang-ut-av-havna" in Las Palmas was
+                # credited to Kristiansand havn, because "havn" is in "havna". Passages
+                # stay open: the Sevilla folder holds frames from the river mouth's camera.
+                if folder and id(port) in port_ids and slug(port.get("name")) != slug(folder):
+                    continue
                 names = {slug(cam.get("name")), slug(cam.get("short"))}
                 if want in names or any(n and (want in n or n in want) for n in names):
                     found = (port, cam)
