@@ -1,110 +1,37 @@
 {
- "generated_utc": "2026-12-05T02:02:03Z",
+ "generated_utc": "2026-12-05T03:06:57Z",
  "source": "aisstream.io",
  "centre": [
-  27.9522,
-  -16.2239
+  27.8716,
+  -16.3544
  ],
  "radius_nm": 30.0,
  "ships": [
   {
-   "mmsi": "538007921",
-   "name": "NEPTULUS",
-   "type": "cargo",
-   "type_code": 70,
-   "lat": 28.37131,
-   "lon": -16.09719,
-   "cog": 140.2,
-   "sog": 10.1,
-   "heading": 140,
-   "t": "2026-12-05T01:59:57Z",
-   "nm": 26.0,
-   "pic": "9473705-538007921-f6b6118976d16f1beed57ac1e8395bea"
-  },
-  {
-   "mmsi": "225989276",
-   "name": null,
+   "mmsi": "236719000",
+   "name": "SELENE ROUGE",
    "type": null,
    "type_code": null,
-   "lat": 28.40062,
-   "lon": -16.32219,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-05T01:59:05Z",
-   "nm": 27.4
-  },
-  {
-   "mmsi": "224523830",
-   "name": "JOY",
-   "type": null,
-   "type_code": null,
-   "lat": 28.40059,
-   "lon": -16.32179,
-   "cog": null,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T23:56:26Z",
-   "nm": 27.4,
-   "pic": "0-224523830-d43561976551c6aca29aec43accdda9c"
-  },
-  {
-   "mmsi": "225996166",
-   "name": null,
-   "type": null,
-   "type_code": null,
-   "lat": 28.40122,
-   "lon": -16.3234,
-   "cog": 312.0,
-   "sog": 0.0,
-   "heading": null,
-   "t": "2026-12-04T22:55:51Z",
-   "nm": 27.5,
-   "pic": "0-225996166-acfd352d7e37793e54d7cf9487d0a594"
-  },
-  {
-   "mmsi": "224388000",
-   "name": "BANADEROS EXPRESS",
-   "type": "high-speed craft",
-   "type_code": 40,
-   "lat": 28.09919,
-   "lon": -15.71191,
-   "cog": 199.5,
-   "sog": 0.0,
-   "heading": 141,
-   "t": "2026-12-05T01:59:57Z",
-   "nm": 28.5,
-   "pic": "9874301-224388000-46f8b547205dbfe77a26292e7754a0fb"
-  },
-  {
-   "mmsi": "538010941",
-   "name": "SAFFEN ATHENA 2",
-   "type": "other",
-   "type_code": 90,
-   "lat": 28.43863,
-   "lon": -16.12244,
-   "cog": 278.2,
-   "sog": 0.2,
-   "heading": 240,
-   "t": "2026-12-05T02:00:13Z",
-   "nm": 29.7
-  },
-  {
-   "mmsi": "215581000",
-   "name": "R.C BEHAR",
-   "type": "tanker",
-   "type_code": 89,
-   "lat": 28.44954,
-   "lon": -16.26494,
-   "cog": 249.8,
-   "sog": 0.0,
-   "heading": 180,
-   "t": "2026-12-04T22:53:49Z",
-   "nm": 29.9,
-   "pic": "9413664-215581000-7e2b44cba5cd657a188bd4ec8c7cfdc2"
+   "lat": 27.92589,
+   "lon": -16.03135,
+   "cog": 223.6,
+   "sog": 7.6,
+   "heading": 220,
+   "t": "2026-12-05T03:06:24Z",
+   "nm": 17.4,
+   "pic": "9606209-236719000-d719529f81eb1bf16accae249f98fba6"
   }
  ],
  "known": {
+  "236719000": {
+   "name": "SELENE ROUGE",
+   "t": "2026-12-05T03:06:57Z",
+   "pic": "9606209-236719000-d719529f81eb1bf16accae249f98fba6"
+  },
+  "225985520": {
+   "name": "GIO GIO",
+   "t": "2026-12-05T03:06:57Z"
+  },
   "538010941": {
    "name": "SAFFEN ATHENA 2",
    "t": "2026-12-05T02:02:03Z",
@@ -182,11 +109,6 @@
    "t": "2026-12-04T23:59:02Z",
    "type_code": 52,
    "pic": "9158020-224550000-3727c4f28fce1316d66b780c6cf1a320"
-  },
-  "236719000": {
-   "name": "SELENE ROUGE",
-   "t": "2026-12-04T23:59:02Z",
-   "pic": "9606209-236719000-d719529f81eb1bf16accae249f98fba6"
   },
   "225990369": {
    "type_code": 37,
@@ -3118,11 +3040,6 @@
   "255806290": {
    "name": "SMALAND",
    "t": "2026-11-25T03:06:38Z"
-  },
-  "636023621": {
-   "name": "BMI EXPRESS",
-   "type_code": 71,
-   "t": "2026-11-24T22:36:55Z"
   }
  }
 }
