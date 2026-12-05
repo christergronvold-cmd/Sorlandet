@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-05T11:31:40Z",
+ "updated_utc": "2026-12-05T12:01:28Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 27.593333333333334,
-  "lon": -16.638333333333332,
+  "lat": 27.46,
+  "lon": -16.71,
   "sog_kn": 5.3,
   "cog_deg": 222,
   "heading_deg": null,
-  "seen_utc": "2026-12-05T08:46:28Z",
+  "seen_utc": "2026-12-05T10:25:29Z",
   "source": "foundation",
   "sog_derived": true,
   "nav_status": 8,
@@ -42,30 +42,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-05T11:31:19Z",
+  "fetched_utc": "2026-12-05T12:01:07Z",
   "sea": {
-   "wave_height_m": 1.14,
-   "wave_direction_deg": 216,
-   "wave_period_s": 9.0,
+   "wave_height_m": 1.2,
+   "wave_direction_deg": 268,
+   "wave_period_s": 9.2,
    "swell_height_m": 0.48,
-   "swell_period_s": 11.75,
+   "swell_period_s": 13.0,
    "wind_wave_height_m": 0.66,
-   "sea_temp_c": 22.3,
-   "time_utc": "2026-12-05T11:30"
+   "sea_temp_c": 22.9,
+   "time_utc": "2026-12-05T12:00"
   },
   "air": {
-   "temp_c": 22.3,
-   "feels_c": 19.9,
-   "wind_ms": 7.67,
-   "gust_ms": 10.7,
-   "wind_direction_deg": 121,
-   "pressure_hpa": 1025.2,
-   "cloud_pct": 18,
+   "temp_c": 22.4,
+   "feels_c": 20.3,
+   "wind_ms": 7.41,
+   "gust_ms": 9.6,
+   "wind_direction_deg": 125,
+   "pressure_hpa": 1024.7,
+   "cloud_pct": 4,
    "precip_mm": 0.0,
    "weather_code": 0,
-   "time_utc": "2026-12-05T11:30",
+   "time_utc": "2026-12-05T12:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-05T11:31:19Z"
+   "fetched_utc": "2026-12-05T12:01:07Z"
   }
  },
  "approach": {
@@ -81,12 +81,12 @@
   "civil_place": "Mindelo",
   "civil_country": "Cape Verde",
   "sunrise_utc": "2026-12-05T07:42",
-  "sunset_utc": "2026-12-05T18:11",
+  "sunset_utc": "2026-12-05T18:12",
   "daylight_hours": 10.5
  },
  "stats": {
-  "points": 1006,
-  "distance_nm": 4415.4,
+  "points": 1009,
+  "distance_nm": 4424.3,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
