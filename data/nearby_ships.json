@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-05T08:36:23Z",
+ "generated_utc": "2026-12-05T08:40:21Z",
  "source": "aisstream.io",
  "centre": [
   27.6589,
@@ -7,6 +7,20 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "255806006",
+   "name": "SANTA MARIA MANUELA",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 27.89761,
+   "lon": -16.74091,
+   "cog": 269.2,
+   "sog": 3.2,
+   "heading": 279,
+   "t": "2026-12-05T08:39:19Z",
+   "nm": 16.0,
+   "pic": "5312628-255806006-804bbf9b6441d79c835f05bb7c403ff2"
+  },
   {
    "mmsi": "224823000",
    "name": "BRENAS CARGO",
@@ -65,6 +79,12 @@
   }
  ],
  "known": {
+  "255806006": {
+   "name": "SANTA MARIA MANUELA",
+   "t": "2026-12-05T08:40:21Z",
+   "type_code": 36,
+   "pic": "5312628-255806006-804bbf9b6441d79c835f05bb7c403ff2"
+  },
   "224823000": {
    "name": "BRENAS CARGO",
    "t": "2026-12-05T08:36:23Z",
@@ -164,12 +184,6 @@
    "t": "2026-12-04T23:59:02Z",
    "type_code": 40,
    "pic": "9874296-224131000-ec58c7ef4aa7d816aa38743fb4d80199"
-  },
-  "255806006": {
-   "name": "SANTA MARIA MANUELA",
-   "t": "2026-12-04T23:59:02Z",
-   "type_code": 36,
-   "pic": "5312628-255806006-804bbf9b6441d79c835f05bb7c403ff2"
   },
   "210753000": {
    "name": "PEPITA CASTELLVI",
