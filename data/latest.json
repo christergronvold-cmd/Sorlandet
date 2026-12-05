@@ -2,21 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-05T18:33:29Z",
+ "updated_utc": "2026-12-05T18:35:16Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "TER",
   "lat": 27.04057,
   "lon": -17.59755,
   "sog_kn": 5.2,
-  "cog_deg": 241.0,
-  "heading_deg": 236,
-  "nav_status": 8,
-  "destination": "CV MIN",
-  "draught_m": 4.1,
+  "cog_deg": 241,
+  "heading_deg": null,
   "seen_utc": "2026-12-05T18:30:19Z",
-  "source": "vesselfinder",
+  "source": "foundation",
+  "sog_derived": true,
+  "nav_status": 8,
   "nav_status_utc": "2026-12-05T18:30:19Z"
  },
  "voyage": {
@@ -44,7 +42,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-05T18:30:28Z",
+  "fetched_utc": "2026-12-05T18:34:54Z",
   "sea": {
    "wave_height_m": 1.38,
    "wave_direction_deg": 307,
@@ -67,7 +65,7 @@
    "weather_code": 0,
    "time_utc": "2026-12-05T18:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-05T18:30:28Z"
+   "fetched_utc": "2026-12-05T18:34:54Z"
   }
  },
  "approach": {
@@ -76,7 +74,7 @@
  "sun": {
   "moon": {
    "age_days": 25.9,
-   "illumination": 0.15,
+   "illumination": 0.14,
    "phase": "waning crescent"
   },
   "civil_timezone": "Atlantic/Cape_Verde",
