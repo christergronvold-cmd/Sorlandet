@@ -285,6 +285,37 @@ def fetch_from_foundation() -> list[dict]:
 # -------------------------------------------------------------- AIS position
 
 
+def ais_open(connect, tries: int = 3, wait_s: float = 10.0):
+    """Open the aisstream socket, and try again when the handshake is refused.
+
+    On 4 and 5 December roughly every other connection failed with "timed out while
+    waiting for handshake response" (and now and then an HTTP 503). The two listeners
+    take turns - her own position for 29 minutes, the ships around her straight after -
+    and a connection opened just after the last one closed was the one that failed. One
+    try and give up cost a whole round: 12 of 23 rounds one night heard nothing of her
+    from aisstream, and 15 of 23 heard no ships around her, which is why the map showed
+    one boat where VesselFinder showed thirty.
+
+    So a refused handshake is waited out and tried again - 10 s, then 20 s - before it is
+    reported. Anything else is raised at once, as before.
+    """
+    last = None
+    for i in range(max(1, tries)):
+        try:
+            return connect("wss://stream.aisstream.io/v0/stream",
+                           open_timeout=30, ping_interval=20, ping_timeout=20)
+        except Exception as exc:                                    # noqa: BLE001
+            said = str(exc).lower()
+            if not ("handshake" in said or "503" in said or "timed out" in said):
+                raise
+            last = exc
+            if i + 1 < tries:
+                print(f"  ! aisstream refused the connection ({exc}) - trying again in"
+                      f" {wait_s * 2 ** i:.0f} s", file=sys.stderr)
+                time.sleep(wait_s * 2 ** i)
+    raise last
+
+
 def fetch_position_from_aisstream(api_key: str,
                                   on_position=None) -> tuple[dict | None, list[dict]]:
     """Listens on aisstream and collects EVERY position for our MMSI in the window.
@@ -315,8 +346,7 @@ def fetch_position_from_aisstream(api_key: str,
     print(f"* listening on aisstream for up to {LISTEN_SECONDS}s ({LISTEN_SECONDS / 60:.0f} min) "
           f"for MMSI {MMSI} ...")
     try:
-        with connect("wss://stream.aisstream.io/v0/stream",
-                     open_timeout=20, ping_interval=20, ping_timeout=20) as ws:
+        with ais_open(connect) as ws:
             ws.send(json.dumps(subscribe))
             print("  connected and subscribed")
             while now_utc() < deadline:
@@ -5488,8 +5518,7 @@ def fetch_nearby_ships(api_key: str, lat: float, lon: float,
     heard = 0
     deadline = now_utc() + timedelta(seconds=seconds)
     try:
-        with connect("wss://stream.aisstream.io/v0/stream",
-                     open_timeout=20, ping_interval=20, ping_timeout=20) as ws:
+        with ais_open(connect) as ws:
             ws.send(json.dumps(subscribe))
             while True:
                 left = (deadline - now_utc()).total_seconds()
