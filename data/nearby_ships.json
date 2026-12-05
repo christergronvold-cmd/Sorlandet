@@ -1,12 +1,26 @@
 {
- "generated_utc": "2026-12-05T08:40:21Z",
+ "generated_utc": "2026-12-05T10:16:13Z",
  "source": "aisstream.io",
  "centre": [
-  27.6589,
-  -16.6066
+  27.5933,
+  -16.6383
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "229281000",
+   "name": "GULLWING",
+   "type": null,
+   "type_code": null,
+   "lat": 27.79648,
+   "lon": -16.40272,
+   "cog": 35.9,
+   "sog": 11.5,
+   "heading": 38,
+   "t": "2026-12-05T10:14:24Z",
+   "nm": 17.5,
+   "pic": "9595981-229281000-58e27ca694eeecea3ee6ef49ea079df2"
+  },
   {
    "mmsi": "255806006",
    "name": "SANTA MARIA MANUELA",
@@ -18,7 +32,7 @@
    "sog": 3.2,
    "heading": 279,
    "t": "2026-12-05T08:39:19Z",
-   "nm": 16.0,
+   "nm": 19.1,
    "pic": "5312628-255806006-804bbf9b6441d79c835f05bb7c403ff2"
   },
   {
@@ -32,22 +46,8 @@
    "sog": 16.4,
    "heading": 320,
    "t": "2026-12-05T08:34:34Z",
-   "nm": 22.6,
+   "nm": 25.1,
    "pic": "9160774-224823000-99d957363a686215402b468f3b83d7e1"
-  },
-  {
-   "mmsi": "224441000",
-   "name": "BENCHIJIGUA EXPRESS",
-   "type": null,
-   "type_code": null,
-   "lat": 28.01513,
-   "lon": -16.74588,
-   "cog": 45.6,
-   "sog": null,
-   "heading": 42,
-   "t": "2026-12-05T08:35:45Z",
-   "nm": 22.6,
-   "pic": "9299056-224441000-6f60e309b0d0e1acc62d7521e623bfbd"
   },
   {
    "mmsi": "209122000",
@@ -60,8 +60,22 @@
    "sog": null,
    "heading": 102,
    "t": "2026-12-05T08:34:37Z",
-   "nm": 23.1,
+   "nm": 25.9,
    "pic": "9188881-209122000-f5cd862b70bc4fbb980f0ca32506488d"
+  },
+  {
+   "mmsi": "224441000",
+   "name": "BENCHIJIGUA EXPRESS",
+   "type": null,
+   "type_code": null,
+   "lat": 28.01513,
+   "lon": -16.74588,
+   "cog": 45.6,
+   "sog": null,
+   "heading": 42,
+   "t": "2026-12-05T08:35:45Z",
+   "nm": 26.0,
+   "pic": "9299056-224441000-6f60e309b0d0e1acc62d7521e623bfbd"
   },
   {
    "mmsi": "244190002",
@@ -74,11 +88,16 @@
    "sog": 0.2,
    "heading": null,
    "t": "2026-12-05T04:46:02Z",
-   "nm": 24.3,
+   "nm": 27.8,
    "pic": "0-244190002-67c872e78041e3e0a3ecf646e6ec132f"
   }
  ],
  "known": {
+  "229281000": {
+   "name": "GULLWING",
+   "t": "2026-12-05T10:16:13Z",
+   "pic": "9595981-229281000-58e27ca694eeecea3ee6ef49ea079df2"
+  },
   "255806006": {
    "name": "SANTA MARIA MANUELA",
    "t": "2026-12-05T08:40:21Z",
@@ -3095,10 +3114,6 @@
    "name": "MSC CATERINA",
    "t": "2026-11-25T05:20:22Z",
    "type_code": 71
-  },
-  "538008913": {
-   "name": "NISSOS SIFNOS",
-   "t": "2026-11-25T05:20:22Z"
   }
  }
 }
