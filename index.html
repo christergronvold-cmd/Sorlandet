@@ -1325,7 +1325,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "45c02b48ca";
+const BUILD = "caf8c28176";
 
 async function checkForNewBuild() {
   try {
@@ -2955,9 +2955,17 @@ function drawShips(file) {
   })).addTo(map);
   note.hidden = false;
   const when = file && file.generated_utc ? shipAge(file.generated_utc) : null;
-  note.textContent = file
-    ? `${fresh.length} ship${fresh.length === 1 ? "" : "s"} heard${when ? `, ${when}` : ""}`
-    : "no ship list yet";
+  // None heard is not none there. Out past the islands on 5 December the list went to
+  // nought while VesselFinder showed a dozen ships round her: aisstream's receivers are on
+  // land, and thirty miles off El Hierro there is nobody listening. Say so, and point to
+  // the map that sees them by satellite, rather than leave an empty sea to speak for itself.
+  const vf = `<a href="https://www.vesselfinder.com/vessels/details/257165000" target="_blank"
+    rel="noopener">VesselFinder</a>`;
+  note.innerHTML = !file ? "no ship list yet"
+    : fresh.length
+      ? `${fresh.length} ship${fresh.length === 1 ? "" : "s"} heard${when ? `, ${when}` : ""}`
+      : `no ships heard${when ? `, ${when}` : ""} \u2014 out of reach of the shore receivers;
+         ${vf} sees them by satellite`;
 }
 
 async function refreshShips() {
