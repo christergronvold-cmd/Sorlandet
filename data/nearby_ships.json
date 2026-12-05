@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-05T03:10:56Z",
+ "generated_utc": "2026-12-05T04:14:32Z",
  "source": "aisstream.io",
  "centre": [
   27.8716,
@@ -7,6 +7,20 @@
  ],
  "radius_nm": 30.0,
  "ships": [
+  {
+   "mmsi": "248201000",
+   "name": "BOKA VANGUARD",
+   "type": null,
+   "type_code": null,
+   "lat": 27.79606,
+   "lon": -16.29828,
+   "cog": 15.2,
+   "sog": 9.1,
+   "heading": 14,
+   "t": "2026-12-05T04:14:05Z",
+   "nm": 5.4,
+   "pic": "9618783-306039000-3da16cf8cf8239d1f90b9dfbc39025f7"
+  },
   {
    "mmsi": "236719000",
    "name": "SELENE ROUGE",
@@ -23,6 +37,11 @@
   }
  ],
  "known": {
+  "248201000": {
+   "name": "BOKA VANGUARD",
+   "t": "2026-12-05T04:14:32Z",
+   "pic": "9618783-306039000-3da16cf8cf8239d1f90b9dfbc39025f7"
+  },
   "538007921": {
    "name": "NEPTULUS",
    "type_code": 70,
@@ -3036,10 +3055,6 @@
    "name": "SEATRIBUTE",
    "t": "2026-11-25T04:15:31Z",
    "type_code": 80
-  },
-  "319318700": {
-   "name": "NASIBA",
-   "t": "2026-11-25T04:15:31Z"
   }
  }
 }
