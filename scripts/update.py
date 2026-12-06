@@ -5719,6 +5719,44 @@ def ship_photo_ids(known: dict, mmsis: list) -> int:
     return asked
 
 
+# Cameras the page shows only while they answer.
+#
+# 6 December 2026: both Mindelo cameras come from one small server in Cape Verde, and it
+# was down a week before she was due - "Du må sjekke om kamera er oppe når de kommer. Er
+# det oppe kan du skru det på." A camera with a "probe" in ports.json is asked each round;
+# the page hides it until the answer is yes, and shows it the round after it comes back.
+CAMSTATUS = DATA / "camstatus.json"
+CAM_PROBE_TIMEOUT_S = float(os.environ.get("CAM_PROBE_TIMEOUT_S", "15"))
+
+
+def _probe_up(url: str) -> bool:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=CAM_PROBE_TIMEOUT_S,
+                                    context=ssl.create_default_context()) as r:
+            return 200 <= r.status < 400
+    except Exception:
+        return False
+
+
+def probe_cameras(probe=_probe_up) -> dict:
+    """Ask every camera that has a probe whether it is there; write only what changed."""
+    plan = read_json(DATA / "ports.json", {}) or {}
+    urls = sorted({c["probe"] for q in (plan.get("ports") or []) + (plan.get("passages") or [])
+                   for c in (q.get("cameras") or []) if c.get("probe")})
+    old = read_json(CAMSTATUS, {}) or {}
+    new = {}
+    for u in urls:
+        up = bool(probe(u))
+        was = old.get(u) or {}
+        new[u] = was if was.get("up") == up else {"up": up, "since": iso(now_utc())}
+        if was.get("up") != up:
+            print(f"  * camera {'UP' if up else 'down'}: {u}")
+    if new != old:
+        write_json(CAMSTATUS, new)
+    return new
+
+
 def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> None:
     """Write data/nearby_ships.json, or leave it be. Never raises."""
     key = (api_key or os.environ.get("AISSTREAM_KEY") or "").strip()
@@ -6149,6 +6187,10 @@ def main() -> int:
     refresh_grids(lat, lon)
     if not demo:
         update_nearby_ships(api_key, lat, lon)
+        try:
+            probe_cameras()
+        except Exception as exc:
+            print(f"  ! camera probe failed ({type(exc).__name__}: {exc})", file=sys.stderr)
 
     # Every point written from now on says whether its speed was reported by the ship or
     # worked out here. Points written before that distinction existed cannot be classified

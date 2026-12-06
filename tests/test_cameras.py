@@ -44,7 +44,12 @@ for port in PORTS["ports"]:
 
         # A stream and its link must be the same camera.
         stream, url = cam.get("stream"), cam.get("url", "")
-        if stream:
+        if stream and cam.get("probe") and not YT_ID.search(stream):
+            # A player page of its own (the Mindelo cameras): it must be the page linked,
+            # and the page it is probed by, so the three cannot disagree.
+            if not (stream == url == cam["probe"]):
+                bad(who, "a non-YouTube stream must be its own url and its own probe")
+        elif stream:
             s_id = YT_ID.search(stream)
             u_id = YT_ID.search(url)
             if not s_id:

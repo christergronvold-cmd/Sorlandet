@@ -1325,7 +1325,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "caf8c28176";
+const BUILD = "024f2fb53d";
 
 async function checkForNewBuild() {
   try {
@@ -2992,10 +2992,17 @@ async function refreshShips() {
   });
 })();
 
+// A camera with a "probe" is shown only while the job has found it answering (6 Dec 2026:
+// the Mindelo server was down a week before she was due). No word yet means hidden.
+function hideDownCameras(plan, status) {
+  for (const q of [...(plan.ports || []), ...(plan.passages || [])])
+    if (q.cameras) q.cameras = q.cameras.filter(c => !c.probe || (status && status[c.probe] && status[c.probe].up));
+}
+
 async function load() {
   const bust = "?v=" + Date.now();
   const [latest, track, plan, wind, waves, history, ahead, wakeFile, courseFile,
-         orbitFile, shoreFile, pendingFile] = await Promise.all([
+         orbitFile, shoreFile, camStatus, pendingFile] = await Promise.all([
     fetch("data/latest.json" + bust).then(r => r.json()),
     fetch("data/track.json" + bust).then(r => r.json()).catch(() => ({ points: [] })),
     fetch("data/ports.json" + bust).then(r => r.json()).catch(() => ({ ports: [] })),
@@ -3007,11 +3014,13 @@ async function load() {
     fetch("data/course.json" + bust).then(r => r.json()).catch(() => null),
     fetch("data/orbit.json" + bust).then(r => r.json()).catch(() => null),
     fetch("data/shore.json" + bust).then(r => r.json()).catch(() => null),
+    fetch("data/camstatus.json" + bust).then(r => r.json()).catch(() => ({})),
     // Only fetched when somebody is actually reviewing. Nobody else pays for it.
     (/(^|[?&])review($|[=&])/.test(location.search)
       ? fetch("data/pending.json" + bust).then(r => r.json()).catch(() => null)
       : Promise.resolve(null))
   ]);
+  hideDownCameras(plan, camStatus);
   render(latest, track, plan, history, ahead, wakeFile, courseFile, orbitFile, shoreFile,
          pendingFile);
   setupGrids(wind, waves);
