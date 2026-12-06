@@ -104,9 +104,10 @@ if not urls:
     fails.append(f"3.5 h of silence with a 3.1 h budget, and no request: {log!r}")
 else:
     iv = parse_qs(urlparse(urls[0]).query).get("interval")
-    if iv != [str(int(h * 60))]:
-        fails.append(f"at sea the interval should follow the spacing ({int(h * 60)} min),"
-                     f" not stay at 240 - it would buy back the last position: {iv}")
+    if iv != ["209"]:
+        fails.append(f"at sea the interval should stop just short of the last fix heard"
+                     f" (3.5 h = 210 min -> 209), not stay at 240 - it would buy back the"
+                     f" last position: {iv}")
 if "every 3.1 h at sea" not in log:
     fails.append(f"the log does not say what the budget allows: {log!r}")
 urls, _ = run(3000, 2.5)
@@ -120,6 +121,27 @@ check("7 h of silence with a 10 h budget: no request", len(urls), 0)
 urls, _ = run(1200, 11)
 iv = parse_qs(urlparse(urls[0]).query).get("interval") if urls else None
 check("with a long spacing the interval stays at the 240 ceiling", iv, ["240"])
+# 6 December: the last ask came back empty - VesselFinder had heard nothing newer either.
+# Ask again within the hour, not after the whole 3.1 h spacing.
+def run_after_empty(heard_h_ago, asked_h_ago):
+    keep = U.read_json
+    asked = U.iso(NOW - timedelta(hours=asked_h_ago))
+    rec = {"credits": 3000, "expires": "2027-12-06 21:59:59", "asked_utc": asked,
+           "nothing_new_utc": asked}
+    U.read_json = lambda path, default=None: dict(rec) if path == U.VF_STATE else keep(path, default)
+    try:
+        return run(3000, heard_h_ago)
+    finally:
+        U.read_json = keep
+
+
+urls, log = run_after_empty(5, 1.1)
+check("an empty answer 66 min ago, heard 5 h ago: ask again", len(urls) > 0, True)
+iv = parse_qs(urlparse(urls[0]).query).get("interval") if urls else None
+check("after an empty answer the interval still reaches back to the last fix", iv, ["240"])
+urls, _ = run_after_empty(5, 0.5)
+check("an empty answer 30 min ago: not yet", len(urls), 0)
+
 # 600 credits: nothing to spare after the port days and the reserve - once a day.
 urls, _ = run(600, 20)
 check("20 h of silence with a balance at its floor: no request", len(urls), 0)

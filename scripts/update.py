@@ -1085,6 +1085,12 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
     stamps = [p["seen_utc"] for p in (have or []) if p.get("seen_utc")]
     stamps += [q["t"] for q in (track_points or []) if q.get("t")]
     receipt = read_json(VF_STATE, {}) or {}
+    # How long since anybody actually HEARD her - the last request does not count here.
+    try:
+        heard_min = (99999 if not stamps else
+                     (now_utc() - parse_iso(max(stamps))).total_seconds() / 60)
+    except Exception:
+        heard_min = 99999
     # The moment of the last REQUEST counts too, not only the last answer. A dead key or
     # a spent balance returns nothing usable, and without this that silence would read as
     # "we know nothing, ask again" every half hour forever.
@@ -1176,6 +1182,16 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
         balance = float(receipt.get("credits"))
     except (TypeError, ValueError):
         balance = None
+    # 6 December: asked at 07:36, VesselFinder had nothing newer than three hours - shore
+    # or satellite - and the gate then sat out another full budget spacing while the page
+    # said "last seen 5 hours ago". An empty answer is a gap in THEIR coverage, usually
+    # short, not a position bought. So after one, ask again within the hour: what it
+    # costs comes out of the balance, and the spacing is worked out from the balance.
+    fresh_enough_min = wait_min              # what a fix may be aged before satellite pays
+    if (at_sea and receipt.get("nothing_new_utc")
+            and receipt["nothing_new_utc"] >= (receipt.get("asked_utc") or "")):
+        wait_min = min(wait_min, VF_WATCH_MIN)
+        state += ", and the last answer had nothing new"
     if balance is not None and balance <= VF_RESERVE and wait_min < VF_SEA_POOR_H * 60:
         wait_min = VF_SEA_POOR_H * 60
         state += f", and the account is down to {balance:.0f} credits"
@@ -1202,7 +1218,8 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
     # to us again. VF_INTERVAL stays the ceiling; near a port it is used as it stands.
     iv = int(VF_INTERVAL) if VF_INTERVAL.isdigit() else 0
     if iv > 0 and at_sea:
-        iv = max(30, min(iv, int(wait_min)))
+        # Exclude what we already have, and nothing newer: the age of the last fix heard.
+        iv = max(30, min(iv, int(heard_min) - 1))
     interval = f"&interval={iv}" if iv > 0 else ""
     NOTHING_NEW = "nothing newer than the interval"
 
@@ -1227,7 +1244,7 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
     # ...and the satellites only if that brought back nothing, or nothing recent enough
     # to have been worth asking for in the first place.
     if VF_SAT not in ("", "0"):
-        too_old = pt is not None and _age_min(pt.get("seen_utc")) >= wait_min
+        too_old = pt is not None and _age_min(pt.get("seen_utc")) >= fresh_enough_min
         if pt is None or too_old:
             print("  * terrestrial gave " + (
                   "nothing newer than the interval" if pt is None and why == NOTHING_NEW
