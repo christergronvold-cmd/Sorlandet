@@ -2,18 +2,17 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-06T11:31:43Z",
+ "updated_utc": "2026-12-06T12:04:16Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 26.222025,
-  "lon": -18.323781666666665,
-  "sog_kn": 8.8,
-  "cog_deg": 218,
+  "lat": 25.496666666666666,
+  "lon": -18.94,
+  "sog_kn": null,
+  "cog_deg": null,
   "heading_deg": null,
-  "seen_utc": "2026-12-06T04:28:19Z",
+  "seen_utc": "2026-12-06T10:37:30Z",
   "source": "foundation",
-  "sog_derived": true,
   "nav_status": 8,
   "nav_status_utc": "2026-12-06T02:09:28Z"
  },
@@ -42,30 +41,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-06T11:28:41Z",
+  "fetched_utc": "2026-12-06T12:01:13Z",
   "sea": {
-   "wave_height_m": 2.16,
-   "wave_direction_deg": 42,
-   "wave_period_s": 8.95,
-   "swell_height_m": 1.36,
-   "swell_period_s": 11.45,
-   "wind_wave_height_m": 1.54,
-   "sea_temp_c": 23.6,
-   "time_utc": "2026-12-06T11:15"
+   "wave_height_m": 2.2,
+   "wave_direction_deg": 19,
+   "wave_period_s": 9.55,
+   "swell_height_m": 1.48,
+   "swell_period_s": 11.5,
+   "wind_wave_height_m": 1.4,
+   "sea_temp_c": 23.7,
+   "time_utc": "2026-12-06T12:00"
   },
   "air": {
-   "temp_c": 22.0,
-   "feels_c": 17.2,
-   "wind_ms": 10.41,
-   "gust_ms": 14.1,
-   "wind_direction_deg": 93,
-   "pressure_hpa": 1023.6,
-   "cloud_pct": 8,
+   "temp_c": 22.2,
+   "feels_c": 18.0,
+   "wind_ms": 9.96,
+   "gust_ms": 13.5,
+   "wind_direction_deg": 84,
+   "pressure_hpa": 1022.6,
+   "cloud_pct": 27,
    "precip_mm": 0.0,
    "weather_code": 1,
-   "time_utc": "2026-12-06T11:15",
+   "time_utc": "2026-12-06T12:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-06T11:28:41Z"
+   "fetched_utc": "2026-12-06T12:01:13Z"
   }
  },
  "approach": {
@@ -74,19 +73,19 @@
  "sun": {
   "moon": {
    "age_days": 26.6,
-   "illumination": 0.1,
+   "illumination": 0.09,
    "phase": "waning crescent"
   },
   "civil_timezone": "Atlantic/Cape_Verde",
   "civil_place": "Mindelo",
   "civil_country": "Cape Verde",
-  "sunrise_utc": "2026-12-06T07:47",
-  "sunset_utc": "2026-12-06T18:21",
+  "sunrise_utc": "2026-12-06T07:48",
+  "sunset_utc": "2026-12-06T18:25",
   "daylight_hours": 10.6
  },
  "stats": {
-  "points": 1019,
-  "distance_nm": 4540.7,
+  "points": 1021,
+  "distance_nm": 4595.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
