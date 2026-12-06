@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-06T16:29:37Z",
+ "updated_utc": "2026-12-06T17:02:36Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 24.888333333333332,
-  "lon": -19.44,
-  "sog_kn": 7.5,
-  "cog_deg": 217,
+  "lat": 24.825115,
+  "lon": -19.496393333333334,
+  "sog_kn": 7.8,
+  "cog_deg": 219,
   "heading_deg": null,
-  "seen_utc": "2026-12-06T15:46:29Z",
+  "seen_utc": "2026-12-06T16:23:49Z",
   "source": "foundation",
   "sog_derived": true,
   "nav_status": 8,
@@ -42,30 +42,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-06T16:29:15Z",
+  "fetched_utc": "2026-12-06T16:59:03Z",
   "sea": {
    "wave_height_m": 2.28,
-   "wave_direction_deg": 24,
+   "wave_direction_deg": 23,
    "wave_period_s": 9.45,
    "swell_height_m": 1.48,
    "swell_period_s": 11.65,
-   "wind_wave_height_m": 1.42,
-   "sea_temp_c": 23.4,
-   "time_utc": "2026-12-06T16:15"
+   "wind_wave_height_m": 1.44,
+   "sea_temp_c": 23.2,
+   "time_utc": "2026-12-06T16:45"
   },
   "air": {
-   "temp_c": 21.8,
-   "feels_c": 16.6,
-   "wind_ms": 10.47,
-   "gust_ms": 14.7,
+   "temp_c": 21.2,
+   "feels_c": 17.1,
+   "wind_ms": 9.51,
+   "gust_ms": 12.5,
    "wind_direction_deg": 73,
-   "pressure_hpa": 1020.2,
-   "cloud_pct": 100,
+   "pressure_hpa": 1020.0,
+   "cloud_pct": 51,
    "precip_mm": 0.0,
-   "weather_code": 0,
-   "time_utc": "2026-12-06T16:15",
+   "weather_code": 2,
+   "time_utc": "2026-12-06T16:45",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-06T16:29:15Z"
+   "fetched_utc": "2026-12-06T16:59:03Z"
   }
  },
  "approach": {
@@ -82,11 +82,11 @@
   "civil_country": "Cape Verde",
   "sunrise_utc": "2026-12-06T07:49",
   "sunset_utc": "2026-12-06T18:28",
-  "daylight_hours": 10.6
+  "daylight_hours": 10.7
  },
  "stats": {
-  "points": 1026,
-  "distance_nm": 4641.0,
+  "points": 1027,
+  "distance_nm": 4645.9,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
