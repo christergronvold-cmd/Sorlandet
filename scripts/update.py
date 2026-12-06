@@ -700,6 +700,11 @@ VF_SEA_H = float(os.environ.get("VF_SEA_H", "4"))
 # steers itself: a leg where the free sources kept arriving spends less, and the spacing
 # closes up; a leg that cost more opens it out.
 VF_SEA_MIN_H = float(os.environ.get("VF_SEA_MIN_H", "2"))
+# After an empty answer, ask again every round. VesselFinder charges per position
+# returned, so an empty answer costs nothing ("a request that returns nothing costs no
+# credits", their realtime-ais-data page) - and the interval keeps out what we already
+# have, so the first answer that is not empty is a position nobody had.
+VF_EMPTY_RETRY_MIN = float(os.environ.get("VF_EMPTY_RETRY_MIN", "20"))
 VF_SEA_MAX_H = float(os.environ.get("VF_SEA_MAX_H", "6"))
 VF_RESERVE = float(os.environ.get("VF_RESERVE", "300"))      # never planned to be spent
 # ...and what happens when the money is short. VF_SEA_MAX_H used to be a hard ceiling, which
@@ -1186,12 +1191,12 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
     # 6 December: asked at 07:36, VesselFinder had nothing newer than three hours - shore
     # or satellite - and the gate then sat out another full budget spacing while the page
     # said "last seen 5 hours ago". An empty answer is a gap in THEIR coverage, usually
-    # short, not a position bought. So after one, ask again within the hour: what it
-    # costs comes out of the balance, and the spacing is worked out from the balance.
+    # short, not a position bought - and it cost nothing. So after one, ask again every
+    # round until she is heard.
     fresh_enough_min = wait_min              # what a fix may be aged before satellite pays
     if (at_sea and receipt.get("nothing_new_utc")
             and receipt["nothing_new_utc"] >= (receipt.get("asked_utc") or "")):
-        wait_min = min(wait_min, VF_WATCH_MIN)
+        wait_min = min(wait_min, VF_EMPTY_RETRY_MIN)
         state += ", and the last answer had nothing new"
     if balance is not None and balance <= VF_RESERVE and wait_min < VF_SEA_POOR_H * 60:
         wait_min = VF_SEA_POOR_H * 60

@@ -122,7 +122,7 @@ urls, _ = run(1200, 11)
 iv = parse_qs(urlparse(urls[0]).query).get("interval") if urls else None
 check("with a long spacing the interval stays at the 240 ceiling", iv, ["240"])
 # 6 December: the last ask came back empty - VesselFinder had heard nothing newer either.
-# Ask again within the hour, not after the whole 3.1 h spacing.
+# It cost nothing, so ask again next round, not after the whole 3.1 h spacing.
 def run_after_empty(heard_h_ago, asked_h_ago):
     keep = U.read_json
     asked = U.iso(NOW - timedelta(hours=asked_h_ago))
@@ -135,12 +135,12 @@ def run_after_empty(heard_h_ago, asked_h_ago):
         U.read_json = keep
 
 
-urls, log = run_after_empty(5, 1.1)
-check("an empty answer 66 min ago, heard 5 h ago: ask again", len(urls) > 0, True)
+urls, log = run_after_empty(5, 0.5)
+check("an empty answer 30 min ago (one round), heard 5 h ago: ask again", len(urls) > 0, True)
 iv = parse_qs(urlparse(urls[0]).query).get("interval") if urls else None
 check("after an empty answer the interval still reaches back to the last fix", iv, ["240"])
-urls, _ = run_after_empty(5, 0.5)
-check("an empty answer 30 min ago: not yet", len(urls), 0)
+urls, _ = run_after_empty(5, 0.2)
+check("an empty answer 12 min ago, same round: not yet", len(urls), 0)
 
 # 600 credits: nothing to spare after the port days and the reserve - once a day.
 urls, _ = run(600, 20)
