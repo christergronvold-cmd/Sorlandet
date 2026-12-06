@@ -122,7 +122,7 @@ urls, _ = run(1200, 11)
 iv = parse_qs(urlparse(urls[0]).query).get("interval") if urls else None
 check("with a long spacing the interval stays at the 240 ceiling", iv, ["240"])
 # 6 December: the last ask came back empty - VesselFinder had heard nothing newer either.
-# It cost nothing, so ask again next round, not after the whole 3.1 h spacing.
+# It cost nothing, so ask again within minutes, not after the whole 3.1 h spacing.
 def run_after_empty(heard_h_ago, asked_h_ago):
     keep = U.read_json
     asked = U.iso(NOW - timedelta(hours=asked_h_ago))
@@ -136,11 +136,35 @@ def run_after_empty(heard_h_ago, asked_h_ago):
 
 
 urls, log = run_after_empty(5, 0.5)
-check("an empty answer 30 min ago (one round), heard 5 h ago: ask again", len(urls) > 0, True)
+check("an empty answer 30 min ago, heard 5 h ago: ask again", len(urls) > 0, True)
 iv = parse_qs(urlparse(urls[0]).query).get("interval") if urls else None
 check("after an empty answer the interval still reaches back to the last fix", iv, ["240"])
-urls, _ = run_after_empty(5, 0.2)
-check("an empty answer 12 min ago, same round: not yet", len(urls), 0)
+urls, _ = run_after_empty(5, 0.05)
+check("an empty answer 3 min ago: not yet", len(urls), 0)
+urls, _ = run_after_empty(5, 0.1)
+check("an empty answer 6 min ago: ask again - it was free", len(urls) > 0, True)
+
+# ...and the round gives it the chance: a poll while it listens, which stops at the first
+# position and does nothing at all while the last answer was not empty.
+import threading  # noqa: E402
+keep = (U.fetch_from_vesselfinder, U.read_json, U.VF_EMPTY_RETRY_MIN)
+calls = []
+answers = [[], [], [{"seen_utc": "2026-12-10T11:58:00Z", "lat": 1, "lon": 2}]]
+state = {"asked_utc": "2026-12-10T11:00:00Z", "nothing_new_utc": "2026-12-10T11:00:00Z"}
+U.read_json = lambda path, default=None: dict(state) if path == U.VF_STATE else keep[1](path, default)
+U.fetch_from_vesselfinder = lambda have, pp, tp: (calls.append(1), answers.pop(0))[1]
+U.VF_EMPTY_RETRY_MIN = 0.001
+pot = {}
+try:
+    U.poll_vesselfinder_while_empty(5, pot, threading.Lock(), [], [], threading.Event())
+    check("polls until the first position, then stops", len(calls), 3)
+    check("the position found goes into the round", list(pot), ["2026-12-10T11:58:00Z"])
+    calls.clear()
+    state = {"asked_utc": "2026-12-10T11:00:00Z", "nothing_new_utc": "2026-12-10T10:00:00Z"}
+    U.poll_vesselfinder_while_empty(5, {}, threading.Lock(), [], [], threading.Event())
+    check("the last answer had a position: no polling, normal spacing", len(calls), 0)
+finally:
+    U.fetch_from_vesselfinder, U.read_json, U.VF_EMPTY_RETRY_MIN = keep
 
 # 600 credits: nothing to spare after the port days and the reserve - once a day.
 urls, _ = run(600, 20)

@@ -704,7 +704,7 @@ VF_SEA_MIN_H = float(os.environ.get("VF_SEA_MIN_H", "2"))
 # returned, so an empty answer costs nothing ("a request that returns nothing costs no
 # credits", their realtime-ais-data page) - and the interval keeps out what we already
 # have, so the first answer that is not empty is a position nobody had.
-VF_EMPTY_RETRY_MIN = float(os.environ.get("VF_EMPTY_RETRY_MIN", "20"))
+VF_EMPTY_RETRY_MIN = float(os.environ.get("VF_EMPTY_RETRY_MIN", "5"))
 VF_SEA_MAX_H = float(os.environ.get("VF_SEA_MAX_H", "6"))
 VF_RESERVE = float(os.environ.get("VF_RESERVE", "300"))      # never planned to be spent
 # ...and what happens when the money is short. VF_SEA_MAX_H used to be a hard ceiling, which
@@ -1077,6 +1077,40 @@ def vf_sea_spacing_h(receipt: dict, plan_ports: list) -> tuple[float, str]:
     hours = min(VF_SEA_POOR_H, max(VF_SEA_MIN_H, 24 / per_day))
     return hours, (f"{credits:.0f} credits for {sea:.0f} sea days and {port:.0f} port days"
                    f" left - every {hours:.1f} h at sea")
+
+
+def poll_vesselfinder_while_empty(seconds: float, pot: dict, lock, plan_ports: list,
+                                  track_points: list, stop) -> None:
+    """While the round listens, keep asking VesselFinder - but only while it has nothing.
+
+    6 December 2026: "så lenge vi ikke får en ny posisjon, kan vi spørre mye oftere. Får
+    vi posisjon går vi inn i normale intervaller." An empty answer costs nothing, so the
+    gate in fetch_from_vesselfinder lets one through every VF_EMPTY_RETRY_MIN after an
+    empty answer, and keeps its normal spacing otherwise. This only gives it the chance
+    to say so every few minutes instead of once a round. The first position found ends
+    it: the receipt then no longer says "nothing new", and the gate goes back to spacing.
+    """
+    end = time.monotonic() + seconds
+    while not stop.wait(VF_EMPTY_RETRY_MIN * 60):
+        if time.monotonic() >= end:
+            return
+        rec = read_json(VF_STATE, {}) or {}
+        if not (rec.get("nothing_new_utc")
+                and rec["nothing_new_utc"] >= (rec.get("asked_utc") or "")):
+            return
+        with lock:
+            have = [pot[t] for t in sorted(pot)]
+        try:
+            got = fetch_from_vesselfinder(have, plan_ports, track_points)
+        except Exception as exc:
+            print(f"  ! VesselFinder poll failed ({type(exc).__name__}: {exc})",
+                  file=sys.stderr)
+            return
+        if got:
+            with lock:
+                for pt in got:
+                    pot.setdefault(pt["seen_utc"], pt)
+            return
 
 
 def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) -> list:
@@ -5900,9 +5934,22 @@ def main() -> int:
         cap_thread.start()
 
         plan_now = read_json(DATA / "ports.json", {}) or {}
+        # ...and, while VesselFinder's last answer was empty, a fourth asking it again
+        # every few minutes - free until it has something.
+        vf_stop = threading.Event()
+        vf_thread = None
+        if VF_KEY:
+            vf_thread = threading.Thread(
+                target=poll_vesselfinder_while_empty,
+                args=(LISTEN_SECONDS, pot, lock, plan_now.get("ports") or [], points, vf_stop),
+                daemon=True)
+            vf_thread.start()
         position, ais_points = fetch_position_from_aisstream(
             api_key, on_position=live_watch(plan_now, points))
         bw_thread.join(timeout=30)
+        vf_stop.set()
+        if vf_thread is not None:
+            vf_thread.join(timeout=60)
 
         with lock:
             for pt in ais_points:
