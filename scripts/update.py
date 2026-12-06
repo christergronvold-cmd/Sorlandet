@@ -990,12 +990,13 @@ def _vf_balance(receipt: dict) -> dict:
         # how the page went quiet for forty-one hours in October.
         if receipt.get("warned_on") != today_iso():
             out["warned_on"] = today_iso()
-            open_issue("The paid position source is running out",
+            notify("The paid position source is running out",
                        (f"@{GH_REPO.split('/')[0]} " if "/" in GH_REPO else "")
                        + f"VesselFinder: {say}.\n\n"
                        "When it runs out the page does not break - it falls back to the "
                        "free sources - but out at sea those can go half a day without a "
-                       "word, and the harbour cameras are told when to open by this.")
+                       "word, and the harbour cameras are told when to open by this.",
+                       f"VesselFinder: {say}.")
     return out
 
 
@@ -1755,6 +1756,19 @@ def open_issue(title: str, body: str) -> bool:
         return False
 
 
+def notify(title: str, body: str, line: str) -> bool:
+    """The app first; a GitHub issue (which GitHub also mails) only if the app was not reached.
+
+    6 December 2026: "Den sender meg melding i appen pluss en mail fra github. Jeg trenger
+    ikke mailen. det holder med app." The issue stays as the fallback, so a dead push
+    subscription still cannot swallow a departure.
+    """
+    if send_push(title, line) > 0:
+        return True
+    print("  * the app was not reached - falling back to a GitHub issue")
+    return open_issue(title, body)
+
+
 def tell_him_she_declared(voyage: dict, plan: dict, track_points: list) -> None:
     """The one departure signal that arrives BEFORE she goes.
 
@@ -1814,8 +1828,7 @@ def tell_him_she_declared(voyage: dict, plan: dict, track_points: list) -> None:
         "",
         "_Opened by the tracking job. Close it; it is a notification, not a task._",
     ])
-    reached = open_issue(title, body)
-    reached = send_push(title, line) > 0 or reached
+    reached = notify(title, body, line)
     if reached:
         state["declared"] = said
         state["declared_utc"] = heard
@@ -1880,7 +1893,7 @@ def test_notice(position: dict | None = None) -> bool:
     way - which is all this does.
     """
     where = position or (read_json(LATEST, {}) or {}).get("position") or {}
-    return open_issue(
+    return notify(
         f"{SHIP_NAME}: test of the move notice",
         "\n".join([
             f"@{GH_REPO.split('/')[0]}" if "/" in GH_REPO else "",
@@ -1897,10 +1910,9 @@ def test_notice(position: dict | None = None) -> bool:
             f"[Open the page]({PAGE_URL})",
             "",
             "_Close it. The next one will mean something._",
-        ])) | bool(send_push(
-            f"{SHIP_NAME}: test",
-            "This is the test. Nothing has happened to the ship - if this reached your"
-            " phone, the real notice will too."))
+        ]),
+        "This is the test. Nothing has happened to the ship - if this reached your"
+        " phone, the real notice will too.")
 
 
 def tell_him_she_moved(position: dict, plan: dict, track_points: list) -> None:
@@ -1922,8 +1934,7 @@ def tell_him_she_moved(position: dict, plan: dict, track_points: list) -> None:
         title, body, line = move_words(pending)
         # Both channels, and the notice counts as delivered if either got through. A
         # second copy of a message is a nuisance; a lost one is the whole point missed.
-        reached = open_issue(title, body)
-        reached = send_push(title, line) > 0 or reached
+        reached = notify(title, body, line)
         if reached:
             told = (before.get("told") or [])[-9:]
             told.append({"t": iso(now_utc()), "kind": pending["kind"],
