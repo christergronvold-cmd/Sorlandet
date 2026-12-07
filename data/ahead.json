@@ -1,108 +1,98 @@
 {
- "generated_utc": "2026-12-07T09:27:08Z",
+ "generated_utc": "2026-12-07T09:59:37Z",
  "to": "Mindelo",
  "country": "Cape Verde",
- "distance_nm": 482.5,
- "direct_nm": 463.9,
+ "distance_nm": 434.2,
+ "direct_nm": 416.7,
  "route_basis": "course",
- "under_engine": null,
+ "under_engine": false,
  "winding": 1.04,
  "tacks": [
-  17,
-  18,
-  19
+  17
  ],
  "speed_kn": 9.1,
- "vmg_kn": 8.74,
+ "vmg_kn": 8.7,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
  "pace_basis": "made good easing to the plan",
  "due_utc": "2026-12-13T12:00:00Z",
- "eta_utc": "2026-12-13T12:27:08Z",
+ "eta_utc": "2026-12-13T12:59:37Z",
  "route": [
   [
-   23.52,
-   -20.767
+   22.9421,
+   -21.3846
   ],
   [
-   23.1675,
-   -21.0884
+   22.5354,
+   -21.6387
   ],
   [
-   22.8157,
-   -21.4084
+   22.1336,
+   -21.889
   ],
   [
-   22.4773,
-   -21.7154
+   21.7438,
+   -22.1312
   ],
   [
-   22.0965,
-   -21.9526
+   21.3628,
+   -22.3673
   ],
   [
-   21.7159,
-   -22.189
+   20.94,
+   -22.532
   ],
   [
-   21.292,
-   -22.3546
+   20.5645,
+   -22.7635
   ],
   [
-   20.9176,
-   -22.5859
+   20.1914,
+   -22.9929
   ],
   [
-   20.5445,
-   -22.8159
+   19.8329,
+   -23.2129
   ],
   [
-   20.1842,
-   -23.0374
+   19.4632,
+   -23.3556
   ],
   [
-   19.8623,
-   -23.235
+   19.1671,
+   -23.5364
   ],
   [
-   19.5137,
-   -23.3695
+   18.8849,
+   -23.7086
   ],
   [
-   19.1547,
-   -23.5078
+   18.5505,
+   -23.837
   ],
   [
-   18.7971,
-   -23.6453
+   18.2113,
+   -23.9669
   ],
   [
-   18.457,
-   -23.7758
+   17.8898,
+   -24.0899
   ],
   [
-   18.1582,
-   -23.8902
+   17.5779,
+   -24.2089
   ],
   [
-   17.8589,
-   -24.0047
+   17.3209,
+   -24.3643
   ],
   [
-   17.7424,
-   -24.3399
+   17.1449,
+   -24.5837
   ],
   [
-   17.448,
-   -24.4523
-  ],
-  [
-   17.3208,
-   -24.6828
-  ],
-  [
-   17.1493,
-   -24.8334
+   17.0373,
+   -24.8922
   ],
   [
    16.9,
@@ -117,147 +107,147 @@
   {
    "hours": 0,
    "time_utc": "2026-12-07T09:00:00Z",
-   "lat": 23.52,
-   "lon": -20.767,
-   "wind_ms": 10.36,
-   "wind_dir": 80,
-   "gust_ms": 13.9,
+   "lat": 22.9421,
+   "lon": -21.3846,
+   "wind_ms": 10.34,
+   "wind_dir": 78,
+   "gust_ms": 13.7,
    "temp_c": 22.4,
-   "weather_code": 3,
+   "weather_code": 1,
    "wave_m": 2.54,
-   "wave_dir": 36,
+   "wave_dir": 35,
    "wave_period_s": 8.65,
    "where": "sea"
   },
   {
    "hours": 6,
    "time_utc": "2026-12-07T15:00:00Z",
-   "lat": 22.8235,
-   "lon": -21.4013,
-   "wind_ms": 10.18,
-   "wind_dir": 72,
-   "gust_ms": 13.6,
+   "lat": 22.1574,
+   "lon": -21.8741,
+   "wind_ms": 9.93,
+   "wind_dir": 73,
+   "gust_ms": 13.2,
    "temp_c": 22.8,
    "weather_code": 0,
    "wave_m": 2.52,
-   "wave_dir": 43,
-   "wave_period_s": 8.2,
+   "wave_dir": 42,
+   "wave_period_s": 8.3,
    "where": "sea"
   },
   {
    "hours": 12,
    "time_utc": "2026-12-07T21:00:00Z",
-   "lat": 22.0815,
-   "lon": -21.9619,
-   "wind_ms": 10.02,
-   "wind_dir": 62,
-   "gust_ms": 13.1,
-   "temp_c": 22.8,
+   "lat": 21.3728,
+   "lon": -22.3611,
+   "wind_ms": 9.84,
+   "wind_dir": 64,
+   "gust_ms": 12.9,
+   "temp_c": 23.0,
    "weather_code": 0,
-   "wave_m": 2.44,
-   "wave_dir": 44,
-   "wave_period_s": 7.8,
+   "wave_m": 2.42,
+   "wave_dir": 41,
+   "wave_period_s": 7.85,
    "where": "sea"
   },
   {
    "hours": 24,
    "time_utc": "2026-12-08T09:00:00Z",
-   "lat": 20.4743,
-   "lon": -22.8591,
-   "wind_ms": 8.63,
-   "wind_dir": 64,
-   "gust_ms": 12.1,
-   "temp_c": 22.6,
-   "weather_code": 0,
-   "wave_m": 2.16,
-   "wave_dir": 40,
-   "wave_period_s": 7.35,
+   "lat": 19.7652,
+   "lon": -23.239,
+   "wind_ms": 8.41,
+   "wind_dir": 59,
+   "gust_ms": 11.5,
+   "temp_c": 22.7,
+   "weather_code": 1,
+   "wave_m": 2.1,
+   "wave_dir": 39,
+   "wave_period_s": 7.45,
    "where": "sea"
   },
   {
    "hours": 36,
    "time_utc": "2026-12-08T21:00:00Z",
-   "lat": 19.2309,
-   "lon": -23.4784,
-   "wind_ms": 8.13,
-   "wind_dir": 50,
-   "gust_ms": 10.9,
-   "temp_c": 23.8,
-   "weather_code": 1,
-   "wave_m": 1.96,
-   "wave_dir": 32,
-   "wave_period_s": 7.75,
+   "lat": 18.5456,
+   "lon": -23.8389,
+   "wind_ms": 7.62,
+   "wind_dir": 49,
+   "gust_ms": 10.1,
+   "temp_c": 24.1,
+   "weather_code": 2,
+   "wave_m": 1.86,
+   "wave_dir": 30,
+   "wave_period_s": 7.8,
    "where": "sea"
   },
   {
    "hours": 48,
    "time_utc": "2026-12-09T09:00:00Z",
-   "lat": 18.4778,
-   "lon": -23.7678,
-   "wind_ms": 7.96,
-   "wind_dir": 46,
-   "gust_ms": 10.7,
-   "temp_c": 23.3,
+   "lat": 17.847,
+   "lon": -24.1062,
+   "wind_ms": 7.43,
+   "wind_dir": 47,
+   "gust_ms": 9.9,
+   "temp_c": 23.8,
    "weather_code": 3,
-   "wave_m": 2.0,
-   "wave_dir": 20,
+   "wave_m": 1.94,
+   "wave_dir": 21,
    "wave_period_s": 8.25,
    "where": "sea"
   },
   {
    "hours": 72,
    "time_utc": "2026-12-10T09:00:00Z",
-   "lat": 17.7903,
-   "lon": -24.2021,
-   "wind_ms": 6.66,
-   "wind_dir": 33,
-   "gust_ms": 8.9,
-   "temp_c": 23.7,
-   "weather_code": 51,
-   "wave_m": 1.88,
+   "lat": 17.2432,
+   "lon": -24.4612,
+   "wind_ms": 6.33,
+   "wind_dir": 29,
+   "gust_ms": 9.0,
+   "temp_c": 24.1,
+   "weather_code": 3,
+   "wave_m": 1.84,
    "wave_dir": 6,
-   "wave_period_s": 9.35,
+   "wave_period_s": 9.45,
    "where": "sea"
   },
   {
    "hours": 96,
    "time_utc": "2026-12-11T09:00:00Z",
-   "lat": 17.4193,
-   "lon": -24.5044,
-   "wind_ms": 4.27,
-   "wind_dir": 29,
-   "gust_ms": 6.2,
-   "temp_c": 24.2,
-   "weather_code": 1,
-   "wave_m": 1.84,
-   "wave_dir": 346,
-   "wave_period_s": 10.9,
+   "lat": 17.0815,
+   "lon": -24.7655,
+   "wind_ms": 4.81,
+   "wind_dir": 17,
+   "gust_ms": 6.6,
+   "temp_c": 24.4,
+   "weather_code": 2,
+   "wave_m": 1.42,
+   "wave_dir": 1,
+   "wave_period_s": 9.65,
    "where": "sea"
   },
   {
    "hours": 120,
    "time_utc": "2026-12-12T09:00:00Z",
-   "lat": 17.1508,
-   "lon": -24.8321,
-   "wind_ms": 3.44,
-   "wind_dir": 77,
-   "gust_ms": 5.0,
-   "temp_c": 24.6,
-   "weather_code": 51,
-   "wave_m": 1.38,
-   "wave_dir": 3,
-   "wave_period_s": 9.5,
+   "lat": 16.9429,
+   "lon": -24.8288,
+   "wind_ms": 4.07,
+   "wind_dir": 65,
+   "gust_ms": 5.5,
+   "temp_c": 24.5,
+   "weather_code": 2,
+   "wave_m": 1.16,
+   "wave_dir": 18,
+   "wave_period_s": 9.05,
    "where": "sea"
   },
   {
    "hours": 144,
    "time_utc": "2026-12-13T09:00:00Z",
-   "lat": 16.8884,
-   "lon": -24.9469,
-   "wind_ms": 3.13,
-   "wind_dir": 56,
-   "gust_ms": 7.5,
-   "temp_c": 22.5,
+   "lat": 16.8864,
+   "lon": -24.9716,
+   "wind_ms": 2.26,
+   "wind_dir": 65,
+   "gust_ms": 5.8,
+   "temp_c": 21.7,
    "weather_code": 55,
    "wave_m": 0.64,
    "wave_dir": 156,
@@ -282,6 +272,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-07T09:27:08Z",
+ "wind_fetched_utc": "2026-12-07T09:59:37Z",
  "wind_held": false
 }
