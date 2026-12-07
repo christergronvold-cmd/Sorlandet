@@ -2,7 +2,7 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-07T17:06:44Z",
+ "updated_utc": "2026-12-07T17:39:13Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
@@ -42,30 +42,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-07T17:03:42Z",
+  "fetched_utc": "2026-12-07T17:36:10Z",
   "sea": {
    "wave_height_m": 2.58,
    "wave_direction_deg": 46,
    "wave_period_s": 8.2,
    "swell_height_m": 1.36,
-   "swell_period_s": 6.65,
-   "wind_wave_height_m": 1.52,
+   "swell_period_s": 6.6,
+   "wind_wave_height_m": 1.5,
    "sea_temp_c": 24.7,
-   "time_utc": "2026-12-07T17:00"
+   "time_utc": "2026-12-07T17:30"
   },
   "air": {
    "temp_c": 23.1,
-   "feels_c": 19.1,
-   "wind_ms": 9.91,
-   "gust_ms": 13.0,
+   "feels_c": null,
+   "wind_ms": 10.0,
+   "gust_ms": null,
    "wind_direction_deg": 69,
    "pressure_hpa": 1018.8,
-   "cloud_pct": 0,
+   "cloud_pct": 0.8,
    "precip_mm": 0.0,
    "weather_code": 0,
    "time_utc": "2026-12-07T17:00",
-   "source": "open-meteo",
-   "fetched_utc": "2026-12-07T17:03:42Z"
+   "source": "met.no",
+   "fetched_utc": "2026-12-07T17:36:12Z"
   }
  },
  "approach": {
@@ -76,13 +76,7 @@
    "age_days": 27.8,
    "illumination": 0.03,
    "phase": "new moon"
-  },
-  "civil_timezone": "Atlantic/Cape_Verde",
-  "civil_place": "Mindelo",
-  "civil_country": "Cape Verde",
-  "sunrise_utc": "2026-12-07T07:55",
-  "sunset_utc": "2026-12-07T18:44",
-  "daylight_hours": 10.8
+  }
  },
  "stats": {
   "points": 1043,
