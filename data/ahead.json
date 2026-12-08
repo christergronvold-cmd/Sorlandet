@@ -1,76 +1,78 @@
 {
- "generated_utc": "2026-12-08T05:07:24Z",
+ "generated_utc": "2026-12-08T05:39:57Z",
  "to": "Mindelo",
  "country": "Cape Verde",
- "distance_nm": 316.8,
+ "distance_nm": 320.0,
  "direct_nm": 298.0,
  "route_basis": "course",
  "under_engine": null,
- "winding": 1.06,
- "tacks": [],
- "speed_kn": 8.4,
+ "winding": 1.07,
+ "tacks": [
+  13
+ ],
+ "speed_kn": 8.5,
  "vmg_kn": 7.91,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
  "pace_basis": "made good easing to the plan",
  "due_utc": "2026-12-13T12:00:00Z",
- "eta_utc": "2026-12-10T07:07:24Z",
+ "eta_utc": "2026-12-10T07:39:57Z",
  "route": [
   [
    21.492,
    -23.0361
   ],
   [
-   21.1085,
-   -23.2733
+   21.0643,
+   -23.2029
   ],
   [
-   20.7291,
-   -23.5074
+   20.6473,
+   -23.365
   ],
   [
-   20.3712,
-   -23.7278
+   20.2153,
+   -23.4462
   ],
   [
-   20.0265,
-   -23.9395
+   19.8009,
+   -23.5239
   ],
   [
-   19.6506,
-   -24.0847
+   19.4053,
+   -23.5978
   ],
   [
-   19.2586,
-   -24.158
+   19.0397,
+   -23.7385
   ],
   [
-   18.8962,
-   -24.2974
+   18.6745,
+   -23.8788
   ],
   [
-   18.532,
-   -24.4371
+   18.2859,
+   -23.951
   ],
   [
-   18.2393,
-   -24.615
+   17.9424,
+   -24.0824
   ],
   [
-   17.9031,
-   -24.7436
+   17.5773,
+   -24.1499
   ],
   [
-   17.5726,
-   -24.8698
+   17.2564,
+   -24.2722
   ],
   [
-   17.324,
-   -25.0201
+   16.9755,
+   -24.3791
   ],
   [
-   17.0868,
-   -24.812
+   16.9752,
+   -24.7362
   ],
   [
    16.9,
@@ -100,57 +102,57 @@
   {
    "hours": 6,
    "time_utc": "2026-12-08T11:00:00Z",
-   "lat": 20.7643,
-   "lon": -23.4857,
-   "wind_ms": 9.14,
+   "lat": 20.6946,
+   "lon": -23.3466,
+   "wind_ms": 9.1,
    "wind_dir": 60,
-   "gust_ms": 12.0,
+   "gust_ms": 11.9,
    "temp_c": 23.2,
    "weather_code": 0,
-   "wave_m": 2.26,
-   "wave_dir": 48,
+   "wave_m": 2.24,
+   "wave_dir": 47,
    "wave_period_s": 7.35,
    "where": "sea"
   },
   {
    "hours": 12,
    "time_utc": "2026-12-08T17:00:00Z",
-   "lat": 20.0366,
-   "lon": -23.9333,
-   "wind_ms": 8.18,
-   "wind_dir": 60,
-   "gust_ms": 10.8,
+   "lat": 19.8612,
+   "lon": -23.5126,
+   "wind_ms": 8.17,
+   "wind_dir": 57,
+   "gust_ms": 10.6,
    "temp_c": 23.7,
    "weather_code": 0,
    "wave_m": 2.06,
-   "wave_dir": 42,
-   "wave_period_s": 7.5,
+   "wave_dir": 40,
+   "wave_period_s": 7.45,
    "where": "sea"
   },
   {
    "hours": 24,
    "time_utc": "2026-12-09T05:00:00Z",
-   "lat": 18.4478,
-   "lon": -24.4883,
-   "wind_ms": 7.64,
-   "wind_dir": 51,
-   "gust_ms": 10.3,
-   "temp_c": 23.8,
+   "lat": 18.2278,
+   "lon": -23.9732,
+   "wind_ms": 7.62,
+   "wind_dir": 48,
+   "gust_ms": 10.2,
+   "temp_c": 23.9,
    "weather_code": 3,
-   "wave_m": 1.94,
-   "wave_dir": 26,
-   "wave_period_s": 8.3,
+   "wave_m": 1.92,
+   "wave_dir": 25,
+   "wave_period_s": 8.25,
    "where": "sea"
   },
   {
    "hours": 36,
    "time_utc": "2026-12-09T17:00:00Z",
-   "lat": 17.3312,
-   "lon": -25.0158,
-   "wind_ms": 6.01,
-   "wind_dir": 56,
-   "gust_ms": 8.0,
-   "temp_c": 24.9,
+   "lat": 17.0446,
+   "lon": -24.3528,
+   "wind_ms": 6.47,
+   "wind_dir": 39,
+   "gust_ms": 9.0,
+   "temp_c": 24.4,
    "weather_code": 3,
    "wave_m": 1.82,
    "wave_dir": 16,
@@ -160,8 +162,8 @@
   {
    "hours": 48,
    "time_utc": "2026-12-10T05:00:00Z",
-   "lat": 16.8892,
-   "lon": -24.9363,
+   "lat": 16.8893,
+   "lon": -24.9356,
    "wind_ms": 6.28,
    "wind_dir": 22,
    "gust_ms": 8.6,
@@ -254,6 +256,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-08T05:07:24Z",
+ "wind_fetched_utc": "2026-12-08T05:39:57Z",
  "wind_held": false
 }
