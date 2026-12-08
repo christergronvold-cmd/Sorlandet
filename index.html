@@ -1325,7 +1325,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "024f2fb53d";
+const BUILD = "ed8b63ced8";
 
 async function checkForNewBuild() {
   try {
@@ -3047,6 +3047,14 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
       seen_utc: lastPt.t,
       source: p.source || "track",
     };
+  }
+  // Same fix in both, but only the track has its speed (8 Dec 2026: the paid copy's 7.3 kn
+  // reached the track, the free copy without one became the position, and the page read
+  // "- kn"). Take the speed and course from the track point for that same moment.
+  else if (lastPt && p.seen_utc && p.sog_kn == null && lastPt.sog != null
+           && new Date(lastPt.t).getTime() === new Date(p.seen_utc).getTime()) {
+    p = { ...p, sog_kn: lastPt.sog, sog_derived: !!lastPt.d,
+          cog_deg: p.cog_deg ?? lastPt.cog ?? null };
   }
   const pts = (track.points || []).map(q => [q.lat, q.lon]);
   const ports = plan.ports || [];
