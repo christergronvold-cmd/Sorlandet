@@ -1079,6 +1079,24 @@ def vf_sea_spacing_h(receipt: dict, plan_ports: list) -> tuple[float, str]:
                    f" left - every {hours:.1f} h at sea")
 
 
+def merge_paid_fields(held: dict, pt: dict) -> dict:
+    """The paid copy of a message the free feed also has: hand over what only it carries.
+
+    8 December 2026: the 08:39 satellite fix came from both, the foundation's copy kept its
+    place - with no speed, because the fix before it was seven hours back and too far to
+    work one out from - and the 7.3 knots VesselFinder reported was dropped. The page
+    showed "- kn". A speed she reported beats none, and beats one worked out by geometry.
+    """
+    for field in ("nav_status", "destination", "draught_m", "heading_deg", "ais_src"):
+        if held.get(field) is None and pt.get(field) is not None:
+            held[field] = pt[field]
+    if pt.get("sog_kn") is not None and (held.get("sog_kn") is None or held.get("sog_derived")):
+        held["sog_kn"] = pt["sog_kn"]
+        held["cog_deg"] = pt.get("cog_deg") if pt.get("cog_deg") is not None else held.get("cog_deg")
+        held.pop("sog_derived", None)
+    return held
+
+
 def poll_vesselfinder_while_empty(seconds: float, pot: dict, lock, plan_ports: list,
                                   track_points: list, stop) -> None:
     """While the round listens, keep asking VesselFinder - but only while it has nothing.
@@ -6025,10 +6043,7 @@ def main() -> int:
                 # how "at anchor" - the one field we had actually spent a credit on, and
                 # the one the page needed to stop calling her alongside - never reached
                 # the page at all.
-                for field in ("nav_status", "destination", "draught_m", "heading_deg",
-                              "ais_src"):
-                    if held.get(field) is None and pt.get(field) is not None:
-                        held[field] = pt[field]
+                merge_paid_fields(held, pt)
         merged = [pot[t] for t in sorted(pot)]
 
         if not merged:
