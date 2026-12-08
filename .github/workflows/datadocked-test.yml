@@ -1,0 +1,31 @@
+# One look at Data Docked, by hand: is their satellite position fresher than VesselFinder's?
+# 8 December 2026. Each run costs one credit (my-credits is free). Prints the raw answer
+# so the shape can be read before anything is built on it. Writes nothing to the repo.
+name: Data Docked test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask Data Docked, and compare
+        env:
+          DD_KEY: ${{ secrets.DATA_DOCKED_API_KEY }}
+        run: |
+          if [ -z "$DD_KEY" ]; then echo "::error::DATA_DOCKED_API_KEY is empty"; exit 1; fi
+          base=https://datadocked.com/api/vessels_operations
+          echo "== credits before"
+          curl -sS -m 30 -H "x-api-key: $DD_KEY" "$base/my-credits"; echo
+          echo "== location"
+          curl -sS -m 30 -w '\nHTTP %{http_code}\n' -H "x-api-key: $DD_KEY" \
+            "$base/get-vessel-location?imo_or_mmsi=257165000"
+          echo "== credits after"
+          curl -sS -m 30 -H "x-api-key: $DD_KEY" "$base/my-credits"; echo
+          echo "== what we have (latest.json / vesselfinder.json)"
+          python3 -c "import json;p=json.load(open('data/latest.json'))['position'];print('page:',p.get('seen_utc'),p.get('source'),p.get('lat'),p.get('lon'))"
+          python3 -c "import json;v=json.load(open('data/vesselfinder.json'));print('VF:',v.get('fix_utc'),v.get('ais_src'),v.get('lat'),v.get('lon'))"
+          date -u
