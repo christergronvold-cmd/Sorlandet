@@ -704,6 +704,16 @@ function alongLeg(legPts, pos) {
   return { covered: bestAt, legLength: walked, offRoute: bestD };
 }
 
+// What is left of a leg: the rest of the planned line from the point abeam of her - but
+// never less than the straight line to the port. Projecting her onto the plan measures from
+// that point on the line, not from where she is: on 9 December she was well off the planned
+// track to Mindelo, and "To go" read 78 nm with the port 105 nm away as the crow flies. No
+// track can be shorter than the straight line, so that is the floor.
+function legToRun(legPts, pos) {
+  const along = alongLeg(legPts, pos);
+  return Math.max(0, along.legLength - along.covered, nm(pos, legPts[legPts.length - 1]));
+}
+
 function dailyDistance(points) {
   const byDay = new Map();
   for (let i = 1; i < points.length; i++) {
@@ -1327,7 +1337,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "9a1d71a8af";
+const BUILD = "488f22a46d";
 
 async function checkForNewBuild() {
   try {
@@ -3405,9 +3415,8 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
         // 440 nm to Lerwick when the whole leg is 338 and she was 126 along it - 239 nm of
         // pure doubling back. It is the identical mistake the progress bar had, fixed there
         // and left here, and the two numbers sat on the same screen disagreeing.
-        const along = alongLeg([[legStart.lat, legStart.lon], ...(nextPort.waypoints || []),
+        const toRun = legToRun([[legStart.lat, legStart.lon], ...(nextPort.waypoints || []),
                                 [nextPort.lat, nextPort.lon]], [p.lat, p.lon]);
-        const toRun = Math.max(0, along.legLength - along.covered);
         // The strip at the top shows this same figure. One computation, so the headline and
         // the row underneath can never drift apart - which is the fault that has bitten this
         // page twice already.
