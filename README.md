@@ -34,8 +34,17 @@ vendor/leaflet/               the map library, kept local so the page is self-co
 
 ### 1. Get a free AIS key
 
-Go to [aisstream.io](https://aisstream.io), sign in with GitHub, and create an API key
-under *Account*. Free, no card required.
+**aisstream.io shuts down on 31 December 2026** (their own answer in
+[aisstream/issues#387](https://github.com/aisstream/issues/issues/387)) and no longer
+hands out keys. Use [Open Waters AIS](https://openwaters.io/ais/) instead: get a free
+personal token at <https://openwaters.io/ais/token/> and store it as the repository
+secret `OPENWATERS_API_KEY`. The token is tied to the browser that made it, so keep a copy.
+
+Open Waters speaks aisstream's protocol, so it is the same listener at another address
+(`ais_streams` in `update.py`). With both keys set, aisstream is the main stream and Open
+Waters listens alongside it in a thread of its own, into the same pot. From 1 January 2027
+aisstream is skipped and Open Waters is the only one. The ships around her come from the
+main stream.
 
 ### 2. Create the repository
 
@@ -87,7 +96,7 @@ read the log in peace. Open the step *Fetch position and weather*:
 | `-> position 58.7…, 5.2…` | working, and the ship was within range of a receiver |
 | `-> no AIS message in this window` | working, but no receiver heard her. Normal at sea |
 | `* no AISSTREAM_API_KEY` | the secret is missing or misspelled |
-| `! aisstream returned an error` | the key was rejected — check for stray spaces |
+| `! aisstream returned an error` / `! Open Waters returned an error` | the key was rejected — check for stray spaces |
 
 From then on it runs by itself every 20 minutes, and the track grows a little each day.
 
@@ -1031,7 +1040,8 @@ harmless and can be deleted.
 |---|---|---|
 | Position (about every 7 min, last ~2.5 days) | the ship's own page, `raptor.warrisk.tech/position/5334561` | none |
 | Position, speed, course (Norwegian waters) | [BarentsWatch](https://developer.barentswatch.no/docs/category/ais/) Live AIS | free client |
-| Position, speed, course (worldwide) | [aisstream.io](https://aisstream.io) (WebSocket) | free key |
+| Position, speed, course (worldwide) | [aisstream.io](https://aisstream.io) (WebSocket), until 31 Dec 2026 | free key |
+| Position, speed, course (worldwide) | [Open Waters AIS](https://openwaters.io/ais/) (aisstream-compatible WebSocket) | free personal token |
 | Waves, swell, sea temperature | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) | none |
 | Wind, temperature, pressure, forecast | [Open-Meteo Forecast](https://open-meteo.com) | none |
 | Wind grid for the map | [Open-Meteo Forecast](https://open-meteo.com), multi-location | none |

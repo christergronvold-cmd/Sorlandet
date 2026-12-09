@@ -6,7 +6,8 @@ writes data/latest.json + data/track.json, which the web page reads.
 
 Run by .github/workflows/update.yml every 20 minutes, or manually:
 
-    export AISSTREAM_API_KEY=...      # free key from https://aisstream.io
+    export AISSTREAM_API_KEY=...      # free key from https://aisstream.io (closes 31 Dec 2026)
+    export OPENWATERS_API_KEY=...     # free key from https://openwaters.io/ais/token/
     python3 scripts/update.py
 
 Without a key the script runs in sample mode and writes made-up data, so you can
@@ -284,8 +285,34 @@ def fetch_from_foundation() -> list[dict]:
 
 # -------------------------------------------------------------- AIS position
 
+# aisstream.io shuts down for good on 31 December 2026 - their own answer in GitHub issue
+# aisstream/issues#387 on 3 December. Open Waters AIS copied its wire format on purpose:
+# the same subscribe message and the same JSON at another address. So it is the same
+# listener pointed somewhere else. While aisstream still runs, Open Waters listens
+# alongside it if there is a key, so we know it works before we depend on it. From the
+# first of January it is the only one.
+AISSTREAM_URL = "wss://stream.aisstream.io/v0/stream"
+OPENWATERS_URL = "wss://ais.openwaters.io/v0/stream"
+AISSTREAM_ENDS = datetime(2027, 1, 1, tzinfo=timezone.utc)
 
-def ais_open(connect, tries: int = 3, wait_s: float = 10.0):
+
+def ais_streams(now: datetime | None = None) -> list[dict]:
+    """The AIS streams to listen to now, the main one first. Empty: no key at all."""
+    now = now or now_utc()
+    out = []
+    ais_key = os.environ.get("AISSTREAM_API_KEY", "").strip()
+    ow_key = os.environ.get("OPENWATERS_API_KEY", "").strip()
+    if ais_key and now < AISSTREAM_ENDS:
+        out.append({"name": "aisstream", "url": AISSTREAM_URL, "key": ais_key,
+                    "source": "aisstream.io"})
+    if ow_key:
+        out.append({"name": "Open Waters", "url": OPENWATERS_URL, "key": ow_key,
+                    "source": "openwaters.io"})
+    return out
+
+
+def ais_open(connect, tries: int = 3, wait_s: float = 10.0, url: str = AISSTREAM_URL,
+             name: str = "aisstream"):
     """Open the aisstream socket, and try again when the handshake is refused.
 
     On 4 and 5 December roughly every other connection failed with "timed out while
@@ -302,30 +329,36 @@ def ais_open(connect, tries: int = 3, wait_s: float = 10.0):
     last = None
     for i in range(max(1, tries)):
         try:
-            return connect("wss://stream.aisstream.io/v0/stream",
-                           open_timeout=30, ping_interval=20, ping_timeout=20)
+            # Open Waters asks every client to name itself; aisstream does not mind.
+            return connect(url, open_timeout=30, ping_interval=20, ping_timeout=20,
+                           user_agent_header=USER_AGENT)
         except Exception as exc:                                    # noqa: BLE001
             said = str(exc).lower()
             if not ("handshake" in said or "503" in said or "timed out" in said):
                 raise
             last = exc
             if i + 1 < tries:
-                print(f"  ! aisstream refused the connection ({exc}) - trying again in"
+                print(f"  ! {name} refused the connection ({exc}) - trying again in"
                       f" {wait_s * 2 ** i:.0f} s", file=sys.stderr)
                 time.sleep(wait_s * 2 ** i)
     raise last
 
 
-def fetch_position_from_aisstream(api_key: str,
-                                  on_position=None) -> tuple[dict | None, list[dict]]:
+def fetch_position_from_aisstream(api_key: str, on_position=None,
+                                  stream: dict | None = None) -> tuple[dict | None, list[dict]]:
     """Listens on aisstream and collects EVERY position for our MMSI in the window.
 
     The ship transmits every few minutes in coastal waters. Sampling for a couple of
     minutes per run threw almost all of that away, so the window is now long and we
     keep the lot: the newest becomes the current position, the rest fill the track.
 
+    `stream` is one of ais_streams(); left out, it is aisstream with `api_key`.
+
     Returns (newest position, all positions collected).
     """
+    stream = stream or {"name": "aisstream", "url": AISSTREAM_URL, "key": api_key,
+                        "source": "aisstream.io"}
+    api_key, name = stream["key"], stream["name"]
     try:
         from websockets.sync.client import connect
     except ImportError:
@@ -343,12 +376,12 @@ def fetch_position_from_aisstream(api_key: str,
     seen_total = seen_ours = 0
     deadline = now_utc() + timedelta(seconds=LISTEN_SECONDS)
 
-    print(f"* listening on aisstream for up to {LISTEN_SECONDS}s ({LISTEN_SECONDS / 60:.0f} min) "
+    print(f"* listening on {name} for up to {LISTEN_SECONDS}s ({LISTEN_SECONDS / 60:.0f} min) "
           f"for MMSI {MMSI} ...")
     try:
-        with ais_open(connect) as ws:
+        with ais_open(connect, url=stream["url"], name=name) as ws:
             ws.send(json.dumps(subscribe))
-            print("  connected and subscribed")
+            print(f"  {name}: connected and subscribed")
             while now_utc() < deadline:
                 remaining = (deadline - now_utc()).total_seconds()
                 if remaining <= 0:
@@ -363,7 +396,7 @@ def fetch_position_from_aisstream(api_key: str,
                     continue
 
                 if isinstance(msg, dict) and msg.get("error"):
-                    print(f"! aisstream returned an error: {msg['error']}", file=sys.stderr)
+                    print(f"! {name} returned an error: {msg['error']}", file=sys.stderr)
                     break
 
                 seen_total += 1
@@ -406,7 +439,7 @@ def fetch_position_from_aisstream(api_key: str,
                     "heading_deg": None if body.get("TrueHeading") in (511, None) else body.get("TrueHeading"),
                     "nav_status": body.get("NavigationalStatus"),
                     "seen_utc": seen,
-                    "source": "aisstream.io",
+                    "source": stream["source"],
                 }
                 # Offered to the notice while the round is still running. This listener
                 # holds the connection open for twenty-nine minutes and the rest of the
@@ -420,9 +453,9 @@ def fetch_position_from_aisstream(api_key: str,
                         print(f"  ! live notice check: {type(exc).__name__}: {exc}",
                               file=sys.stderr)
     except Exception as exc:                  # network, TLS, dropped connection ...
-        print(f"! error talking to aisstream: {exc}", file=sys.stderr)
+        print(f"! error talking to {name}: {exc}", file=sys.stderr)
 
-    print(f"  messages seen: {seen_total} total, {seen_ours} for MMSI {MMSI}, "
+    print(f"  {name}: messages seen: {seen_total} total, {seen_ours} for MMSI {MMSI}, "
           f"{len(collected)} distinct positions")
     if not collected:
         if seen_total == 0:
@@ -435,8 +468,16 @@ def fetch_position_from_aisstream(api_key: str,
     ordered = [collected[t] for t in sorted(collected)]
     newest = ordered[-1]
     newest.update({k: v for k, v in static.items() if v})
-    print(f"  -> newest position {newest['lat']}, {newest['lon']} at {newest['seen_utc']}")
+    print(f"  -> {name}: newest position {newest['lat']}, {newest['lon']} at {newest['seen_utc']}")
     return newest, ordered
+
+
+def collect_from_ais_stream(stream: dict, into: dict, lock) -> None:
+    """A second AIS stream in a background thread, into the same pot as the rest."""
+    _, pts = fetch_position_from_aisstream(stream["key"], stream=stream)
+    with lock:
+        for pt in pts:
+            into.setdefault(pt["seen_utc"], pt)
 
 
 # ------------------------------------------------- BarentsWatch live AIS (Norway)
@@ -5578,7 +5619,8 @@ def nearby_box(lat: float, lon: float, nm: float) -> list:
 
 def fetch_nearby_ships(api_key: str, lat: float, lon: float,
                        seconds: float | None = None, connect=None,
-                       heard_about: dict | None = None) -> list | None:
+                       heard_about: dict | None = None,
+                       url: str = AISSTREAM_URL, name: str = "aisstream") -> list | None:
     """Ships aisstream hears within NEARBY_NM of (lat, lon), nearest first, not her.
 
     None if it could not listen at all - the caller then keeps the previous file.
@@ -5603,7 +5645,7 @@ def fetch_nearby_ships(api_key: str, lat: float, lon: float,
     heard = 0
     deadline = now_utc() + timedelta(seconds=seconds)
     try:
-        with ais_open(connect) as ws:
+        with ais_open(connect, url=url, name=name) as ws:
             ws.send(json.dumps(subscribe))
             while True:
                 left = (deadline - now_utc()).total_seconds()
@@ -5622,7 +5664,7 @@ def fetch_nearby_ships(api_key: str, lat: float, lon: float,
                 if msg.get("error"):
                     # A refused key or a bad subscription: an answer, but not a list of
                     # ships. Return None so the previous file stands.
-                    print(f"  ! nearby ships: aisstream said {msg['error']}", file=sys.stderr)
+                    print(f"  ! nearby ships: {name} said {msg['error']}", file=sys.stderr)
                     return None
                 heard += 1
                 meta = msg.get("MetaData") or {}
@@ -5665,7 +5707,7 @@ def fetch_nearby_ships(api_key: str, lat: float, lon: float,
                                "sog": clean_sog(body.get("Sog")),
                                "heading": None if hdg in (None, 511) else hdg, "t": t}
     except Exception as exc:
-        print(f"  ! nearby ships: could not listen to aisstream ({exc})", file=sys.stderr)
+        print(f"  ! nearby ships: could not listen to {name} ({exc})", file=sys.stderr)
         return None
 
     if heard_about is not None:
@@ -5777,15 +5819,19 @@ def probe_cameras(probe=_probe_up) -> dict:
 
 def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> None:
     """Write data/nearby_ships.json, or leave it be. Never raises."""
+    streams = ais_streams()
     key = (api_key or os.environ.get("AISSTREAM_KEY") or "").strip()
-    if not key:
-        print("  -> nearby ships: no aisstream key - skipped")
+    stream = streams[0] if streams else {"name": "aisstream", "url": AISSTREAM_URL,
+                                         "key": key, "source": "aisstream.io"}
+    if not stream["key"]:
+        print("  -> nearby ships: no AIS key - skipped")
         return
     try:
         old = read_json(NEARBY, {}) or {}
         known = dict(old.get("known") or {})
         heard: dict = {}
-        ships = fetch_nearby_ships(key, lat, lon, connect=connect, heard_about=heard)
+        ships = fetch_nearby_ships(stream["key"], lat, lon, connect=connect, heard_about=heard,
+                                   url=stream["url"], name=stream["name"])
         if ships is None:
             print("  -> nearby ships: keeping the previous list")
             return
@@ -5844,7 +5890,7 @@ def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> N
         cutoff = iso(now_utc() - timedelta(days=NEARBY_KNOWN_DAYS))
         known = dict(sorted(((m, k) for m, k in known.items() if (k.get("t") or "") >= cutoff),
                             key=lambda mk: mk[1].get("t") or "", reverse=True)[:NEARBY_KNOWN_MAX])
-        write_json(NEARBY, {"generated_utc": stamp, "source": "aisstream.io",
+        write_json(NEARBY, {"generated_utc": stamp, "source": stream["source"],
                             "centre": [round(lat, 4), round(lon, 4)],
                             "radius_nm": NEARBY_NM, "ships": ships, "known": known},
                    compact=False)
@@ -5950,7 +5996,8 @@ def round_listen_seconds(listen: int, approach: dict, budget_s: str = "") -> int
 def main() -> int:
     global LISTEN_SECONDS, APPROACH_ON
     api_key = os.environ.get("AISSTREAM_API_KEY", "").strip()
-    demo = not api_key
+    streams = ais_streams()
+    demo = not streams
 
     track = read_json(TRACK, {"mmsi": MMSI, "ship": SHIP_NAME, "points": []})
     points = track.get("points") or []
@@ -5970,7 +6017,7 @@ def main() -> int:
 
     collected: list[dict] = []
     if demo:
-        print("* no AISSTREAM_API_KEY - running in sample mode")
+        print("* no AISSTREAM_API_KEY or OPENWATERS_API_KEY - running in sample mode")
         position = demo_position()
         collected = [position]
     else:
@@ -5983,6 +6030,13 @@ def main() -> int:
         bw_thread = threading.Thread(
             target=collect_from_barentswatch, args=(LISTEN_SECONDS, pot, lock), daemon=True)
         bw_thread.start()
+
+        # ...every AIS stream past the first, each in a thread of its own...
+        ais_threads = [threading.Thread(target=collect_from_ais_stream,
+                                        args=(st, pot, lock), daemon=True)
+                       for st in streams[1:]]
+        for t in ais_threads:
+            t.start()
 
         # ...and, if she is on the run in, a third thread taking pictures of her.
         cap_thread = threading.Thread(target=capture_frames, args=(LISTEN_SECONDS,),
@@ -6001,8 +6055,10 @@ def main() -> int:
                 daemon=True)
             vf_thread.start()
         position, ais_points = fetch_position_from_aisstream(
-            api_key, on_position=live_watch(plan_now, points))
+            streams[0]["key"], on_position=live_watch(plan_now, points), stream=streams[0])
         bw_thread.join(timeout=30)
+        for t in ais_threads:
+            t.join(timeout=60)
         vf_stop.set()
         if vf_thread is not None:
             vf_thread.join(timeout=60)

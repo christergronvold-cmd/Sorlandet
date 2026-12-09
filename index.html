@@ -485,7 +485,8 @@
     Positions from three sources at once: the ship's own position page at
     <a href="https://en.fullriggeren.no/" target="_blank" rel="noopener">fullriggeren.no</a>, the
     Norwegian Coastal Administration via <a href="https://www.barentswatch.no/" target="_blank" rel="noopener">BarentsWatch</a>,
-    and <a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a> ·
+    and the volunteer receivers of <a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a>
+    and <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a> ·
     weather and sea state from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> ·
     map by OpenStreetMap · satellite imagery from
     <a href="https://worldview.earthdata.nasa.gov" target="_blank" rel="noopener">NASA GIBS/Worldview</a> · voyage plan from the A+ World Academy 2026–2027 plan, which is tentative and
@@ -1325,7 +1326,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "ed8b63ced8";
+const BUILD = "059f9418e9";
 
 async function checkForNewBuild() {
   try {
@@ -2884,7 +2885,8 @@ const shipStill = x => x.sog != null && x.sog < SHIPS_STILL_KN;
 let shipsOn = false, shipsLayer = null, shipsMem = false;
 try { shipsOn = localStorage.getItem(SHIPS_KEY) === "1"; } catch { shipsOn = shipsMem; }
 
-const SHIPS_CREDIT = 'Ships: <a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a>';
+const SHIPS_CREDIT = 'Ships: <a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a>'
+  + ' · <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>';
 
 // Big enough to find and to tap, and a colour nothing else on the map uses. They began
 // at 18 px and grey and sank among the sea marks ("Skipene er veldig små"); at 28 px and
@@ -2951,7 +2953,7 @@ function drawShips(file) {
         + `<br><span style="color:var(--muted)">position ${shipAge(x.t)} · MMSI ${x.mmsi}</span>`
         + `<br><a href="https://www.vesselfinder.com/vessels/details/${encodeURIComponent(x.mmsi)}"`
         + ` target="_blank" rel="noopener">${x.pic ? "More" : "Photo and details"} on VesselFinder</a>`
-        + `<br><span style="color:var(--muted);font-size:11px">Ships: aisstream.io</span>`);
+        + `<br><span style="color:var(--muted);font-size:11px">Ships: aisstream.io · Open Waters AIS</span>`);
   })).addTo(map);
   note.hidden = false;
   const when = file && file.generated_utc ? shipAge(file.generated_utc) : null;
@@ -3087,6 +3089,7 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   // No real AIS position yet? Say so, rather than presenting sample data as real.
   const SOURCES = {
     aisstream: "aisstream.io (volunteer receivers)",
+    openwaters: "Open Waters AIS (volunteer receivers)",
     barentswatch: "Norwegian Coastal Administration",
     foundation: "the ship's own position page",
     track: "the logged track",

@@ -243,7 +243,7 @@ log = []
 _, out = quiet(U.update_nearby_ships, "", HERE[0], HERE[1], connect=opener(MESSAGES, log))
 if log:
     fails.append("with no key it still connected")
-if "no aisstream key" not in out:
+if "no AIS key" not in out:
     fails.append(f"with no key the log says nothing: {out!r}")
 
 
