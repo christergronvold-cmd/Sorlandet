@@ -300,9 +300,17 @@ HEARD: dict[str, dict] = {}
 SOURCE_CHECK_KEEP = 1000
 
 
-def tally(name: str, points: list[dict]) -> None:
-    HEARD[name] = {"n": len(points),
-                   "newest": max((p["seen_utc"] for p in points), default=None)}
+def tally(name: str, points: list[dict], connected: bool | None = None,
+          frames: int | None = None, error: str | None = None) -> None:
+    """`connected` and `frames` tell "listened and heard nothing" from "never got in"."""
+    row = {"n": len(points), "newest": max((p["seen_utc"] for p in points), default=None)}
+    if connected is not None:
+        row["connected"] = connected
+    if frames is not None:
+        row["frames"] = frames
+    if error:
+        row["error"] = error[:160]
+    HEARD[name] = row
 
 
 def write_source_check(path: Path | None = None) -> None:
@@ -398,6 +406,7 @@ def fetch_position_from_aisstream(api_key: str, on_position=None,
     collected: dict[str, dict] = {}          # keyed by timestamp, so duplicates fold
     static: dict = {}
     seen_total = seen_ours = 0
+    connected, failed = False, None
     deadline = now_utc() + timedelta(seconds=LISTEN_SECONDS)
 
     print(f"* listening on {name} for up to {LISTEN_SECONDS}s ({LISTEN_SECONDS / 60:.0f} min) "
@@ -406,6 +415,7 @@ def fetch_position_from_aisstream(api_key: str, on_position=None,
         with ais_open(connect, url=stream["url"], name=name) as ws:
             ws.send(json.dumps(subscribe))
             print(f"  {name}: connected and subscribed")
+            connected = True
             while now_utc() < deadline:
                 remaining = (deadline - now_utc()).total_seconds()
                 if remaining <= 0:
@@ -421,6 +431,7 @@ def fetch_position_from_aisstream(api_key: str, on_position=None,
 
                 if isinstance(msg, dict) and msg.get("error"):
                     print(f"! {name} returned an error: {msg['error']}", file=sys.stderr)
+                    failed = str(msg["error"])
                     break
 
                 seen_total += 1
@@ -478,10 +489,11 @@ def fetch_position_from_aisstream(api_key: str, on_position=None,
                               file=sys.stderr)
     except Exception as exc:                  # network, TLS, dropped connection ...
         print(f"! error talking to {name}: {exc}", file=sys.stderr)
+        failed = f"{type(exc).__name__}: {exc}"
 
     print(f"  {name}: messages seen: {seen_total} total, {seen_ours} for MMSI {MMSI}, "
           f"{len(collected)} distinct positions")
-    tally(name, list(collected.values()))
+    tally(name, list(collected.values()), connected, seen_total, failed)
     if not collected:
         if seen_total == 0:
             print("  -> the stream sent nothing at all. Either the key was not accepted, "
@@ -573,9 +585,11 @@ def collect_from_barentswatch(seconds: int, into: dict, lock) -> None:
     deadline = now_utc() + timedelta(seconds=seconds)
     got = 0
     mine: list[dict] = []
+    connected, failed = False, None
     print(f"* BarentsWatch: opening the live stream for MMSI {MMSI} ...")
     try:
         with urllib.request.urlopen(req, timeout=60, context=ssl.create_default_context()) as r:
+            connected = True
             for raw in r:
                 if now_utc() >= deadline:
                     break
@@ -601,10 +615,14 @@ def collect_from_barentswatch(seconds: int, into: dict, lock) -> None:
         except Exception:
             pass
         print(f"  ! BarentsWatch stream: HTTP {exc.code} {exc.reason} {detail}", file=sys.stderr)
+        failed = f"HTTP {exc.code} {exc.reason}"
     except Exception as exc:
         print(f"  ! BarentsWatch stream: {exc}", file=sys.stderr)
+        # The stream ends at the read timeout when she is out of range; that is not a fault.
+        if not connected:
+            failed = f"{type(exc).__name__}: {exc}"
     print(f"* BarentsWatch: {got} positions from the Coastal Administration feed")
-    tally("BarentsWatch", mine)
+    tally("BarentsWatch", mine, connected, None, failed)
 
 
 def bw_latest_position() -> dict | None:
@@ -684,6 +702,7 @@ def collect_from_pelyr(seconds: int, into: dict, lock, connect=None) -> None:
                  "include_positionless": True, "fields": "full"}
     mine: dict[str, dict] = {}
     seen_total = 0
+    connected, failed = False, None
     deadline = now_utc() + timedelta(seconds=seconds)
     print(f"* Pelyr: opening the live stream for MMSI {MMSI} ...")
     try:
@@ -691,6 +710,7 @@ def collect_from_pelyr(seconds: int, into: dict, lock, connect=None) -> None:
                      user_agent_header=USER_AGENT,
                      additional_headers={"Authorization": f"Bearer {key}"}) as ws:
             ws.send(json.dumps(subscribe))           # within 5 s, or Pelyr closes
+            connected = True
             while True:
                 left = (deadline - now_utc()).total_seconds()
                 if left <= 0:
@@ -708,6 +728,7 @@ def collect_from_pelyr(seconds: int, into: dict, lock, connect=None) -> None:
                 kind = msg.get("type")
                 if kind == "error" or msg.get("error"):
                     print(f"  ! Pelyr said: {json.dumps(msg)[:200]}", file=sys.stderr)
+                    failed = json.dumps(msg)
                     break
                 seen_total += 1
                 d = msg.get("data")
@@ -720,8 +741,9 @@ def collect_from_pelyr(seconds: int, into: dict, lock, connect=None) -> None:
                         into.setdefault(pt["seen_utc"], pt)
     except Exception as exc:                                        # noqa: BLE001
         print(f"  ! Pelyr stream: {type(exc).__name__}: {exc}", file=sys.stderr)
+        failed = f"{type(exc).__name__}: {exc}"
     print(f"* Pelyr: {seen_total} frames, {len(mine)} positions of her")
-    tally("Pelyr", list(mine.values()))
+    tally("Pelyr", list(mine.values()), connected, seen_total, failed)
 
 
 # ------------------------------------------------- VesselFinder (paid, asked last)

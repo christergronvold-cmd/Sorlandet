@@ -99,7 +99,8 @@ check("heading 511 is no heading", pt.get("heading_deg"), None)
 check("nav status", pt.get("nav_status"), 8)
 check("destination", pt.get("destination"), "FERNANDO DE NORONHA")
 check("ETA as the page writes it", pt.get("eta_text"), "31.12 08:00")
-check("tally", U.HEARD.get("Pelyr"), {"n": 1, "newest": "2026-12-30T10:11:12Z"})
+check("tally", U.HEARD.get("Pelyr"), {"n": 1, "newest": "2026-12-30T10:11:12Z",
+                                      "connected": True, "frames": 4})
 
 # An error frame ends the listening at once and does not break the round.
 log = []
@@ -121,6 +122,9 @@ with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
     U.collect_from_pelyr(1, {}, threading.Lock(), connect=broken)
 if "connection refused" not in buf.getvalue():
     fails.append("a refused connection should be logged")
+row = U.HEARD.get("Pelyr") or {}
+check("a refused connection is told apart from silence",
+      (row.get("connected"), "connection refused" in (row.get("error") or "")), (False, True))
 
 # The per-round tally file keeps a rolling window.
 with tempfile.TemporaryDirectory() as d:
