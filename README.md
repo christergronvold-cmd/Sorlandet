@@ -210,7 +210,8 @@ receivers. In practice:
 
 The longest silence on this voyage will be **13–29 December**, Mindelo to Fernando de
 Noronha. Continuous tracking across an ocean requires satellite AIS, which costs money
-(Datalastic, MarineTraffic, VesselFinder and others). The script is written so such a
+(Datalastic, VesselFinder and others). MarineTraffic is ruled out: they asked for about
+€20,000 and only deal with large companies. The script is written so such a
 source can be added as an alternative inside `fetch_position_from_aisstream` without
 touching anything else.
 
