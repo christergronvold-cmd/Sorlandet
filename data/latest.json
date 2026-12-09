@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-09T00:55:59Z",
+ "updated_utc": "2026-12-09T01:29:10Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 19.573333333333334,
-  "lon": -24.578333333333333,
-  "sog_kn": 6.1,
-  "cog_deg": 219,
+  "lat": 19.358883333333335,
+  "lon": -24.752225,
+  "sog_kn": 6.5,
+  "cog_deg": 217,
   "heading_deg": null,
-  "seen_utc": "2026-12-08T22:19:35Z",
+  "seen_utc": "2026-12-09T00:50:10Z",
   "source": "foundation",
   "sog_derived": true,
   "nav_status": 8,
@@ -42,30 +42,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-09T00:52:25Z",
+  "fetched_utc": "2026-12-09T01:25:32Z",
   "sea": {
-   "wave_height_m": 2.14,
-   "wave_direction_deg": 35,
-   "wave_period_s": 8.3,
-   "swell_height_m": 1.52,
+   "wave_height_m": 2.1,
+   "wave_direction_deg": 34,
+   "wave_period_s": 8.35,
+   "swell_height_m": 1.5,
    "swell_period_s": 6.25,
-   "wind_wave_height_m": 1.08,
-   "sea_temp_c": 25.6,
-   "time_utc": "2026-12-09T00:45"
+   "wind_wave_height_m": 1.06,
+   "sea_temp_c": 25.7,
+   "time_utc": "2026-12-09T01:15"
   },
   "air": {
    "temp_c": 23.5,
    "feels_c": 21.2,
-   "wind_ms": 8.72,
-   "gust_ms": 11.4,
-   "wind_direction_deg": 49,
-   "pressure_hpa": 1017.9,
-   "cloud_pct": 97,
+   "wind_ms": 8.99,
+   "gust_ms": 11.8,
+   "wind_direction_deg": 51,
+   "pressure_hpa": 1017.5,
+   "cloud_pct": 96,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-09T00:45",
+   "time_utc": "2026-12-09T01:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-09T00:52:25Z"
+   "fetched_utc": "2026-12-09T01:25:32Z"
   }
  },
  "approach": {
@@ -81,12 +81,12 @@
   "civil_place": "Mindelo",
   "civil_country": "Cape Verde",
   "sunrise_utc": "2026-12-09T08:01",
-  "sunset_utc": "2026-12-09T19:00",
+  "sunset_utc": "2026-12-09T19:01",
   "daylight_hours": 11.0
  },
  "stats": {
-  "points": 1061,
-  "distance_nm": 5070.4,
+  "points": 1063,
+  "distance_nm": 5086.6,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
