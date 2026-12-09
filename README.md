@@ -46,6 +46,16 @@ Waters listens alongside it in a thread of its own, into the same pot. From 1 Ja
 aisstream is skipped and Open Waters is the only one. The ships around her come from the
 main stream.
 
+[Pelyr](https://pelyr.com/) is on trial as a further source, in its own thread
+(`collect_from_pelyr`). It has its own protocol, not aisstream's. Get a free key at
+<https://dashboard.pelyr.com/stream>, switch on *AIS Stream* for it, and store it as the
+secret `PELYR_API_KEY`. Free use is non-commercial and needs the credit line
+"AIS data from Pelyr (pelyr.com), Pelyr Data Licence 2.0" where readers see the data,
+which the page footer carries.
+
+Every round appends what each listener heard of her - number of fixes and the newest - to
+`data/source_check.json`, so the sources can be compared over days.
+
 ### 2. Create the repository
 
 New repository, name it whatever you like, and make it **Public** — free GitHub Pages

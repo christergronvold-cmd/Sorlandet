@@ -487,6 +487,7 @@
     Norwegian Coastal Administration via <a href="https://www.barentswatch.no/" target="_blank" rel="noopener">BarentsWatch</a>,
     and the volunteer receivers of <a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a>
     and <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a> ·
+    AIS data from Pelyr (<a href="https://pelyr.com" target="_blank" rel="noopener">pelyr.com</a>), Pelyr Data Licence 2.0 ·
     weather and sea state from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> ·
     map by OpenStreetMap · satellite imagery from
     <a href="https://worldview.earthdata.nasa.gov" target="_blank" rel="noopener">NASA GIBS/Worldview</a> · voyage plan from the A+ World Academy 2026–2027 plan, which is tentative and
@@ -1326,7 +1327,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "059f9418e9";
+const BUILD = "9a1d71a8af";
 
 async function checkForNewBuild() {
   try {
@@ -3090,6 +3091,7 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   const SOURCES = {
     aisstream: "aisstream.io (volunteer receivers)",
     openwaters: "Open Waters AIS (volunteer receivers)",
+    pelyr: "Pelyr (pelyr.com)",
     barentswatch: "Norwegian Coastal Administration",
     foundation: "the ship's own position page",
     track: "the logged track",

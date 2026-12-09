@@ -292,6 +292,30 @@ def fetch_from_foundation() -> list[dict]:
 # alongside it if there is a key, so we know it works before we depend on it. From the
 # first of January it is the only one.
 AISSTREAM_URL = "wss://stream.aisstream.io/v0/stream"
+
+# What each listener heard of her this round, by name: how many distinct fixes and the
+# newest. Written to data/source_check.json so the sources can be weighed against each
+# other over days, not guessed at from one log.
+HEARD: dict[str, dict] = {}
+SOURCE_CHECK_KEEP = 1000
+
+
+def tally(name: str, points: list[dict]) -> None:
+    HEARD[name] = {"n": len(points),
+                   "newest": max((p["seen_utc"] for p in points), default=None)}
+
+
+def write_source_check(path: Path | None = None) -> None:
+    """One line per round in data/source_check.json. Never raises."""
+    path = path or (DATA / "source_check.json")
+    try:
+        rows = (read_json(path, {}) or {}).get("rounds") or []
+        rows.append({"t": iso(now_utc()), "listen_s": LISTEN_SECONDS,
+                     "heard": dict(sorted(HEARD.items()))})
+        write_json(path, {"about": "fixes of her each source heard per round",
+                          "rounds": rows[-SOURCE_CHECK_KEEP:]}, compact=True)
+    except Exception as exc:                                        # noqa: BLE001
+        print(f"  ! source check: {type(exc).__name__}: {exc}", file=sys.stderr)
 OPENWATERS_URL = "wss://ais.openwaters.io/v0/stream"
 AISSTREAM_ENDS = datetime(2027, 1, 1, tzinfo=timezone.utc)
 
@@ -457,6 +481,7 @@ def fetch_position_from_aisstream(api_key: str, on_position=None,
 
     print(f"  {name}: messages seen: {seen_total} total, {seen_ours} for MMSI {MMSI}, "
           f"{len(collected)} distinct positions")
+    tally(name, list(collected.values()))
     if not collected:
         if seen_total == 0:
             print("  -> the stream sent nothing at all. Either the key was not accepted, "
@@ -547,6 +572,7 @@ def collect_from_barentswatch(seconds: int, into: dict, lock) -> None:
 
     deadline = now_utc() + timedelta(seconds=seconds)
     got = 0
+    mine: list[dict] = []
     print(f"* BarentsWatch: opening the live stream for MMSI {MMSI} ...")
     try:
         with urllib.request.urlopen(req, timeout=60, context=ssl.create_default_context()) as r:
@@ -567,6 +593,7 @@ def collect_from_barentswatch(seconds: int, into: dict, lock) -> None:
                     with lock:
                         into[pt["seen_utc"]] = pt
                     got += 1
+                    mine.append(pt)
     except urllib.error.HTTPError as exc:
         detail = ""
         try:
@@ -577,6 +604,7 @@ def collect_from_barentswatch(seconds: int, into: dict, lock) -> None:
     except Exception as exc:
         print(f"  ! BarentsWatch stream: {exc}", file=sys.stderr)
     print(f"* BarentsWatch: {got} positions from the Coastal Administration feed")
+    tally("BarentsWatch", mine)
 
 
 def bw_latest_position() -> dict | None:
@@ -601,6 +629,99 @@ def bw_latest_position() -> dict | None:
         print(f"  -> BarentsWatch latest: {newest['lat']}, {newest['lon']} at {newest['seen_utc']}")
         return newest
     return None
+
+
+# ------------------------------------------------------------ Pelyr live AIS
+# A third free network, on trial against the others (see data/source_check.json). Its
+# own protocol, not aisstream's: the key goes in a header, the subscription names MMSI
+# numbers, and every fix arrives as {"type": "position", "data": {...}}. Free plan: 50
+# vessels, two streams, non-commercial use, and the credit line on the page.
+PELYR_URL = "wss://stream.pelyr.com/v1/stream"
+
+
+def _pelyr_point(d: dict) -> dict | None:
+    lat, lon, t = d.get("lat"), d.get("lon"), d.get("rx_ts")
+    if lat is None or lon is None or not t:
+        return None
+    try:
+        seen = iso(parse_iso(str(t)))
+    except Exception:
+        return None
+    hdg, nav = d.get("heading"), d.get("nav_status")
+    pt = {
+        "lat": round(float(lat), 5),
+        "lon": round(float(lon), 5),
+        "sog_kn": clean_sog(d.get("sog")),
+        "cog_deg": None if d.get("cog") in (None, 360) else d.get("cog"),
+        "heading_deg": None if hdg in (None, 511) else hdg,
+        "nav_status": nav if isinstance(nav, int) else None,
+        "seen_utc": seen,
+        "source": "pelyr.com",
+    }
+    if (d.get("destination") or "").strip():
+        pt["destination"] = d["destination"].strip()
+    if d.get("draught"):
+        pt["draught_m"] = round(float(d["draught"]), 1)
+    eta = str(d.get("eta") or "")                       # "MM-DDTHH:MM", no year
+    if len(eta) == 11 and eta[2] == "-" and eta[5] == "T":
+        pt["eta_text"] = f"{eta[3:5]}.{eta[0:2]} {eta[6:11]}"
+    return pt
+
+
+def collect_from_pelyr(seconds: int, into: dict, lock, connect=None) -> None:
+    """Listens to Pelyr's stream for our MMSI, into the same pot as the rest."""
+    key = os.environ.get("PELYR_API_KEY", "").strip()
+    if not key:
+        print("* Pelyr: no PELYR_API_KEY, skipping")
+        return
+    if connect is None:
+        try:
+            from websockets.sync.client import connect
+        except ImportError:
+            print("  ! Pelyr: the 'websockets' package is missing", file=sys.stderr)
+            return
+    subscribe = {"type": "subscribe", "id": "sorlandet", "mmsi": [int(MMSI)],
+                 "include_positionless": True, "fields": "full"}
+    mine: dict[str, dict] = {}
+    seen_total = 0
+    deadline = now_utc() + timedelta(seconds=seconds)
+    print(f"* Pelyr: opening the live stream for MMSI {MMSI} ...")
+    try:
+        with connect(PELYR_URL, open_timeout=30, ping_interval=20, ping_timeout=20,
+                     user_agent_header=USER_AGENT,
+                     additional_headers={"Authorization": f"Bearer {key}"}) as ws:
+            ws.send(json.dumps(subscribe))           # within 5 s, or Pelyr closes
+            while True:
+                left = (deadline - now_utc()).total_seconds()
+                if left <= 0:
+                    break
+                try:
+                    raw = ws.recv(timeout=min(left, 60))
+                except TimeoutError:
+                    continue
+                try:
+                    msg = json.loads(raw)
+                except ValueError:
+                    continue
+                if not isinstance(msg, dict):
+                    continue
+                kind = msg.get("type")
+                if kind == "error" or msg.get("error"):
+                    print(f"  ! Pelyr said: {json.dumps(msg)[:200]}", file=sys.stderr)
+                    break
+                seen_total += 1
+                d = msg.get("data")
+                if not isinstance(d, dict) or str(d.get("mmsi", "")) != MMSI:
+                    continue
+                pt = _pelyr_point(d)
+                if pt:
+                    mine[pt["seen_utc"]] = pt
+                    with lock:
+                        into.setdefault(pt["seen_utc"], pt)
+    except Exception as exc:                                        # noqa: BLE001
+        print(f"  ! Pelyr stream: {type(exc).__name__}: {exc}", file=sys.stderr)
+    print(f"* Pelyr: {seen_total} frames, {len(mine)} positions of her")
+    tally("Pelyr", list(mine.values()))
 
 
 # ------------------------------------------------- VesselFinder (paid, asked last)
@@ -6035,6 +6156,8 @@ def main() -> int:
         ais_threads = [threading.Thread(target=collect_from_ais_stream,
                                         args=(st, pot, lock), daemon=True)
                        for st in streams[1:]]
+        ais_threads.append(threading.Thread(target=collect_from_pelyr,
+                                            args=(LISTEN_SECONDS, pot, lock), daemon=True))
         for t in ais_threads:
             t.start()
 
@@ -6114,6 +6237,7 @@ def main() -> int:
                 by_source[pt["source"]] = by_source.get(pt["source"], 0) + 1
             print("* combined sources: " + ", ".join(f"{k} {v}" for k, v in by_source.items())
                   + f" -> {len(collected)} positions total")
+        write_source_check()
 
     # No fresh AIS message: keep the last known position, but refresh the weather.
     fresh_fix = position is not None
