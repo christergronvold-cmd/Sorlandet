@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-09T15:23:07Z",
+ "generated_utc": "2026-12-09T15:56:09Z",
  "to": "Mindelo",
  "country": "Cape Verde",
- "distance_nm": 85.7,
+ "distance_nm": 85.5,
  "direct_nm": 71.0,
  "route_basis": "course",
  "under_engine": null,
- "winding": 1.21,
+ "winding": 1.2,
  "tacks": [],
  "speed_kn": 6.6,
  "vmg_kn": 5.5,
@@ -14,23 +14,23 @@
  "vmg_hold_h": 24.0,
  "pace_basis": "made good",
  "due_utc": "2026-12-13T12:00:00Z",
- "eta_utc": "2026-12-10T04:23:07Z",
+ "eta_utc": "2026-12-10T04:56:09Z",
  "route": [
   [
    18.0356,
    -25.2786
   ],
   [
-   17.7374,
-   -25.0978
+   17.6876,
+   -25.1456
   ],
   [
-   17.4616,
-   -24.931
+   17.4195,
+   -24.9834
   ],
   [
-   17.148,
-   -24.8115
+   17.1455,
+   -24.818
   ],
   [
    16.9,
@@ -60,12 +60,12 @@
   {
    "hours": 6,
    "time_utc": "2026-12-09T21:00:00Z",
-   "lat": 17.461,
-   "lon": -24.9308,
-   "wind_ms": 6.12,
-   "wind_dir": 43,
-   "gust_ms": 8.5,
-   "temp_c": 24.2,
+   "lat": 17.4348,
+   "lon": -24.9927,
+   "wind_ms": 5.94,
+   "wind_dir": 45,
+   "gust_ms": 8.1,
+   "temp_c": 24.4,
    "weather_code": 3,
    "wave_m": 2.06,
    "wave_dir": 22,
@@ -76,7 +76,7 @@
    "hours": 12,
    "time_utc": "2026-12-10T03:00:00Z",
    "lat": 16.8933,
-   "lon": -24.8853,
+   "lon": -24.8855,
    "wind_ms": 7.07,
    "wind_dir": 24,
    "gust_ms": 9.5,
@@ -217,6 +217,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-09T15:23:07Z",
+ "wind_fetched_utc": "2026-12-09T15:56:09Z",
  "wind_held": false
 }
