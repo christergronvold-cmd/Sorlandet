@@ -2,21 +2,18 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-10T13:18:48Z",
+ "updated_utc": "2026-12-10T13:26:56Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "TER",
   "lat": 16.93371,
   "lon": -24.96412,
   "sog_kn": 3.4,
-  "cog_deg": 249.8,
-  "heading_deg": 268,
-  "nav_status": 8,
-  "destination": "CV MIN",
-  "draught_m": 4.1,
+  "cog_deg": 250,
+  "heading_deg": null,
   "seen_utc": "2026-12-10T13:16:39Z",
-  "source": "vesselfinder",
+  "source": "foundation",
+  "nav_status": 8,
   "nav_status_utc": "2026-12-10T13:16:39Z"
  },
  "voyage": {
@@ -44,7 +41,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-10T13:17:16Z",
+  "fetched_utc": "2026-12-10T13:25:24Z",
   "sea": {
    "wave_height_m": 1.14,
    "wave_direction_deg": 61,
@@ -67,14 +64,14 @@
    "weather_code": 3,
    "time_utc": "2026-12-10T13:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-10T13:17:16Z"
+   "fetched_utc": "2026-12-10T13:25:24Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Mindelo",
-  "nm": 5.0,
-  "why": "moving, 5.0 nm from Mindelo"
+  "nm": 3.3,
+  "why": "moving, 3.3 nm from Mindelo"
  },
  "sun": {
   "moon": {
