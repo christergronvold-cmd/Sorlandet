@@ -126,6 +126,55 @@ row = U.HEARD.get("Pelyr") or {}
 check("a refused connection is told apart from silence",
       (row.get("connected"), "connection refused" in (row.get("error") or "")), (False, True))
 
+# A dropped stream is joined again and the round goes on - 07:22 on 10 December lost the
+# rest of a round with her under the Cape Verde receivers.
+class Dropping(FakeWS):
+    def recv(self, timeout=None):
+        if self.q:
+            return self.q.pop(0)
+        raise ConnectionError("no close frame received or sent")
+
+
+def fix(t):
+    return json.dumps({"type": "position", "data": {"mmsi": ours, "lat": 17.0, "lon": -24.8,
+                                                     "rx_ts": t}})
+
+
+conns = []
+
+
+def flaky(url, **kw):
+    conns.append(url)
+    if len(conns) == 1:
+        return Dropping([fix("2026-12-10T07:20:00Z")], [])
+    return FakeWS([fix("2026-12-10T07:25:00Z")], [])
+
+
+real_sleep = U.time.sleep
+U.time.sleep = lambda s: None
+U.HEARD.clear()
+pot = {}
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+    U.collect_from_pelyr(1, pot, threading.Lock(), connect=flaky)
+U.time.sleep = real_sleep
+check("joined again after the drop", len(conns) >= 2, True)
+check("both fixes kept", sorted(pot), ["2026-12-10T07:20:00Z", "2026-12-10T07:25:00Z"])
+check("the drop is counted", (U.HEARD.get("Pelyr") or {}).get("drops", 0) >= 1, True)
+
+# A refusal is not a drop: it is not asked again and again.
+conns.clear()
+
+
+def refusing(url, **kw):
+    conns.append(url)
+    return FakeWS([json.dumps({"type": "error", "code": "key_revoked"})], [])
+
+
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    U.collect_from_pelyr(2, {}, threading.Lock(), connect=refusing)
+check("a refusal connects once", len(conns), 1)
+
 # The per-round tally file keeps a rolling window.
 with tempfile.TemporaryDirectory() as d:
     path = Path(d) / "source_check.json"

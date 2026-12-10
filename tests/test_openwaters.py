@@ -110,6 +110,56 @@ if newest:
 else:
     fails.append("no position from Open Waters: " + buf.getvalue())
 
+# A dropped connection is joined again, and what came before and after is kept.
+def pos(t):
+    return json.dumps({"MessageType": "PositionReport",
+                       "MetaData": {"MMSI": int(U.MMSI), "latitude": 17.0, "longitude": -24.8,
+                                    "time_utc": t},
+                       "Message": {"PositionReport": {"Latitude": 17.0, "Longitude": -24.8}}})
+
+
+class Dropping(FakeWS):
+    def recv(self, timeout=None):
+        if self.q:
+            return self.q.pop(0)
+        raise ConnectionError("no close frame received or sent")
+
+
+conns = []
+
+
+def flaky(url, **kw):
+    conns.append(url)
+    if len(conns) == 1:
+        return Dropping([pos("2026-12-10 07:20:00 +0000 UTC")], [])
+    return FakeWS([pos("2026-12-10 07:25:00 +0000 UTC")], [])
+
+
+sys.modules["websockets.sync.client"].connect = flaky
+real_sleep = U.time.sleep
+U.time.sleep = lambda s: None
+U.HEARD.clear()
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    _, pts = U.fetch_position_from_aisstream("tok", stream=ow)
+U.time.sleep = real_sleep
+check("joined again after the drop", len(conns) >= 2, True)
+check("both fixes kept", [p["seen_utc"] for p in pts], ["2026-12-10T07:20:00Z", "2026-12-10T07:25:00Z"])
+check("the drop is counted", (U.HEARD.get("Open Waters") or {}).get("drops", 0) >= 1, True)
+
+conns.clear()
+
+
+def refusing(url, **kw):
+    conns.append(url)
+    return FakeWS([json.dumps({"error": "Api Key Is Not Valid"})], [])
+
+
+sys.modules["websockets.sync.client"].connect = refusing
+U.LISTEN_SECONDS = 2
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    U.fetch_position_from_aisstream("tok", stream=ow)
+check("a refused key connects once", len(conns), 1)
+
 # Two streams into one pot: the thread helper.
 import threading                                                    # noqa: E402
 pot, lock = {}, threading.Lock()

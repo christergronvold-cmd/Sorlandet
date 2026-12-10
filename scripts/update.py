@@ -301,7 +301,7 @@ SOURCE_CHECK_KEEP = 1000
 
 
 def tally(name: str, points: list[dict], connected: bool | None = None,
-          frames: int | None = None, error: str | None = None) -> None:
+          frames: int | None = None, error: str | None = None, drops: int = 0) -> None:
     """`connected` and `frames` tell "listened and heard nothing" from "never got in"."""
     row = {"n": len(points), "newest": max((p["seen_utc"] for p in points), default=None)}
     if connected is not None:
@@ -310,6 +310,8 @@ def tally(name: str, points: list[dict], connected: bool | None = None,
         row["frames"] = frames
     if error:
         row["error"] = error[:160]
+    if drops:
+        row["drops"] = drops
     HEARD[name] = row
 
 
@@ -411,89 +413,104 @@ def fetch_position_from_aisstream(api_key: str, on_position=None,
 
     print(f"* listening on {name} for up to {LISTEN_SECONDS}s ({LISTEN_SECONDS / 60:.0f} min) "
           f"for MMSI {MMSI} ...")
-    try:
-        with ais_open(connect, url=stream["url"], name=name) as ws:
-            ws.send(json.dumps(subscribe))
-            print(f"  {name}: connected and subscribed")
-            connected = True
-            while now_utc() < deadline:
-                remaining = (deadline - now_utc()).total_seconds()
-                if remaining <= 0:
-                    break
-                try:
-                    raw = ws.recv(timeout=min(remaining, 120))
-                except TimeoutError:
-                    continue                  # quiet stretch - keep waiting, do not give up
-                try:
-                    msg = json.loads(raw)
-                except ValueError:
-                    continue
-
-                if isinstance(msg, dict) and msg.get("error"):
-                    print(f"! {name} returned an error: {msg['error']}", file=sys.stderr)
-                    failed = str(msg["error"])
-                    break
-
-                seen_total += 1
-                meta = msg.get("MetaData") or {}
-                if str(meta.get("MMSI", "")) != MMSI:
-                    continue
-                seen_ours += 1
-
-                kind = msg.get("MessageType")
-                body = (msg.get("Message") or {}).get(kind) or {}
-                if kind == "ShipStaticData":
-                    dest = (body.get("Destination") or "").strip()
-                    if dest:
-                        static["destination"] = dest
-                    # Message 5 also carries the voyage fields the crew set by hand. These
-                    # are what a tracking site turns into "destination changed" events.
-                    draught = body.get("MaximumStaticDraught")
-                    if draught:
-                        static["draught_m"] = round(float(draught), 1)
-                    eta = body.get("Eta") or {}
-                    if isinstance(eta, dict) and eta.get("Month"):
-                        static["eta_text"] = (
-                            f"{int(eta.get('Day') or 0):02d}.{int(eta.get('Month') or 0):02d} "
-                            f"{int(eta.get('Hour') or 0):02d}:{int(eta.get('Minute') or 0):02d}")
-
-                lat = body.get("Latitude", meta.get("latitude"))
-                lon = body.get("Longitude", meta.get("longitude"))
-                if lat is None or lon is None:
-                    continue
-                try:
-                    seen = iso(parse_iso(str(meta.get("time_utc") or "")))
-                except Exception:
-                    seen = iso(now_utc())
-
-                collected[seen] = {
-                    "lat": round(float(lat), 5),
-                    "lon": round(float(lon), 5),
-                    "sog_kn": clean_sog(body.get("Sog")),
-                    "cog_deg": body.get("Cog"),
-                    "heading_deg": None if body.get("TrueHeading") in (511, None) else body.get("TrueHeading"),
-                    "nav_status": body.get("NavigationalStatus"),
-                    "seen_utc": seen,
-                    "source": stream["source"],
-                }
-                # Offered to the notice while the round is still running. This listener
-                # holds the connection open for twenty-nine minutes and the rest of the
-                # job only thinks afterwards, so a fix that arrived two minutes in used
-                # to sit for twenty-seven before anybody looked at it. Nothing here may
-                # be allowed to break the listening, which is the job's real work.
-                if on_position is not None:
+    # A dropped connection is joined again, not given up on: on 9-10 December both new
+    # streams dropped mid-round now and then ("no close frame received or sent"), and the
+    # rest of a twenty-nine minute round went unheard - once while she was coming in
+    # under the Cape Verde receivers. Only a refusal from the server ends the round.
+    refused, drops = False, 0
+    while now_utc() < deadline and not refused:
+        try:
+            with ais_open(connect, url=stream["url"], name=name) as ws:
+                ws.send(json.dumps(subscribe))
+                print(f"  {name}: connected and subscribed")
+                connected = True
+                while now_utc() < deadline:
+                    remaining = (deadline - now_utc()).total_seconds()
+                    if remaining <= 0:
+                        break
                     try:
-                        on_position(collected[seen])
-                    except Exception as exc:
-                        print(f"  ! live notice check: {type(exc).__name__}: {exc}",
-                              file=sys.stderr)
-    except Exception as exc:                  # network, TLS, dropped connection ...
-        print(f"! error talking to {name}: {exc}", file=sys.stderr)
-        failed = f"{type(exc).__name__}: {exc}"
+                        raw = ws.recv(timeout=min(remaining, 120))
+                    except TimeoutError:
+                        continue                  # quiet stretch - keep waiting, do not give up
+                    try:
+                        msg = json.loads(raw)
+                    except ValueError:
+                        continue
+
+                    if isinstance(msg, dict) and msg.get("error"):
+                        print(f"! {name} returned an error: {msg['error']}", file=sys.stderr)
+                        failed = str(msg["error"])
+                        refused = True
+                        break
+
+                    seen_total += 1
+                    meta = msg.get("MetaData") or {}
+                    if str(meta.get("MMSI", "")) != MMSI:
+                        continue
+                    seen_ours += 1
+
+                    kind = msg.get("MessageType")
+                    body = (msg.get("Message") or {}).get(kind) or {}
+                    if kind == "ShipStaticData":
+                        dest = (body.get("Destination") or "").strip()
+                        if dest:
+                            static["destination"] = dest
+                        # Message 5 also carries the voyage fields the crew set by hand. These
+                        # are what a tracking site turns into "destination changed" events.
+                        draught = body.get("MaximumStaticDraught")
+                        if draught:
+                            static["draught_m"] = round(float(draught), 1)
+                        eta = body.get("Eta") or {}
+                        if isinstance(eta, dict) and eta.get("Month"):
+                            static["eta_text"] = (
+                                f"{int(eta.get('Day') or 0):02d}.{int(eta.get('Month') or 0):02d} "
+                                f"{int(eta.get('Hour') or 0):02d}:{int(eta.get('Minute') or 0):02d}")
+
+                    lat = body.get("Latitude", meta.get("latitude"))
+                    lon = body.get("Longitude", meta.get("longitude"))
+                    if lat is None or lon is None:
+                        continue
+                    try:
+                        seen = iso(parse_iso(str(meta.get("time_utc") or "")))
+                    except Exception:
+                        seen = iso(now_utc())
+
+                    collected[seen] = {
+                        "lat": round(float(lat), 5),
+                        "lon": round(float(lon), 5),
+                        "sog_kn": clean_sog(body.get("Sog")),
+                        "cog_deg": body.get("Cog"),
+                        "heading_deg": None if body.get("TrueHeading") in (511, None) else body.get("TrueHeading"),
+                        "nav_status": body.get("NavigationalStatus"),
+                        "seen_utc": seen,
+                        "source": stream["source"],
+                    }
+                    # Offered to the notice while the round is still running. This listener
+                    # holds the connection open for twenty-nine minutes and the rest of the
+                    # job only thinks afterwards, so a fix that arrived two minutes in used
+                    # to sit for twenty-seven before anybody looked at it. Nothing here may
+                    # be allowed to break the listening, which is the job's real work.
+                    if on_position is not None:
+                        try:
+                            on_position(collected[seen])
+                        except Exception as exc:
+                            print(f"  ! live notice check: {type(exc).__name__}: {exc}",
+                                  file=sys.stderr)
+        except Exception as exc:                  # network, TLS, dropped connection ...
+            print(f"! error talking to {name}: {exc}", file=sys.stderr)
+            failed = f"{type(exc).__name__}: {exc}"
+        else:
+            break                             # listened to the end of the window
+        drops += 1
+        wait = min(5 * 2 ** (drops - 1), 60, max(0.0, (deadline - now_utc()).total_seconds()))
+        if wait <= 0:
+            break
+        print(f"  {name}: connection lost - joining again in {wait:.0f} s", file=sys.stderr)
+        time.sleep(wait)
 
     print(f"  {name}: messages seen: {seen_total} total, {seen_ours} for MMSI {MMSI}, "
           f"{len(collected)} distinct positions")
-    tally(name, list(collected.values()), connected, seen_total, failed)
+    tally(name, list(collected.values()), connected, seen_total, failed, drops)
     if not collected:
         if seen_total == 0:
             print("  -> the stream sent nothing at all. Either the key was not accepted, "
@@ -705,45 +722,56 @@ def collect_from_pelyr(seconds: int, into: dict, lock, connect=None) -> None:
     connected, failed = False, None
     deadline = now_utc() + timedelta(seconds=seconds)
     print(f"* Pelyr: opening the live stream for MMSI {MMSI} ...")
-    try:
-        with connect(PELYR_URL, open_timeout=30, ping_interval=20, ping_timeout=20,
-                     user_agent_header=USER_AGENT,
-                     additional_headers={"Authorization": f"Bearer {key}"}) as ws:
-            ws.send(json.dumps(subscribe))           # within 5 s, or Pelyr closes
-            connected = True
-            while True:
-                left = (deadline - now_utc()).total_seconds()
-                if left <= 0:
-                    break
-                try:
-                    raw = ws.recv(timeout=min(left, 60))
-                except TimeoutError:
-                    continue
-                try:
-                    msg = json.loads(raw)
-                except ValueError:
-                    continue
-                if not isinstance(msg, dict):
-                    continue
-                kind = msg.get("type")
-                if kind == "error" or msg.get("error"):
-                    print(f"  ! Pelyr said: {json.dumps(msg)[:200]}", file=sys.stderr)
-                    failed = json.dumps(msg)
-                    break
-                seen_total += 1
-                d = msg.get("data")
-                if not isinstance(d, dict) or str(d.get("mmsi", "")) != MMSI:
-                    continue
-                pt = _pelyr_point(d)
-                if pt:
-                    mine[pt["seen_utc"]] = pt
-                    with lock:
-                        into.setdefault(pt["seen_utc"], pt)
-    except Exception as exc:                                        # noqa: BLE001
-        print(f"  ! Pelyr stream: {type(exc).__name__}: {exc}", file=sys.stderr)
-        failed = f"{type(exc).__name__}: {exc}"
+    refused, drops = False, 0
+    while now_utc() < deadline and not refused:     # a dropped stream is joined again
+        try:
+            with connect(PELYR_URL, open_timeout=30, ping_interval=20, ping_timeout=20,
+                         user_agent_header=USER_AGENT,
+                         additional_headers={"Authorization": f"Bearer {key}"}) as ws:
+                ws.send(json.dumps(subscribe))           # within 5 s, or Pelyr closes
+                connected = True
+                while True:
+                    left = (deadline - now_utc()).total_seconds()
+                    if left <= 0:
+                        break
+                    try:
+                        raw = ws.recv(timeout=min(left, 60))
+                    except TimeoutError:
+                        continue
+                    try:
+                        msg = json.loads(raw)
+                    except ValueError:
+                        continue
+                    if not isinstance(msg, dict):
+                        continue
+                    kind = msg.get("type")
+                    if kind == "error" or msg.get("error"):
+                        print(f"  ! Pelyr said: {json.dumps(msg)[:200]}", file=sys.stderr)
+                        failed = json.dumps(msg)
+                        refused = True
+                        break
+                    seen_total += 1
+                    d = msg.get("data")
+                    if not isinstance(d, dict) or str(d.get("mmsi", "")) != MMSI:
+                        continue
+                    pt = _pelyr_point(d)
+                    if pt:
+                        mine[pt["seen_utc"]] = pt
+                        with lock:
+                            into.setdefault(pt["seen_utc"], pt)
+        except Exception as exc:                                        # noqa: BLE001
+            print(f"  ! Pelyr stream: {type(exc).__name__}: {exc}", file=sys.stderr)
+            failed = f"{type(exc).__name__}: {exc}"
+        else:
+            break
+        drops += 1
+        wait = min(5 * 2 ** (drops - 1), 60, max(0.0, (deadline - now_utc()).total_seconds()))
+        if wait <= 0:
+            break
+        print(f"  Pelyr: connection lost - joining again in {wait:.0f} s", file=sys.stderr)
+        time.sleep(wait)
     print(f"* Pelyr: {seen_total} frames, {len(mine)} positions of her")
-    tally("Pelyr", list(mine.values()), connected, seen_total, failed)
+    tally("Pelyr", list(mine.values()), connected, seen_total, failed, drops)
 
 
 # ------------------------------------------------- VesselFinder (paid, asked last)
