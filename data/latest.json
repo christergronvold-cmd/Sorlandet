@@ -2,21 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-10T01:54:22Z",
+ "updated_utc": "2026-12-10T02:27:21Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 17.412793333333333,
-  "lon": -24.80505,
-  "sog_kn": 3.8,
-  "cog_deg": 152.6,
-  "heading_deg": 133,
-  "seen_utc": "2026-12-10T00:42:50Z",
+  "lat": 17.341718333333333,
+  "lon": -24.756363333333333,
+  "sog_kn": 3.5,
+  "cog_deg": 148,
+  "heading_deg": null,
+  "seen_utc": "2026-12-10T01:56:40Z",
   "source": "foundation",
+  "sog_derived": true,
   "nav_status": 8,
-  "destination": "CV MIN",
-  "draught_m": 4.1,
-  "ais_src": "SAT",
   "nav_status_utc": "2026-12-10T00:42:50Z"
  },
  "voyage": {
@@ -44,7 +42,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-10T01:50:51Z",
+  "fetched_utc": "2026-12-10T02:23:48Z",
   "sea": {
    "wave_height_m": 2.04,
    "wave_direction_deg": 21,
@@ -53,21 +51,21 @@
    "swell_period_s": 6.05,
    "wind_wave_height_m": 0.58,
    "sea_temp_c": 25.8,
-   "time_utc": "2026-12-10T01:45"
+   "time_utc": "2026-12-10T02:15"
   },
   "air": {
-   "temp_c": 24.1,
-   "feels_c": 23.8,
-   "wind_ms": 7.08,
-   "gust_ms": 9.7,
-   "wind_direction_deg": 43,
-   "pressure_hpa": 1016.8,
-   "cloud_pct": 100,
+   "temp_c": 24.3,
+   "feels_c": 23.9,
+   "wind_ms": 6.91,
+   "gust_ms": 9.4,
+   "wind_direction_deg": 41,
+   "pressure_hpa": 1016.5,
+   "cloud_pct": 99,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-10T01:45",
+   "time_utc": "2026-12-10T02:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-10T01:50:51Z"
+   "fetched_utc": "2026-12-10T02:23:48Z"
   }
  },
  "approach": {
@@ -75,7 +73,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 0.6,
+   "age_days": 0.7,
    "illumination": 0.0,
    "phase": "new moon"
   },
@@ -87,8 +85,8 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1080,
-  "distance_nm": 5225.3,
+  "points": 1081,
+  "distance_nm": 5230.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
