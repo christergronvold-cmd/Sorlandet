@@ -2,22 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-10T06:53:25Z",
+ "updated_utc": "2026-12-10T07:26:24Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "TER",
-  "lat": 17.10182,
-  "lon": -24.69251,
-  "sog_kn": 4.1,
-  "cog_deg": 190.8,
-  "heading_deg": 197,
+  "lat": 17.07561,
+  "lon": -24.72799,
+  "sog_kn": 5.4,
+  "cog_deg": 227.1,
+  "heading_deg": 238,
   "nav_status": 8,
-  "destination": "CV MIN",
-  "draught_m": 4.1,
-  "seen_utc": "2026-12-10T06:26:08Z",
-  "source": "vesselfinder",
-  "nav_status_utc": "2026-12-10T06:26:08Z"
+  "seen_utc": "2026-12-10T06:55:58Z",
+  "source": "pelyr.com",
+  "nav_status_utc": "2026-12-10T06:55:58Z"
  },
  "voyage": {
   "destination": "CV MIN",
@@ -44,30 +41,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-10T06:49:54Z",
+  "fetched_utc": "2026-12-10T07:22:50Z",
   "sea": {
-   "wave_height_m": 1.9,
-   "wave_direction_deg": 23,
-   "wave_period_s": 8.5,
-   "swell_height_m": 1.58,
-   "swell_period_s": 5.9,
-   "wind_wave_height_m": 0.44,
-   "sea_temp_c": 25.8,
-   "time_utc": "2026-12-10T06:45"
+   "wave_height_m": 1.82,
+   "wave_direction_deg": 26,
+   "wave_period_s": 8.25,
+   "swell_height_m": 1.52,
+   "swell_period_s": 5.95,
+   "wind_wave_height_m": 0.48,
+   "sea_temp_c": 25.7,
+   "time_utc": "2026-12-10T07:15"
   },
   "air": {
    "temp_c": 24.2,
-   "feels_c": 24.1,
-   "wind_ms": 6.45,
-   "gust_ms": 8.6,
-   "wind_direction_deg": 23,
-   "pressure_hpa": 1015.9,
-   "cloud_pct": 98,
+   "feels_c": 24.3,
+   "wind_ms": 6.52,
+   "gust_ms": 8.9,
+   "wind_direction_deg": 30,
+   "pressure_hpa": 1016.0,
+   "cloud_pct": 99,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-10T06:45",
+   "time_utc": "2026-12-10T07:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-10T06:49:54Z"
+   "fetched_utc": "2026-12-10T07:22:50Z"
   }
  },
  "approach": {
@@ -75,7 +72,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 0.8,
+   "age_days": 0.9,
    "illumination": 0.01,
    "phase": "new moon"
   },
@@ -87,8 +84,8 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1084,
-  "distance_nm": 5245.5,
+  "points": 1085,
+  "distance_nm": 5247.9,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
