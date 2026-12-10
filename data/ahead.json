@@ -1,28 +1,28 @@
 {
- "generated_utc": "2026-12-10T07:50:42Z",
+ "generated_utc": "2026-12-10T07:58:50Z",
  "to": "Mindelo",
  "country": "Cape Verde",
- "distance_nm": 24.7,
- "direct_nm": 15.7,
- "route_basis": "course",
+ "distance_nm": 24.9,
+ "direct_nm": 13.6,
+ "route_basis": "direct",
  "under_engine": false,
- "winding": 1.57,
- "tacks": [],
- "speed_kn": 6.4,
- "vmg_kn": 4.05,
+ "winding": 1.83,
+ "tacks": null,
+ "speed_kn": 7.2,
+ "vmg_kn": 3.92,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
  "pace_basis": "made good",
  "due_utc": "2026-12-13T12:00:00Z",
- "eta_utc": "2026-12-10T11:50:42Z",
+ "eta_utc": "2026-12-10T11:58:50Z",
  "route": [
   [
-   17.0466,
-   -24.7743
+   17.0279,
+   -24.8055
   ],
   [
-   16.8697,
-   -24.8325
+   17.0,
+   -24.9
   ],
   [
    16.9,
@@ -37,8 +37,8 @@
   {
    "hours": 0,
    "time_utc": "2026-12-10T07:00:00Z",
-   "lat": 17.0466,
-   "lon": -24.7743,
+   "lat": 17.0279,
+   "lon": -24.8055,
    "wind_ms": 6.89,
    "wind_dir": 25,
    "gust_ms": 9.2,
@@ -211,6 +211,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-10T07:50:42Z",
+ "wind_fetched_utc": "2026-12-10T07:58:50Z",
  "wind_held": false
 }
