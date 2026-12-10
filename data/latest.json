@@ -2,25 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-10T08:22:36Z",
+ "updated_utc": "2026-12-10T08:30:42Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 17.026601666666668,
-  "lon": -24.807363333333335,
-  "sog_kn": null,
-  "cog_deg": null,
-  "heading_deg": null,
-  "seen_utc": "2026-12-10T07:54:50Z",
-  "source": "foundation",
+  "ais_src": "TER",
+  "lat": 16.999,
+  "lon": -24.85887,
+  "sog_kn": 5.7,
+  "cog_deg": 238.4,
+  "heading_deg": 244,
   "nav_status": 8,
-  "nav_status_utc": "2026-12-10T07:53:29Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-10T08:28:58Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-10T08:28:58Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-10T06:26:08Z",
+  "heard_utc": "2026-12-10T08:28:58Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -41,30 +44,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-10T08:21:04Z",
+  "fetched_utc": "2026-12-10T08:29:10Z",
   "sea": {
-   "wave_height_m": 1.74,
-   "wave_direction_deg": 25,
-   "wave_period_s": 8.05,
-   "swell_height_m": 1.52,
-   "swell_period_s": 5.9,
+   "wave_height_m": 1.42,
+   "wave_direction_deg": 38,
+   "wave_period_s": 8.1,
+   "swell_height_m": 1.2,
+   "swell_period_s": 6.2,
    "wind_wave_height_m": 0.4,
-   "sea_temp_c": 25.9,
+   "sea_temp_c": 26.4,
    "time_utc": "2026-12-10T08:15"
   },
   "air": {
    "temp_c": 24.3,
-   "feels_c": 24.0,
-   "wind_ms": 7.44,
-   "gust_ms": 9.7,
-   "wind_direction_deg": 31,
-   "pressure_hpa": 1016.0,
+   "feels_c": 23.7,
+   "wind_ms": 7.96,
+   "gust_ms": 10.4,
+   "wind_direction_deg": 33,
+   "pressure_hpa": 1015.9,
    "cloud_pct": 99,
    "precip_mm": 0.0,
    "weather_code": 3,
    "time_utc": "2026-12-10T08:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-10T08:21:04Z"
+   "fetched_utc": "2026-12-10T08:29:10Z"
   }
  },
  "approach": {
@@ -82,13 +85,13 @@
   "civil_timezone": "Atlantic/Cape_Verde",
   "civil_place": "Mindelo",
   "civil_country": "Cape Verde",
-  "sunrise_utc": "2026-12-10T07:57",
-  "sunset_utc": "2026-12-10T19:05",
+  "sunrise_utc": "2026-12-10T07:58",
+  "sunset_utc": "2026-12-10T19:06",
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1087,
-  "distance_nm": 5253.2,
+  "points": 1088,
+  "distance_nm": 5256.7,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
