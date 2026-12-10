@@ -2,25 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-10T15:12:41Z",
+ "updated_utc": "2026-12-10T15:45:38Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 16.8837,
-  "lon": -25.01175,
-  "sog_kn": 0.5,
-  "cog_deg": 343,
-  "heading_deg": null,
-  "seen_utc": "2026-12-10T14:54:49Z",
-  "source": "foundation",
-  "nav_status": 8,
-  "nav_status_utc": "2026-12-10T14:54:49Z"
+  "ais_src": "TER",
+  "lat": 16.88126,
+  "lon": -25.00723,
+  "sog_kn": 0.2,
+  "cog_deg": 77.8,
+  "heading_deg": 39,
+  "nav_status": 1,
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-10T15:39:24Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-10T15:39:24Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-10T14:54:49Z",
+  "heard_utc": "2026-12-10T15:39:24Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -41,37 +44,34 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-10T15:11:09Z",
+  "fetched_utc": "2026-12-10T15:42:06Z",
   "sea": {
    "wave_height_m": 1.28,
-   "wave_direction_deg": 212,
-   "wave_period_s": 12.95,
-   "swell_height_m": 0.9,
+   "wave_direction_deg": 214,
+   "wave_period_s": 13.1,
+   "swell_height_m": 0.92,
    "swell_period_s": 13.7,
    "wind_wave_height_m": 0.2,
    "sea_temp_c": 26.4,
-   "time_utc": "2026-12-10T15:00"
+   "time_utc": "2026-12-10T15:30"
   },
   "air": {
    "temp_c": 26.5,
-   "feels_c": 27.5,
-   "wind_ms": 3.79,
-   "gust_ms": 10.0,
-   "wind_direction_deg": 36,
+   "feels_c": 27.9,
+   "wind_ms": 2.71,
+   "gust_ms": 8.8,
+   "wind_direction_deg": 25,
    "pressure_hpa": 1015.7,
    "cloud_pct": 100,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-10T15:00",
+   "time_utc": "2026-12-10T15:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-10T15:11:09Z"
+   "fetched_utc": "2026-12-10T15:42:06Z"
   }
  },
  "approach": {
-  "on": true,
-  "port": "Mindelo",
-  "nm": 1.3,
-  "why": "moving, 1.3 nm from Mindelo"
+  "on": false
  },
  "sun": {
   "moon": {
@@ -87,8 +87,8 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1097,
-  "distance_nm": 5269.3,
+  "points": 1099,
+  "distance_nm": 5269.7,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
