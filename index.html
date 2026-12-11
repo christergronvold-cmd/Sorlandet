@@ -52,6 +52,9 @@
   }
   .pill.live{color:#0a7a4f; border-color:#0a7a4f40; background:#0a7a4f12}
   .pill.stale{color:var(--warn); border-color:#a8580b40; background:var(--warn-bg)}
+  /* What she is doing, in the words the notices use. Under the subtitle, full width. */
+  .status{margin:7px -112px 0 0; font-size:15px; font-weight:600}
+  .status small{font-size:13px; font-weight:400; color:var(--muted)}
   .note{
     background:var(--warn-bg); border:1px solid #a8580b33; color:var(--warn);
     padding:10px 13px; border-radius:10px; font-size:14px; margin-bottom:14px;
@@ -437,6 +440,7 @@
   <header>
     <h1>Where is Sørlandet?<small id="sub">loading position …</small></h1>
     <span class="pill" id="pill">…</span>
+    <div class="status" id="status" hidden></div>
   </header>
 
   <div class="note" id="note" hidden></div>
@@ -573,6 +577,31 @@ function ago(iso) {
 const fmtTime = iso => iso
   ? new Date(iso).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
   : "–";
+
+// What she is doing, from the same state the notices are sent from (data/moves.json), so
+// the page and the phone never tell two different stories. Asked for on 11 December: the
+// messages for arriving, leaving and closing on a port worked well, and the page itself
+// said none of it unless she happened to be in port by the plan's dates.
+function moveStatus(moves, navStatus, bound, now = Date.now()) {
+  if (!moves || !moves.state) return null;
+  const at = moves.at, since = moves.since || null;
+  const told = (moves.told || []).slice(-1)[0];
+  if (told && told.kind === "coming" && moves.state !== "still"
+      && now - new Date(told.t).getTime() < 3 * 36e5) {
+    return { kind: "coming", text: `Approaching ${String(told.port).replace(/^The /, "the ")}`,
+             since: null };
+  }
+  if (moves.state === "still" && at) {
+    const text = navStatus === 1 ? `At anchor off ${at}`
+      : navStatus === 5 ? `Moored in ${at}` : `In port at ${at}`;
+    return { kind: "still", text, since };
+  }
+  if (moves.state === "underway" && at) return { kind: "underway", text: `Under way at ${at}`, since };
+  if (moves.state === "sea") {
+    return { kind: "sea", text: bound ? `At sea, bound for ${bound}` : "At sea", since: null };
+  }
+  return null;
+}
 
 const dayName = iso => new Date(iso + "T12:00:00Z")
   .toLocaleDateString("en-GB", { day: "numeric", month: "short" });
@@ -1337,7 +1366,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "488f22a46d";
+const BUILD = "42bf53739d";
 
 async function checkForNewBuild() {
   try {
@@ -3015,7 +3044,7 @@ function hideDownCameras(plan, status) {
 async function load() {
   const bust = "?v=" + Date.now();
   const [latest, track, plan, wind, waves, history, ahead, wakeFile, courseFile,
-         orbitFile, shoreFile, camStatus, pendingFile] = await Promise.all([
+         orbitFile, shoreFile, camStatus, pendingFile, movesFile] = await Promise.all([
     fetch("data/latest.json" + bust).then(r => r.json()),
     fetch("data/track.json" + bust).then(r => r.json()).catch(() => ({ points: [] })),
     fetch("data/ports.json" + bust).then(r => r.json()).catch(() => ({ ports: [] })),
@@ -3031,11 +3060,12 @@ async function load() {
     // Only fetched when somebody is actually reviewing. Nobody else pays for it.
     (/(^|[?&])review($|[=&])/.test(location.search)
       ? fetch("data/pending.json" + bust).then(r => r.json()).catch(() => null)
-      : Promise.resolve(null))
+      : Promise.resolve(null)),
+    fetch("data/moves.json" + bust).then(r => r.json()).catch(() => null)
   ]);
   hideDownCameras(plan, camStatus);
   render(latest, track, plan, history, ahead, wakeFile, courseFile, orbitFile, shoreFile,
-         pendingFile);
+         pendingFile, movesFile);
   setupGrids(wind, waves);
   setTimeout(checkForNewBuild, 4000);      // and quietly check we are not a stale copy
   // ?countcheck swaps the count for a diagnosis of why it is what it is.
@@ -3044,7 +3074,7 @@ async function load() {
 }
 
 function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = null,
-                wakeFile, courseFile, orbitFile, shoreFile, pendingFile) {
+                wakeFile, courseFile, orbitFile, shoreFile, pendingFile, movesFile = null) {
   let p = d.position || {};
   const w = d.weather || {}, sea = w.sea || {}, air = w.air || {};
 
@@ -3351,6 +3381,14 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   }
 
   const nextPort = leg.to;
+
+  const said = waiting ? null : moveStatus(movesFile, p.nav_status, nextPort && nextPort.name);
+  const statusEl = document.getElementById("status");
+  statusEl.hidden = !said;
+  if (said) {
+    statusEl.innerHTML = said.text + (said.since
+      ? ` <small>· since ${fmtTime(said.since)}</small>` : "");
+  }
   if (p.lat !== undefined && !waiting) {
     layers.push(L.marker([p.lat, p.lon], { icon: shipIcon(p.heading_deg ?? p.cog_deg) })
       .bindPopup(`<b>${d.ship}</b><br>${dms(p.lat, "lat")} ${dms(p.lon, "lon")}<br>${fmtTime(p.seen_utc)} UTC`)
