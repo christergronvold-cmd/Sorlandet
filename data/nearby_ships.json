@@ -1,16 +1,31 @@
 {
- "generated_utc": "2026-12-12T06:26:06Z",
+ "generated_utc": "2026-12-12T06:59:04Z",
  "source": "aisstream.io",
  "centre": [
   16.8812,
   -25.0072
  ],
  "radius_nm": 30.0,
- "ships": [],
+ "ships": [
+  {
+   "mmsi": "228132950",
+   "name": "TRESOR3",
+   "type": "sailing",
+   "type_code": 36,
+   "lat": 16.88367,
+   "lon": -24.99423,
+   "cog": 125.3,
+   "sog": 0.0,
+   "heading": null,
+   "t": "2026-12-12T06:58:17Z",
+   "nm": 0.8,
+   "pic": "0-228132950-0c547aea128c613cadbe0fdf0c13f0a6"
+  }
+ ],
  "known": {
   "228132950": {
    "name": "TRESOR3",
-   "t": "2026-12-12T06:26:06Z",
+   "t": "2026-12-12T06:59:04Z",
    "pic": "0-228132950-0c547aea128c613cadbe0fdf0c13f0a6",
    "type_code": 36
   },
