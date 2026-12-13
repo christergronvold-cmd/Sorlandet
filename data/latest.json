@@ -2,26 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-13T06:47:57Z",
+ "updated_utc": "2026-12-13T07:21:09Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 16.8814,
-  "lon": -25.00735,
-  "sog_kn": 0.4,
-  "cog_deg": 139,
-  "heading_deg": null,
-  "seen_utc": "2026-12-13T06:06:42Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "ais_src": "TER",
+  "lat": 16.88128,
+  "lon": -25.00682,
+  "sog_kn": 0.0,
+  "cog_deg": 298.7,
+  "heading_deg": 328,
   "nav_status": 1,
-  "nav_status_utc": "2026-12-13T06:06:42Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-13T07:15:42Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-13T07:15:42Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-13T06:06:42Z",
+  "heard_utc": "2026-12-13T07:15:42Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -42,30 +44,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-13T06:44:25Z",
+  "fetched_utc": "2026-12-13T07:17:36Z",
   "sea": {
    "wave_height_m": 0.86,
-   "wave_direction_deg": 142,
-   "wave_period_s": 9.1,
-   "swell_height_m": 0.58,
-   "swell_period_s": 10.4,
-   "wind_wave_height_m": 0.22,
+   "wave_direction_deg": 140,
+   "wave_period_s": 8.95,
+   "swell_height_m": 0.56,
+   "swell_period_s": 10.35,
+   "wind_wave_height_m": 0.24,
    "sea_temp_c": 26.1,
-   "time_utc": "2026-12-13T06:30"
+   "time_utc": "2026-12-13T07:15"
   },
   "air": {
-   "temp_c": 21.0,
-   "feels_c": 21.4,
-   "wind_ms": 6.11,
-   "gust_ms": 12.7,
-   "wind_direction_deg": 26,
-   "pressure_hpa": 1017.8,
-   "cloud_pct": 95,
-   "precip_mm": 0.88,
+   "temp_c": 22.5,
+   "feels_c": 25.7,
+   "wind_ms": 1.47,
+   "gust_ms": 5.2,
+   "wind_direction_deg": 350,
+   "pressure_hpa": 1017.4,
+   "cloud_pct": 98,
+   "precip_mm": 1.43,
    "weather_code": 95,
-   "time_utc": "2026-12-13T06:30",
+   "time_utc": "2026-12-13T07:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-13T06:44:25Z"
+   "fetched_utc": "2026-12-13T07:17:36Z"
   }
  },
  "approach": {
@@ -73,7 +75,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 3.8,
+   "age_days": 3.9,
    "illumination": 0.16,
    "phase": "waxing crescent"
   },
@@ -85,7 +87,7 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1045,
+  "points": 1046,
   "distance_nm": 5270.0,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
