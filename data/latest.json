@@ -2,26 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-13T04:33:51Z",
+ "updated_utc": "2026-12-13T05:06:54Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 16.88135,
-  "lon": -25.00735,
-  "sog_kn": 0.1,
-  "cog_deg": 163,
-  "heading_deg": null,
-  "seen_utc": "2026-12-13T03:54:46Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "ais_src": "TER",
+  "lat": 16.88141,
+  "lon": -25.0074,
+  "sog_kn": 0.3,
+  "cog_deg": 330.4,
+  "heading_deg": 55,
   "nav_status": 1,
-  "nav_status_utc": "2026-12-13T03:54:46Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-13T05:00:43Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-13T05:00:43Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-13T03:54:46Z",
+  "heard_utc": "2026-12-13T05:00:43Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -42,30 +44,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-13T04:30:19Z",
+  "fetched_utc": "2026-12-13T05:03:22Z",
   "sea": {
    "wave_height_m": 0.88,
-   "wave_direction_deg": 141,
+   "wave_direction_deg": 142,
    "wave_period_s": 9.2,
-   "swell_height_m": 0.6,
-   "swell_period_s": 10.5,
-   "wind_wave_height_m": 0.22,
+   "swell_height_m": 0.58,
+   "swell_period_s": 10.45,
+   "wind_wave_height_m": 0.2,
    "sea_temp_c": 26.1,
-   "time_utc": "2026-12-13T04:30"
+   "time_utc": "2026-12-13T05:00"
   },
   "air": {
-   "temp_c": 24.0,
-   "feels_c": 26.5,
-   "wind_ms": 2.89,
+   "temp_c": 23.7,
+   "feels_c": 26.4,
+   "wind_ms": 2.64,
    "gust_ms": 6.4,
-   "wind_direction_deg": 37,
-   "pressure_hpa": 1017.2,
+   "wind_direction_deg": 29,
+   "pressure_hpa": 1017.4,
    "cloud_pct": 100,
    "precip_mm": 0.15,
    "weather_code": 53,
-   "time_utc": "2026-12-13T04:30",
+   "time_utc": "2026-12-13T05:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-13T04:30:19Z"
+   "fetched_utc": "2026-12-13T05:03:22Z"
   }
  },
  "approach": {
@@ -73,7 +75,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 3.7,
+   "age_days": 3.8,
    "illumination": 0.15,
    "phase": "waxing crescent"
   },
@@ -85,7 +87,7 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1043,
+  "points": 1044,
   "distance_nm": 5270.0,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
