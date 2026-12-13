@@ -2,21 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-13T06:12:47Z",
+ "updated_utc": "2026-12-13T06:15:06Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "TER",
   "lat": 16.8814,
   "lon": -25.00735,
   "sog_kn": 0.4,
-  "cog_deg": 139.1,
-  "heading_deg": 49,
-  "nav_status": 1,
-  "destination": "CV MIN",
-  "draught_m": 4.1,
+  "cog_deg": 139,
+  "heading_deg": null,
   "seen_utc": "2026-12-13T06:06:42Z",
-  "source": "vesselfinder",
+  "source": "foundation",
+  "sog_derived": true,
+  "nav_status": 1,
   "nav_status_utc": "2026-12-13T06:06:42Z"
  },
  "voyage": {
@@ -44,7 +42,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-13T06:09:15Z",
+  "fetched_utc": "2026-12-13T06:14:14Z",
   "sea": {
    "wave_height_m": 0.86,
    "wave_direction_deg": 144,
@@ -67,7 +65,7 @@
    "weather_code": 80,
    "time_utc": "2026-12-13T06:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-13T06:09:15Z"
+   "fetched_utc": "2026-12-13T06:14:14Z"
   }
  },
  "approach": {
