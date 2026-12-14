@@ -344,6 +344,9 @@
     text-transform:uppercase; letter-spacing:.06em}
   .windbar .barhead .note{color:var(--muted); font-size:11.5px; background:none; border:0;
     padding:0; margin:0; border-radius:0; box-shadow:none}
+  /* An empty list must not pass for a fault: say it plainly, in a colour that is read. */
+  .windbar .barhead .note.empty{color:#9a5b00; font-weight:600; font-size:12.5px}
+  .ships-empty{max-width:240px; font-size:13px; line-height:1.4}
   .ship-photo{display:block; margin:0 0 6px}
   .ship-photo img{display:block; width:220px; height:165px; object-fit:cover; border-radius:6px; background:#dde6ec}
   .nearby-ship svg{overflow:visible; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
@@ -1366,7 +1369,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "df2b646621";
+const BUILD = "92da8e2804";
 
 async function checkForNewBuild() {
   try {
@@ -2999,23 +3002,48 @@ function drawShips(file) {
   note.hidden = false;
   const when = file && file.generated_utc ? shipAge(file.generated_utc) : null;
   // None heard is not none there. Out past the islands on 5 December the list went to
-  // nought while VesselFinder showed a dozen ships round her: aisstream's receivers are on
-  // land, and thirty miles off El Hierro there is nobody listening. Say so, and point to
-  // the map that sees them by satellite, rather than leave an empty sea to speak for itself.
+  // nought while VesselFinder showed a dozen ships round her, and at anchor off Mindelo
+  // on 14 December aisstream, Open Waters and Pelyr all answered and none heard a single
+  // ship: the free networks have no receiver there. An empty sea under the button looked
+  // like a fault ("viser fortsatt ingen skip"), so say which networks were asked, that
+  // none of them reaches her here, and where the ships can be seen.
   const vf = `<a href="https://www.vesselfinder.com/vessels/details/257165000" target="_blank"
     rel="noopener">VesselFinder</a>`;
+  const asked = file && file.by_source ? Object.keys(file.by_source).map(shipNet) : [];
+  const askedText = asked.length ? asked.join(", ").replace(/, ([^,]*)$/, " and $1") : "the free AIS networks";
+  const empty = !!file && !fresh.length;
+  note.classList.toggle("empty", empty);
   note.innerHTML = !file ? "no ship list yet"
     : fresh.length
       ? `${fresh.length} ship${fresh.length === 1 ? "" : "s"} heard${when ? `, ${when}` : ""}`
-      : `no ships heard${when ? `, ${when}` : ""} \u2014 out of reach of the shore receivers;
-         ${vf} sees them by satellite`;
+      : `No ships heard here${when ? ` (${when})` : ""} \u2014 none of the free receivers
+         (${askedText}) reaches her where she is now. ${vf} shows the ships round her.`;
+  return empty ? { askedText, vf, when } : null;
 }
 
-async function refreshShips() {
+// The networks by the names people know them by.
+const shipNet = s => ({ "aisstream.io": "aisstream", "openwaters.io": "Open Waters",
+                        "pelyr.com": "Pelyr" })[s] || s;
+
+// Said once on the map too, when someone turns the ships on and there are none, so the
+// answer is where they are looking rather than in small print under the map.
+function sayNoShips(e) {
+  if (!e || !map) return;
+  L.popup({ className: "ships-empty", autoClose: true, closeOnClick: true })
+    .setLatLng(map.getCenter())
+    .setContent(`<b>No other ships heard here</b><br>None of the free AIS receivers
+      (${e.askedText}) reaches her where she is now${e.when ? `; last asked ${e.when}` : ""}.
+      ${e.vf} shows the ships round her.`)
+    .openOn(map);
+}
+
+async function refreshShips(clicked = false) {
   if (!shipsOn) { drawShips(null); return; }
   const file = await fetch("data/nearby_ships.json?t=" + Date.now())
     .then(r => r.ok ? r.json() : null).catch(() => null);
-  if (shipsOn) drawShips(file);
+  if (!shipsOn) return;
+  const empty = drawShips(file);
+  if (clicked) sayNoShips(empty);
 }
 
 (() => {
@@ -3031,7 +3059,7 @@ async function refreshShips() {
     shipsMem = shipsOn;
     try { localStorage.setItem(SHIPS_KEY, shipsOn ? "1" : "0"); } catch {}
     paint();
-    refreshShips();
+    refreshShips(true);
   });
 })();
 
