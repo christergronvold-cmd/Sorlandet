@@ -2,26 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-14T04:53:06Z",
+ "updated_utc": "2026-12-14T05:26:05Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
+  "ais_src": "TER",
   "lat": 16.88641,
-  "lon": -24.99672,
+  "lon": -24.99676,
   "sog_kn": 0.1,
-  "cog_deg": 343,
-  "heading_deg": null,
-  "seen_utc": "2026-12-13T23:17:44Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "cog_deg": 352.0,
+  "heading_deg": 247,
   "nav_status": 5,
-  "nav_status_utc": "2026-12-13T23:17:44Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-14T05:17:46Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-14T05:17:46Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-13T23:17:44Z",
+  "heard_utc": "2026-12-14T05:17:46Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -42,30 +44,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-14T04:49:33Z",
+  "fetched_utc": "2026-12-14T05:22:33Z",
   "sea": {
    "wave_height_m": 0.84,
-   "wave_direction_deg": 122,
+   "wave_direction_deg": 123,
    "wave_period_s": 7.4,
    "swell_height_m": 0.48,
-   "swell_period_s": 7.05,
+   "swell_period_s": 7.6,
    "wind_wave_height_m": 0.0,
    "sea_temp_c": 25.7,
-   "time_utc": "2026-12-14T04:45"
+   "time_utc": "2026-12-14T05:15"
   },
   "air": {
-   "temp_c": 20.7,
-   "feels_c": 23.1,
-   "wind_ms": 2.09,
-   "gust_ms": 3.9,
-   "wind_direction_deg": 57,
-   "pressure_hpa": 1017.0,
-   "cloud_pct": 47,
+   "temp_c": 20.9,
+   "feels_c": 23.2,
+   "wind_ms": 2.35,
+   "gust_ms": 4.2,
+   "wind_direction_deg": 61,
+   "pressure_hpa": 1016.9,
+   "cloud_pct": 53,
    "precip_mm": 0.0,
-   "weather_code": 1,
-   "time_utc": "2026-12-14T04:45",
+   "weather_code": 2,
+   "time_utc": "2026-12-14T05:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-14T04:49:33Z"
+   "fetched_utc": "2026-12-14T05:22:33Z"
   }
  },
  "approach": {
@@ -74,7 +76,7 @@
  "sun": {
   "moon": {
    "age_days": 4.8,
-   "illumination": 0.23,
+   "illumination": 0.24,
    "phase": "waxing crescent"
   },
   "civil_timezone": "Atlantic/Cape_Verde",
@@ -85,7 +87,7 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1054,
+  "points": 1055,
   "distance_nm": 5269.3,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
