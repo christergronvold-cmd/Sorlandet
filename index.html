@@ -1366,7 +1366,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "42bf53739d";
+const BUILD = "df2b646621";
 
 async function checkForNewBuild() {
   try {
@@ -2926,7 +2926,8 @@ let shipsOn = false, shipsLayer = null, shipsMem = false;
 try { shipsOn = localStorage.getItem(SHIPS_KEY) === "1"; } catch { shipsOn = shipsMem; }
 
 const SHIPS_CREDIT = 'Ships: <a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a>'
-  + ' · <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>';
+  + ' · <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'
+  + ' · AIS data from Pelyr (<a href="https://pelyr.com" target="_blank" rel="noopener">pelyr.com</a>), Pelyr Data Licence 2.0';
 
 // Big enough to find and to tap, and a colour nothing else on the map uses. They began
 // at 18 px and grey and sank among the sea marks ("Skipene er veldig små"); at 28 px and
@@ -2993,7 +2994,7 @@ function drawShips(file) {
         + `<br><span style="color:var(--muted)">position ${shipAge(x.t)} · MMSI ${x.mmsi}</span>`
         + `<br><a href="https://www.vesselfinder.com/vessels/details/${encodeURIComponent(x.mmsi)}"`
         + ` target="_blank" rel="noopener">${x.pic ? "More" : "Photo and details"} on VesselFinder</a>`
-        + `<br><span style="color:var(--muted);font-size:11px">Ships: aisstream.io · Open Waters AIS</span>`);
+        + `<br><span style="color:var(--muted);font-size:11px">Ships: aisstream.io · Open Waters AIS · Pelyr</span>`);
   })).addTo(map);
   note.hidden = false;
   const when = file && file.generated_utc ? shipAge(file.generated_utc) : null;

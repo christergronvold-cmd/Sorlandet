@@ -5898,6 +5898,112 @@ def fetch_nearby_ships(api_key: str, lat: float, lon: float,
     return ships
 
 
+def fetch_nearby_pelyr(key: str, lat: float, lon: float, seconds: float | None = None,
+                       connect=None, heard_about: dict | None = None) -> list | None:
+    """The same list as fetch_nearby_ships, from Pelyr's stream. None if it could not listen.
+
+    Pelyr's full profile carries name and type on the position frame itself, when it
+    knows them, so one subscription does for both.
+    """
+    if connect is None:
+        try:
+            from websockets.sync.client import connect
+        except ImportError:
+            return None
+    if seconds is None:
+        seconds = min(NEARBY_SECONDS, LISTEN_SECONDS, 60 if APPROACH_ON else NEARBY_SECONDS)
+    (s_, w_), (n_, e_) = nearby_box(lat, lon, NEARBY_NM)
+    subscribe = {"type": "subscribe", "id": "nearby", "fields": "full",
+                 "bbox": [{"west": w_, "south": s_, "east": e_, "north": n_}]}
+    where: dict[str, dict] = {}
+    about: dict[str, dict] = {}
+    heard = 0
+    deadline = now_utc() + timedelta(seconds=seconds)
+    try:
+        with connect(PELYR_URL, open_timeout=30, ping_interval=20, ping_timeout=20,
+                     user_agent_header=USER_AGENT,
+                     additional_headers={"Authorization": f"Bearer {key}"}) as ws:
+            ws.send(json.dumps(subscribe))
+            while True:
+                left = (deadline - now_utc()).total_seconds()
+                if left <= 0:
+                    break
+                try:
+                    raw = ws.recv(timeout=min(left, 30))
+                except TimeoutError:
+                    continue
+                try:
+                    msg = json.loads(raw)
+                except ValueError:
+                    continue
+                if not isinstance(msg, dict):
+                    continue
+                if msg.get("type") == "error" or msg.get("error"):
+                    print(f"  ! nearby ships: Pelyr said {json.dumps(msg)[:160]}", file=sys.stderr)
+                    return None
+                d = msg.get("data")
+                if not isinstance(d, dict):
+                    continue
+                heard += 1
+                mmsi = str(d.get("mmsi") or "").strip()
+                if not mmsi or mmsi == str(MMSI):
+                    continue
+                info = about.setdefault(mmsi, {})
+                if (d.get("shipname") or "").strip():
+                    info["name"] = d["shipname"].strip()
+                if isinstance(d.get("shiptype"), int):
+                    info["type_code"] = d["shiptype"]
+                if d.get("lat") is None or d.get("lon") is None or not d.get("rx_ts"):
+                    continue
+                try:
+                    t = iso(parse_iso(str(d["rx_ts"])))
+                except Exception:
+                    continue
+                if mmsi in where and where[mmsi]["t"] > t:
+                    continue
+                hdg, cog = d.get("heading"), d.get("cog")
+                where[mmsi] = {"lat": round(float(d["lat"]), 5), "lon": round(float(d["lon"]), 5),
+                               "cog": None if cog in (None, 360) else round(float(cog), 1),
+                               "sog": clean_sog(d.get("sog")),
+                               "heading": None if hdg in (None, 511) else hdg, "t": t}
+    except Exception as exc:                                        # noqa: BLE001
+        print(f"  ! nearby ships: could not listen to Pelyr ({exc})", file=sys.stderr)
+        return None
+    if heard_about is not None:
+        heard_about.update({k: v for k, v in about.items() if v})
+    ships = []
+    for mmsi, w in where.items():
+        dist = nm_between((lat, lon), (w["lat"], w["lon"]))
+        if dist > NEARBY_NM:
+            continue
+        info = about.get(mmsi, {})
+        ships.append({"mmsi": mmsi, "name": info.get("name") or None,
+                      "type": ais_type(info.get("type_code")),
+                      "type_code": info.get("type_code"), **w, "nm": round(dist, 1)})
+    ships.sort(key=lambda x: x["nm"])
+    print(f"  -> nearby ships (Pelyr): {len(ships)} within {NEARBY_NM:.0f} nm "
+          f"({heard} messages in {seconds:.0f} s)")
+    return ships
+
+
+def merge_nearby(lists: list[list[dict]]) -> list[dict]:
+    """One list from several sources: per ship the newest fix, with any name or type."""
+    best: dict[str, dict] = {}
+    for ships in lists:
+        for x in ships:
+            have = best.get(x["mmsi"])
+            if have is None:
+                best[x["mmsi"]] = dict(x)
+                continue
+            newer, older = (x, have) if x["t"] > have["t"] else (have, x)
+            row = dict(newer)
+            for k in ("name", "type", "type_code"):
+                if row.get(k) in (None, "") and older.get(k) not in (None, ""):
+                    row[k] = older[k]
+            best[x["mmsi"]] = row
+    return sorted(best.values(), key=lambda x: x["nm"])
+
+
 # A ship sends its position every few seconds to every few minutes, but its name and type
 # only about every six minutes - so a minute's listening caught the type of one ship in
 # fifteen on 20 November. What is heard is therefore remembered by MMSI, in the same file,
@@ -5990,22 +6096,57 @@ def probe_cameras(probe=_probe_up) -> dict:
 
 def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> None:
     """Write data/nearby_ships.json, or leave it be. Never raises."""
+    # Every stream at once, not only the first. On 14 December, at anchor off Mindelo,
+    # aisstream heard no ship at all round her for days, and the Ships button drew an
+    # empty sea while Pelyr and Open Waters had receivers there.
     streams = ais_streams()
     key = (api_key or os.environ.get("AISSTREAM_KEY") or "").strip()
-    stream = streams[0] if streams else {"name": "aisstream", "url": AISSTREAM_URL,
-                                         "key": key, "source": "aisstream.io"}
-    if not stream["key"]:
+    if not streams and key:
+        streams = [{"name": "aisstream", "url": AISSTREAM_URL, "key": key,
+                    "source": "aisstream.io"}]
+    pelyr_key = os.environ.get("PELYR_API_KEY", "").strip()
+    if not streams and not pelyr_key:
         print("  -> nearby ships: no AIS key - skipped")
         return
     try:
+        import threading
         old = read_json(NEARBY, {}) or {}
         known = dict(old.get("known") or {})
         heard: dict = {}
-        ships = fetch_nearby_ships(stream["key"], lat, lon, connect=connect, heard_about=heard,
-                                   url=stream["url"], name=stream["name"])
-        if ships is None:
+        got: dict[str, list | None] = {}
+        lock = threading.Lock()
+
+        def listen(label, fn):
+            mine: dict = {}
+            try:
+                out = fn(mine)
+            except Exception as exc:                                # noqa: BLE001
+                print(f"  ! nearby ships: {label}: {exc}", file=sys.stderr)
+                out = None
+            with lock:
+                got[label] = out
+                for m_, info in mine.items():
+                    heard.setdefault(m_, {}).update(info)
+
+        jobs = [(st["source"], (lambda st: lambda mine: fetch_nearby_ships(
+                    st["key"], lat, lon, connect=connect, heard_about=mine,
+                    url=st["url"], name=st["name"]))(st)) for st in streams]
+        if pelyr_key:
+            jobs.append(("pelyr.com", lambda mine: fetch_nearby_pelyr(
+                pelyr_key, lat, lon, heard_about=mine)))
+        threads = [threading.Thread(target=listen, args=job, daemon=True) for job in jobs]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=NEARBY_SECONDS + 90)
+        answered = {k: v for k, v in got.items() if v is not None}
+        if not answered:
             print("  -> nearby ships: keeping the previous list")
             return
+        by_source = {k: len(v) for k, v in sorted(answered.items())}
+        ships = merge_nearby(list(answered.values()))
+        print("  -> nearby ships by source: " + ", ".join(f"{k} {v}" for k, v in by_source.items())
+              + f" -> {len(ships)} ships")
         stamp = iso(now_utc())
         for mmsi, info in heard.items():
             k = dict(known.get(mmsi) or {})
@@ -6061,7 +6202,8 @@ def update_nearby_ships(api_key: str, lat: float, lon: float, connect=None) -> N
         cutoff = iso(now_utc() - timedelta(days=NEARBY_KNOWN_DAYS))
         known = dict(sorted(((m, k) for m, k in known.items() if (k.get("t") or "") >= cutoff),
                             key=lambda mk: mk[1].get("t") or "", reverse=True)[:NEARBY_KNOWN_MAX])
-        write_json(NEARBY, {"generated_utc": stamp, "source": stream["source"],
+        write_json(NEARBY, {"generated_utc": stamp, "source": ", ".join(by_source),
+                            "by_source": by_source,
                             "centre": [round(lat, 4), round(lon, 4)],
                             "radius_nm": NEARBY_NM, "ships": ships, "known": known},
                    compact=False)
