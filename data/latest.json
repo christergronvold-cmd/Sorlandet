@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-17T16:42:38Z",
+ "updated_utc": "2026-12-17T16:50:47Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 16.73328,
-  "lon": -25.15438,
-  "sog_kn": 7.6,
-  "cog_deg": 204,
+  "lat": 16.729948333333333,
+  "lon": -25.156136666666665,
+  "sog_kn": null,
+  "cog_deg": null,
   "heading_deg": null,
-  "seen_utc": "2026-12-17T16:23:59Z",
+  "seen_utc": "2026-12-17T16:25:50Z",
   "source": "foundation",
   "nav_status": 8,
   "nav_status_utc": "2026-12-17T16:23:59Z"
@@ -41,30 +41,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-17T16:41:06Z",
+  "fetched_utc": "2026-12-17T16:49:16Z",
   "sea": {
    "wave_height_m": 1.96,
-   "wave_direction_deg": 20,
+   "wave_direction_deg": 21,
    "wave_period_s": 8.0,
    "swell_height_m": 0.94,
    "swell_period_s": 10.9,
    "wind_wave_height_m": 1.52,
    "sea_temp_c": 25.8,
-   "time_utc": "2026-12-17T16:30"
+   "time_utc": "2026-12-17T16:45"
   },
   "air": {
-   "temp_c": 25.3,
-   "feels_c": 22.6,
-   "wind_ms": 12.9,
-   "gust_ms": 17.0,
-   "wind_direction_deg": 38,
+   "temp_c": 24.9,
+   "feels_c": 22.1,
+   "wind_ms": 13.04,
+   "gust_ms": 17.5,
+   "wind_direction_deg": 41,
    "pressure_hpa": 1014.7,
-   "cloud_pct": 36,
+   "cloud_pct": 45,
    "precip_mm": 0.0,
    "weather_code": 1,
-   "time_utc": "2026-12-17T16:30",
+   "time_utc": "2026-12-17T16:45",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-17T16:41:06Z"
+   "fetched_utc": "2026-12-17T16:49:16Z"
   }
  },
  "approach": {
@@ -75,7 +75,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 8.2,
+   "age_days": 8.3,
    "illumination": 0.59,
    "phase": "first quarter"
   },
@@ -83,11 +83,11 @@
   "civil_place": "Fernando de Noronha",
   "civil_country": "Brazil",
   "sunrise_utc": "2026-12-17T08:02",
-  "sunset_utc": "2026-12-17T19:10",
+  "sunset_utc": "2026-12-17T19:11",
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1059,
+  "points": 1060,
   "distance_nm": 5284.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
