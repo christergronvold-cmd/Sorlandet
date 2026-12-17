@@ -2,25 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-17T17:55:39Z",
+ "updated_utc": "2026-12-17T18:03:46Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 16.65589,
-  "lon": -25.18696,
-  "sog_kn": 7.3,
-  "cog_deg": 199,
-  "heading_deg": null,
-  "seen_utc": "2026-12-17T17:06:19Z",
-  "source": "foundation",
+  "ais_src": "TER",
+  "lat": 16.55383,
+  "lon": -25.21979,
+  "sog_kn": 10.1,
+  "cog_deg": 201.3,
+  "heading_deg": 198,
   "nav_status": 8,
-  "nav_status_utc": "2026-12-17T17:06:19Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-17T17:53:11Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-17T17:53:11Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-17T17:06:19Z",
+  "heard_utc": "2026-12-17T17:53:11Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -41,37 +44,37 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-17T17:54:08Z",
+  "fetched_utc": "2026-12-17T18:02:14Z",
   "sea": {
-   "wave_height_m": 2.26,
-   "wave_direction_deg": 17,
-   "wave_period_s": 8.5,
-   "swell_height_m": 1.02,
-   "swell_period_s": 11.0,
-   "wind_wave_height_m": 1.7,
+   "wave_height_m": 2.34,
+   "wave_direction_deg": 18,
+   "wave_period_s": 8.55,
+   "swell_height_m": 1.04,
+   "swell_period_s": 12.8,
+   "wind_wave_height_m": 1.78,
    "sea_temp_c": 26.0,
-   "time_utc": "2026-12-17T17:45"
+   "time_utc": "2026-12-17T18:00"
   },
   "air": {
-   "temp_c": 24.9,
-   "feels_c": 23.1,
-   "wind_ms": 11.71,
-   "gust_ms": 15.6,
-   "wind_direction_deg": 40,
-   "pressure_hpa": 1014.6,
-   "cloud_pct": 16,
+   "temp_c": 25.2,
+   "feels_c": 23.4,
+   "wind_ms": 11.63,
+   "gust_ms": 15.4,
+   "wind_direction_deg": 44,
+   "pressure_hpa": 1014.5,
+   "cloud_pct": 6,
    "precip_mm": 0.0,
    "weather_code": 0,
-   "time_utc": "2026-12-17T17:45",
+   "time_utc": "2026-12-17T18:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-17T17:54:08Z"
+   "fetched_utc": "2026-12-17T18:02:14Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Mindelo",
   "nm": 17.8,
-  "why": "moving, 17.8 nm from Mindelo"
+  "why": "due to sail from Mindelo today"
  },
  "sun": {
   "moon": {
@@ -87,8 +90,8 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1062,
-  "distance_nm": 5289.4,
+  "points": 1063,
+  "distance_nm": 5295.8,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
