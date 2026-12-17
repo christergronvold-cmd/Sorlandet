@@ -2,21 +2,18 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-17T15:54:02Z",
+ "updated_utc": "2026-12-17T16:02:08Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "TER",
   "lat": 16.79291,
   "lon": -25.12435,
   "sog_kn": 6.6,
-  "cog_deg": 209.8,
-  "heading_deg": 209,
-  "nav_status": 8,
-  "destination": "CV MIN",
-  "draught_m": 4.1,
+  "cog_deg": 210,
+  "heading_deg": null,
   "seen_utc": "2026-12-17T15:52:30Z",
-  "source": "vesselfinder",
+  "source": "foundation",
+  "nav_status": 8,
   "nav_status_utc": "2026-12-17T15:52:30Z"
  },
  "voyage": {
@@ -44,7 +41,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-17T15:52:30Z",
+  "fetched_utc": "2026-12-17T16:00:36Z",
   "sea": {
    "wave_height_m": 1.7,
    "wave_direction_deg": 15,
@@ -53,28 +50,28 @@
    "swell_period_s": 10.85,
    "wind_wave_height_m": 1.26,
    "sea_temp_c": 25.7,
-   "time_utc": "2026-12-17T15:45"
+   "time_utc": "2026-12-17T16:00"
   },
   "air": {
    "temp_c": 25.3,
-   "feels_c": 22.8,
+   "feels_c": 22.7,
    "wind_ms": 12.84,
    "gust_ms": 17.0,
    "wind_direction_deg": 37,
-   "pressure_hpa": 1014.9,
-   "cloud_pct": 0,
+   "pressure_hpa": 1014.8,
+   "cloud_pct": 1,
    "precip_mm": 0.0,
    "weather_code": 0,
-   "time_utc": "2026-12-17T15:45",
+   "time_utc": "2026-12-17T16:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-17T15:52:30Z"
+   "fetched_utc": "2026-12-17T16:00:36Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Mindelo",
-  "nm": 4.4,
-  "why": "due to sail from Mindelo today"
+  "nm": 9.5,
+  "why": "moving, 9.5 nm from Mindelo"
  },
  "sun": {
   "moon": {
