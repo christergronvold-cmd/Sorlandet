@@ -2,25 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-17T15:45:52Z",
+ "updated_utc": "2026-12-17T15:54:02Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 16.88267,
-  "lon": -25.06628,
-  "sog_kn": 9.6,
-  "cog_deg": 224,
-  "heading_deg": null,
-  "seen_utc": "2026-12-17T15:00:21Z",
-  "source": "foundation",
+  "ais_src": "TER",
+  "lat": 16.79291,
+  "lon": -25.12435,
+  "sog_kn": 6.6,
+  "cog_deg": 209.8,
+  "heading_deg": 209,
   "nav_status": 8,
-  "nav_status_utc": "2026-12-17T15:00:21Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-17T15:52:30Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-17T15:52:30Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-17T15:00:21Z",
+  "heard_utc": "2026-12-17T15:52:30Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -41,37 +44,37 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-17T15:44:21Z",
+  "fetched_utc": "2026-12-17T15:52:30Z",
   "sea": {
-   "wave_height_m": 1.36,
-   "wave_direction_deg": 25,
-   "wave_period_s": 7.05,
-   "swell_height_m": 0.58,
-   "swell_period_s": 9.55,
-   "wind_wave_height_m": 1.08,
-   "sea_temp_c": 25.6,
-   "time_utc": "2026-12-17T15:30"
+   "wave_height_m": 1.7,
+   "wave_direction_deg": 15,
+   "wave_period_s": 8.05,
+   "swell_height_m": 0.86,
+   "swell_period_s": 10.85,
+   "wind_wave_height_m": 1.26,
+   "sea_temp_c": 25.7,
+   "time_utc": "2026-12-17T15:45"
   },
   "air": {
-   "temp_c": 26.4,
-   "feels_c": 25.5,
-   "wind_ms": 9.71,
-   "gust_ms": 16.7,
-   "wind_direction_deg": 32,
-   "pressure_hpa": 1015.4,
-   "cloud_pct": 5,
+   "temp_c": 25.3,
+   "feels_c": 22.8,
+   "wind_ms": 12.84,
+   "gust_ms": 17.0,
+   "wind_direction_deg": 37,
+   "pressure_hpa": 1014.9,
+   "cloud_pct": 0,
    "precip_mm": 0.0,
    "weather_code": 0,
-   "time_utc": "2026-12-17T15:30",
+   "time_utc": "2026-12-17T15:45",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-17T15:44:21Z"
+   "fetched_utc": "2026-12-17T15:52:30Z"
   }
  },
  "approach": {
   "on": true,
   "port": "Mindelo",
   "nm": 4.4,
-  "why": "moving, 4.4 nm from Mindelo"
+  "why": "due to sail from Mindelo today"
  },
  "sun": {
   "moon": {
@@ -79,16 +82,16 @@
    "illumination": 0.59,
    "phase": "first quarter"
   },
-  "civil_timezone": "Atlantic/Cape_Verde",
-  "civil_place": "Mindelo",
-  "civil_country": "Cape Verde",
+  "civil_timezone": "America/Noronha",
+  "civil_place": "Fernando de Noronha",
+  "civil_country": "Brazil",
   "sunrise_utc": "2026-12-17T08:02",
-  "sunset_utc": "2026-12-17T19:09",
+  "sunset_utc": "2026-12-17T19:10",
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1057,
-  "distance_nm": 5274.1,
+  "points": 1058,
+  "distance_nm": 5280.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
