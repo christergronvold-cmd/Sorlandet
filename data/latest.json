@@ -2,25 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-17T17:23:12Z",
+ "updated_utc": "2026-12-17T17:31:18Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 16.67597,
-  "lon": -25.17933,
-  "sog_kn": 7.0,
-  "cog_deg": 205,
-  "heading_deg": null,
-  "seen_utc": "2026-12-17T16:55:59Z",
-  "source": "foundation",
+  "ais_src": "TER",
+  "lat": 16.65589,
+  "lon": -25.18696,
+  "sog_kn": 7.3,
+  "cog_deg": 198.8,
+  "heading_deg": 201,
   "nav_status": 8,
-  "nav_status_utc": "2026-12-17T16:55:59Z"
+  "destination": "CV MIN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-17T17:06:19Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-17T17:06:19Z"
  },
  "voyage": {
   "destination": "CV MIN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-17T16:55:59Z",
+  "heard_utc": "2026-12-17T17:06:19Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -41,30 +44,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-17T17:21:41Z",
+  "fetched_utc": "2026-12-17T17:29:46Z",
   "sea": {
-   "wave_height_m": 2.06,
-   "wave_direction_deg": 11,
-   "wave_period_s": 8.65,
-   "swell_height_m": 1.0,
-   "swell_period_s": 11.7,
-   "wind_wave_height_m": 1.5,
-   "sea_temp_c": 25.8,
+   "wave_height_m": 2.24,
+   "wave_direction_deg": 17,
+   "wave_period_s": 8.5,
+   "swell_height_m": 1.04,
+   "swell_period_s": 10.95,
+   "wind_wave_height_m": 1.68,
+   "sea_temp_c": 26.0,
    "time_utc": "2026-12-17T17:15"
   },
   "air": {
-   "temp_c": 24.9,
-   "feels_c": 22.2,
-   "wind_ms": 13.03,
-   "gust_ms": 17.5,
-   "wind_direction_deg": 42,
+   "temp_c": 25.0,
+   "feels_c": 23.1,
+   "wind_ms": 11.63,
+   "gust_ms": 15.5,
+   "wind_direction_deg": 39,
    "pressure_hpa": 1014.7,
-   "cloud_pct": 47,
+   "cloud_pct": 41,
    "precip_mm": 0.0,
    "weather_code": 1,
    "time_utc": "2026-12-17T17:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-17T17:21:41Z"
+   "fetched_utc": "2026-12-17T17:29:46Z"
   }
  },
  "approach": {
@@ -76,7 +79,7 @@
  "sun": {
   "moon": {
    "age_days": 8.3,
-   "illumination": 0.59,
+   "illumination": 0.6,
    "phase": "first quarter"
   },
   "civil_timezone": "America/Noronha",
@@ -87,8 +90,8 @@
   "daylight_hours": 11.1
  },
  "stats": {
-  "points": 1061,
-  "distance_nm": 5288.1,
+  "points": 1062,
+  "distance_nm": 5289.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
