@@ -2,20 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-18T22:46:00Z",
+ "updated_utc": "2026-12-18T23:18:55Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 12.807605,
-  "lon": -25.844366666666666,
-  "sog_kn": 8.0,
-  "cog_deg": 186,
-  "heading_deg": null,
-  "seen_utc": "2026-12-18T21:35:10Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "lat": 12.61701,
+  "lon": -25.86596,
+  "sog_kn": 7.5,
+  "cog_deg": 179.9,
+  "heading_deg": 177,
   "nav_status": 8,
-  "nav_status_utc": "2026-12-18T20:33:30Z"
+  "seen_utc": "2026-12-18T23:07:30Z",
+  "source": "pelyr.com",
+  "nav_status_utc": "2026-12-18T23:07:30Z"
  },
  "voyage": {
   "destination": "CV MIN",
@@ -42,30 +41,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-18T22:42:28Z",
+  "fetched_utc": "2026-12-18T23:15:22Z",
   "sea": {
-   "wave_height_m": 2.86,
+   "wave_height_m": 2.82,
    "wave_direction_deg": 16,
-   "wave_period_s": 9.2,
-   "swell_height_m": 1.8,
-   "swell_period_s": 7.4,
-   "wind_wave_height_m": 1.28,
-   "sea_temp_c": 26.7,
-   "time_utc": "2026-12-18T22:30"
+   "wave_period_s": 9.25,
+   "swell_height_m": 1.72,
+   "swell_period_s": 8.45,
+   "wind_wave_height_m": 1.18,
+   "sea_temp_c": 26.8,
+   "time_utc": "2026-12-18T23:15"
   },
   "air": {
-   "temp_c": 26.1,
-   "feels_c": 26.3,
-   "wind_ms": 9.08,
-   "gust_ms": 11.9,
-   "wind_direction_deg": 57,
-   "pressure_hpa": 1014.8,
-   "cloud_pct": 4,
+   "temp_c": 26.0,
+   "feels_c": 26.2,
+   "wind_ms": 9.18,
+   "gust_ms": 12.1,
+   "wind_direction_deg": 56,
+   "pressure_hpa": 1014.7,
+   "cloud_pct": 6,
    "precip_mm": 0.0,
    "weather_code": 0,
-   "time_utc": "2026-12-18T22:30",
+   "time_utc": "2026-12-18T23:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-18T22:42:28Z"
+   "fetched_utc": "2026-12-18T23:15:22Z"
   }
  },
  "approach": {
@@ -85,8 +84,8 @@
   "daylight_hours": 11.4
  },
  "stats": {
-  "points": 1070,
-  "distance_nm": 5522.9,
+  "points": 1073,
+  "distance_nm": 5534.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
