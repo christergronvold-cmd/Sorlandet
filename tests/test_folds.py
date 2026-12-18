@@ -34,8 +34,10 @@ ROOT = Path(__file__).resolve().parent.parent
 fails = []
 
 # The five that did not fold, and the keys they fold under.
-MUST = {"plan": "Voyage plan", "clock": "the clock on board",
-        "weather": "Weather where she is", "progress": "Voyage progress",
+# 18 December 2026: the clock and "Weather where she is" became "Time & daylight" and
+# "How rough is it?".
+MUST = {"plan": "Voyage plan", "time": "the clock and daylight",
+        "rough": "How rough is it?", "progress": "Voyage progress",
         "ahead": "the forecast along her course"}
 
 tmp = Path(tempfile.mkdtemp()) / "site"
@@ -95,7 +97,7 @@ with sync_playwright() as pw:
     # Shut two of them, by the summary a reader would actually click, then come back.
     # Only the ones that are there: when a card does not fold at all the check below says
     # so in words, which is more use than a click that times out.
-    for key in ("weather", "progress"):
+    for key in ("rough", "progress"):
         where = f'details[data-fold="{key}"] > summary'
         if pg.locator(where).count():
             pg.click(where)
@@ -130,15 +132,15 @@ if early:
     fails.append(f"shut on a first visit, with nobody having asked: {early}")
 
 # The choice is per card, kept, and does not spill onto the others.
-for key in ("weather", "progress"):
+for key in ("rough", "progress"):
     if after.get(key) is not False:
         fails.append(f"{key} did not stay shut when the reader came back")
-for key in ("plan", "clock", "ahead"):
+for key in ("plan", "time", "ahead"):
     if after.get(key) is not True:
         fails.append(f"{key} was shut too - one card's choice is closing another's")
 
 print(f"{len(cards)} cards on the page, {len(keys)} of them foldable;"
-      f" shut weather and progress, came back to"
+      f" shut rough and progress, came back to"
       f" {sorted(k for k, v in after.items() if not v)}.")
 if fails:
     print("FAILURES")

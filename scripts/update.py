@@ -6333,6 +6333,78 @@ def round_listen_seconds(listen: int, approach: dict, budget_s: str = "") -> int
     return out
 
 
+# ------------------------------------------------------------- is this rough, for here?
+#
+# "Er dette farlig?" - 18 December 2026. Three metres of sea and a fresh breeze look
+# alarming as numbers on a page at home, and say nothing on their own about whether that
+# is an ordinary December day in the trades or something she is fighting. So the page
+# compares what she has now with what is normal at THIS place at THIS time of year: ten
+# years of hourly wind and waves (ERA5, through Open-Meteo's archive and marine APIs),
+# for the same weeks of the year, at the nearest whole degree.
+#
+# A whole degree is sixty miles, a day's sailing. Climate does not change faster than
+# that, so it is fetched again only when she moves into another square or the window of
+# weeks has slid on: about once a day at sea, never at a quay. Asked for at her own
+# position, not the middle of the square, which near a coast can be dry land.
+NORMALS = DATA / "normals.json"
+NORMALS_YEARS = range(2016, 2026)      # ten full years
+NORMALS_HALF_DAYS = 15                 # +-15 days around today: the same month, roughly
+NORMALS_STEPS = list(range(0, 101, 5))  # the percentiles kept: 0, 5, ... 100
+
+
+def _quantiles(vals: list) -> list | None:
+    """The values at NORMALS_STEPS percent, from sorted data; None when there is none."""
+    v = sorted(x for x in vals if x is not None)
+    if len(v) < 50:
+        return None
+    return [round(v[min(len(v) - 1, int(round(q / 100 * (len(v) - 1))))], 2)
+            for q in NORMALS_STEPS]
+
+
+def fetch_normals(lat: float, lon: float, force: bool = False) -> dict | None:
+    """What wind and waves are normal here for these weeks of the year. Cached; see above."""
+    cell = [round(lat), round(lon)]
+    today = now_utc().date()
+    held = read_json(NORMALS, {}) or {}
+    if not force and held.get("cell") == cell and held.get("centre"):
+        try:
+            drift = abs((today - datetime.strptime(held["centre"], "%Y-%m-%d").date()).days)
+        except ValueError:
+            drift = 999
+        if drift <= 3 and held.get("wind_ms") and held.get("wave_m"):
+            return held
+    wind, wave = [], []
+    for year in NORMALS_YEARS:
+        try:
+            mid = today.replace(year=year)
+        except ValueError:                       # 29 February
+            mid = today.replace(year=year, day=28)
+        a = (mid - timedelta(days=NORMALS_HALF_DAYS)).isoformat()
+        b = (mid + timedelta(days=NORMALS_HALF_DAYS)).isoformat()
+        air = get_json("https://archive-api.open-meteo.com/v1/archive?" + urllib.parse.urlencode({
+            "latitude": round(lat, 2), "longitude": round(lon, 2), "hourly": "wind_speed_10m",
+            "wind_speed_unit": "ms", "start_date": a, "end_date": b, "timezone": "UTC"}),
+            timeout=40)
+        sea = get_json("https://marine-api.open-meteo.com/v1/marine?" + urllib.parse.urlencode({
+            "latitude": round(lat, 2), "longitude": round(lon, 2), "hourly": "wave_height",
+            "start_date": a, "end_date": b, "timezone": "UTC"}), timeout=40)
+        wind += ((air or {}).get("hourly") or {}).get("wind_speed_10m") or []
+        wave += ((sea or {}).get("hourly") or {}).get("wave_height") or []
+    qw, qv = _quantiles(wind), _quantiles(wave)
+    if not qw and not qv:
+        print("  ! normals: the archive gave nothing for this square - keeping what we had",
+              file=sys.stderr)
+        return held or None
+    out = {"cell": cell, "centre": today.isoformat(), "half_days": NORMALS_HALF_DAYS,
+           "years": [NORMALS_YEARS[0], NORMALS_YEARS[-1]], "steps": NORMALS_STEPS,
+           "wind_ms": qw, "wave_m": qv, "hours": {"wind": len(wind), "wave": len(wave)},
+           "source": "ERA5 via Open-Meteo", "fetched_utc": iso(now_utc())}
+    write_json(NORMALS, out)
+    print(f"  -> normals for {cell[0]}°, {cell[1]}° around {today:%d %b}: wind median"
+          f" {qw[10] if qw else '-'} m/s, waves median {qv[10] if qv else '-'} m")
+    return out
+
+
 def main() -> int:
     global LISTEN_SECONDS, APPROACH_ON
     api_key = os.environ.get("AISSTREAM_API_KEY", "").strip()
@@ -6552,6 +6624,13 @@ def main() -> int:
     # If a weather service is down, keep the previous reading instead of blanking the
     # cards on the page - within limits, see settle_weather.
     weather = settle_weather(weather, previous)
+    # ...and what is normal here, so the page can say whether this is rough FOR HERE.
+    if not demo:
+        try:
+            fetch_normals(lat, lon)
+        except Exception as exc:
+            print(f"  ! normals failed ({type(exc).__name__}: {exc}) - carrying on",
+                  file=sys.stderr)
 
     # ---- what the crew typed in: destination, ETA, draught
     #

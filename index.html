@@ -103,6 +103,15 @@
     letter-spacing:.06em; text-transform:uppercase;
   }
   .wgroup + .wgroup{padding-top:2px}
+  .rough-verdict{font-size:17px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+  .rough-verdict i{width:11px;height:11px;border-radius:50%;flex:none}
+  .rough-row{display:grid;grid-template-columns:9.5em 1fr;gap:10px;padding:6px 0;
+    border-top:1px solid var(--line, rgba(127,127,127,.18));font-size:14px;line-height:1.45}
+  .rough-row > span{color:var(--muted)}
+  .timecols{columns:2 300px;column-gap:32px}
+  .timecols .row, .timecols details{break-inside:avoid}
+  .rough-foot{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
+  @media (max-width:520px){.rough-row{grid-template-columns:1fr;gap:2px}}
   /* The live view, above the map, on the hour or so she is actually coming in. It is the
      only thing on the page that is worth more than the map itself, and only then. */
   .feed{
@@ -1369,7 +1378,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "92da8e2804";
+const BUILD = "7e69ca6e0b";
 
 async function checkForNewBuild() {
   try {
@@ -3070,10 +3079,129 @@ function hideDownCameras(plan, status) {
     if (q.cameras) q.cameras = q.cameras.filter(c => !c.probe || (status && status[c.probe] && status[c.probe].up));
 }
 
+// ---- "How rough is it?"
+//
+// "Er dette farlig?" - 18 December 2026. Three metres of sea reads as alarming on a page at
+// home and says nothing on its own: is that an ordinary December day in the trades, or
+// something unusual? So the weather is put beside three things a parent can weigh: what is
+// normal at this spot at this time of year (ten years of hourly ERA5, data/normals.json),
+// what she has already had on this voyage (data/history.json), and where the next day is
+// going (data/ahead.json). It explains; it does not grade danger, which it cannot know.
+let NORMALS = null;
+
+// Where a value falls among the stored percentiles (0, 5, ... 100), interpolated.
+function pctOf(qs, v) {
+  if (!qs || v == null) return null;
+  const step = 100 / (qs.length - 1);
+  if (v <= qs[0]) return 0;
+  if (v >= qs[qs.length - 1]) return 100;
+  for (let i = 1; i < qs.length; i++) {
+    if (v <= qs[i]) {
+      const span = qs[i] - qs[i - 1];
+      return (i - 1) * step + (span > 0 ? (v - qs[i - 1]) / span : 0.5) * step;
+    }
+  }
+  return 100;
+}
+
+// The standard Beaufort description of the sea itself, for a reader who has never seen it.
+const SEA_LOOK = ["sea like a mirror", "ripples, no crests", "small wavelets",
+  "large wavelets, a few scattered whitecaps", "small waves, fairly frequent whitecaps",
+  "moderate, longer waves, many whitecaps, some spray",
+  "large waves forming, white foam crests everywhere, some spray",
+  "sea heaps up, foam blown in streaks", "moderately high waves, crests break into spindrift",
+  "high waves, dense streaks of foam, spray may affect visibility",
+  "very high waves with long overhanging crests, the sea looks white",
+  "exceptionally high waves", "air filled with foam and spray"];
+const bftOf = ms => {
+  const lim = [0.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7];
+  for (let i = 0; i < lim.length; i++) if (ms < lim[i]) return i;
+  return 12;
+};
+
+function roughCard(air, sea, history, ahead, here, inPort, airNote = "") {
+  if (inPort || !air || sea.wave_height_m == null && air.wind_ms == null) return "";
+  const wave = sea.wave_height_m, wind = air.wind_ms;
+  const n = NORMALS;
+  // Normals for a square she has left behind are for somewhere else.
+  const near = n && n.cell && here && Math.abs(n.cell[0] - here.lat) <= 1.5
+               && Math.abs(n.cell[1] - here.lon) <= 1.5;
+  const pw = near ? pctOf(n.wave_m, wave) : null;
+  const pv = near ? pctOf(n.wind_ms, wind) : null;
+  const month = near && n.centre
+    ? new Date(n.centre + "T12:00:00Z").toLocaleString("en-GB", { month: "long", timeZone: "UTC" })
+    : null;
+  const usual = qs => qs ? `${N(qs[5])}–${N(qs[15])}` : "–";      // 25th to 75th percentile
+  const top = Math.max(pw ?? -1, pv ?? -1);
+
+  const verdict =
+      top < 0   ? null
+    : top < 35  ? ["Calmer than usual for here", "#3b9c6e"]
+    : top < 75  ? ["An ordinary day for here", "#3b9c6e"]
+    : top < 90  ? ["A bit livelier than usual for here", "#c9a227"]
+    : top < 98  ? ["Rougher than usual for here", "#d9822b"]
+    :             ["Unusually rough for here", "#c8553d"];
+  const share = p => p >= 50
+    ? `${p >= 99 ? "more than 99" : Math.round(p)} % of ${month} hours here have had less`
+    : `${p <= 1 ? "more than 99" : Math.round(100 - p)} % of ${month} hours here have had more`;
+
+  // The voyage so far: on how many days has she had a bigger sea than this?
+  const days = (history.days || []).filter(x => x.max_wave_m != null);
+  const today = new Date().toISOString().slice(0, 10);
+  const past = days.filter(x => x.date !== today);
+  let voyage = "";
+  if (wave != null && past.length >= 5) {
+    const bigger = past.filter(x => x.max_wave_m > wave).length;
+    const big = past.reduce((a, x) => x.max_wave_m > a.max_wave_m ? x : a, past[0]);
+    const when = new Date(big.date + "T12:00:00Z").toLocaleString("en-GB",
+      { day: "numeric", month: "short", timeZone: "UTC" });
+    voyage = bigger === 0
+      ? `The biggest sea of the voyage so far (${past.length} days). Until today the most was ${N(big.max_wave_m)} m, on ${when}.`
+      : `She has had bigger seas on ${bigger} of ${past.length} days so far — the most was ${N(big.max_wave_m)} m, on ${when}.`;
+  }
+
+  // The next day, from the forecast along her route.
+  let next = "";
+  const pts = ((ahead && ahead.points) || []).filter(q => q.hours > 0 && q.hours <= 24);
+  if (pts.length && wave != null) {
+    const mw = Math.max(...pts.map(q => q.wave_m ?? 0));
+    const mv = Math.max(...pts.map(q => q.wind_ms ?? 0));
+    const last = pts[pts.length - 1];
+    const trend = last.wave_m == null ? "" : last.wave_m < wave * 0.85 ? "easing"
+                : last.wave_m > wave * 1.15 ? "building" : "much the same";
+    next = trend === "easing" ? `Easing — down to about ${N(last.wave_m)} m by this time tomorrow.`
+         : trend === "building" ? `Building — up to about ${N(mw)} m within the day, wind to ${N(mv)} m/s.`
+         : trend ? `Much the same — waves up to ${N(mw)} m, wind up to ${N(mv)} m/s.` : "";
+  }
+
+  const b = wind != null ? bftOf(wind) : null;
+  const look = b != null ? `Force ${b}: ${SEA_LOOK[b]}.` : "";
+  const line = (label, body) => body
+    ? `<div class="rough-row"><span>${label}</span><div>${body}</div></div>` : "";
+  const body = `
+    ${airNote ? `<div class="air-note rough-foot" style="margin:-4px 0 8px">${airNote}</div>` : ""}
+    ${verdict ? `<div class="rough-verdict"><i style="background:${verdict[1]}"></i>${verdict[0]}</div>` : ""}
+    ${line("Waves", wave == null ? "" : `<b>${N(wave)} m</b>${pw != null
+        ? ` — ${share(pw)}. Usual: ${usual(n.wave_m)} m.` : ""}`)}
+    ${line("Wind", wind == null ? "" : `<b>${N(wind)} m/s</b>${pv != null
+        ? ` — ${share(pv)}. Usual: ${usual(n.wind_ms)} m/s.` : ""}`)}
+    ${line("Swell", sea.swell_height_m == null ? "" : `${N(sea.swell_height_m)} m, every ${
+        N(sea.swell_period_s, 0)} s — the long, rolling sea from far away, under the waves the wind makes here.`)}
+    ${line("What it looks like", look)}
+    ${line("This voyage", voyage)}
+    ${line("Next 24 hours", next)}
+    ${near ? `<div class="rough-foot">“Here” is the same weeks of the year at this spot, every
+      hour of ${n.years[0]}–${n.years[1]} (ERA5 via Open-Meteo). “Usual” is the middle half of
+      those hours. This compares; it cannot say what is safe — that is the captain’s call.</div>` : ""}`;
+  // In the clock's old place beside the Voyage plan, at the same width.
+  return boardcard("How rough is it?", body,
+    { key: "rough", open: true, note: verdict ? verdict[0].toLowerCase() : "" });
+}
+
 async function load() {
   const bust = "?v=" + Date.now();
   const [latest, track, plan, wind, waves, history, ahead, wakeFile, courseFile,
-         orbitFile, shoreFile, camStatus, pendingFile, movesFile] = await Promise.all([
+         orbitFile, shoreFile, camStatus, pendingFile, movesFile, normalsFile] = await Promise.all([
     fetch("data/latest.json" + bust).then(r => r.json()),
     fetch("data/track.json" + bust).then(r => r.json()).catch(() => ({ points: [] })),
     fetch("data/ports.json" + bust).then(r => r.json()).catch(() => ({ ports: [] })),
@@ -3090,8 +3218,10 @@ async function load() {
     (/(^|[?&])review($|[=&])/.test(location.search)
       ? fetch("data/pending.json" + bust).then(r => r.json()).catch(() => null)
       : Promise.resolve(null)),
-    fetch("data/moves.json" + bust).then(r => r.json()).catch(() => null)
+    fetch("data/moves.json" + bust).then(r => r.json()).catch(() => null),
+    fetch("data/normals.json" + bust).then(r => r.json()).catch(() => null)
   ]);
+  NORMALS = normalsFile;
   hideDownCameras(plan, camStatus);
   render(latest, track, plan, history, ahead, wakeFile, courseFile, orbitFile, shoreFile,
          pendingFile, movesFile);
@@ -3781,7 +3911,9 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   // Sunrise and sunset are computed at HER position, so putting them in her own clock is
   // more use than putting them in a port's: this is the daylight the crew actually gets.
   const sun = d.sun || {}, moon = sun.moon || {};
-  let boardCard = "";
+  // The clock used to be a card of its own beside the plan; since 18 December it is a
+  // block in the weather card, and its place beside the plan is "How rough is it?".
+  let timeRows = "";
   if (p.lon !== undefined && !waiting) {
     const zone = Math.round(p.lon / 15);            // hours ahead of UTC
     const label = `UTC${zone >= 0 ? "+" : ""}${zone}`;
@@ -3845,21 +3977,10 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     };
     const zoneGap = sOff - zone;
 
-    boardCard = boardcard(tz ? `Clock in ${shorePort.name}` : "Ship's clock", `
-      <div class="big" id="shipclock">--:--</div>
-      <div style="color:var(--muted);font-size:13px;margin:-2px 0 8px">
-        ${tz ? `${sLabel} · ${sVsYou}` : `nautical zone ${label} · ${vsYou}`}
-        <details class="why"><summary>${tz ? "which clock is this"
-                                            : "why this is an estimate"}</summary>
-          ${tz ? `This is the time ashore in ${shorePort.name} — the real zone, summer time
-          and all — because that is the clock anyone ringing them, or watching for them on a
-          harbour camera, is working to. Her own day runs on the nautical zone below, which
-          can be an hour or more away from it.`
-          : `Ships set their clocks by nautical zones, fifteen degrees of longitude each,
-          and this is worked out from her longitude the same way.`}
-          A master may in any case hold a zone through a passage, or shift the clocks at a
-          convenient hour rather than the moment a meridian goes by.
-        </details></div>
+    timeRows = `
+      ${row(tz ? `<span title="Ashore in ${shorePort.name}">Local time</span>` : "Ship's time",
+        `<b id="shipclock">--:--</b><span style="color:var(--muted)"> · ${
+          tz ? `${sLabel} · ${sVsYou}` : `nautical zone ${label} · ${vsYou}`}</span>`)}
       ${tz ? row("Her own clock", `nautical zone ${label}` +
         `<span style="color:var(--muted)"> · ${
           zoneGap === 0 ? "the same ashore"
@@ -3870,11 +3991,17 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
       ${row("Sunrise", shoreFromUTC(sun.sunrise_utc))}
       ${row("Sunset", shoreFromUTC(sun.sunset_utc))}
       ${row("Daylight", sun.daylight_hours ? `${sun.daylight_hours} h` : "–")}
-      ${row("Moon", moon.phase ? `${moon.phase} · ${Math.round(moon.illumination * 100)}% lit` : "–")}`,
-      // No note: the one thing worth putting here is the time, and the time on this card
-      // is written by a script every second. A stamp from page build would be wrong by the
-      // time anybody read it.
-      { key: "clock", open: true });
+      ${row("Moon", moon.phase ? `${moon.phase} · ${Math.round(moon.illumination * 100)}% lit` : "–")}
+      <details class="why" style="font-size:12px;color:var(--muted)"><summary>${
+        tz ? "which clock is this" : "why this is an estimate"}</summary>
+        ${tz ? `This is the time ashore in ${shorePort.name} — the real zone, summer time
+        and all — because that is the clock anyone ringing them is working to. Her own day
+        runs on the nautical zone, which can be an hour or more away from it.`
+        : `Ships set their clocks by nautical zones, fifteen degrees of longitude each,
+        and this is worked out from her longitude the same way.`}
+        A master may in any case hold a zone through a passage, or shift the clocks at a
+        convenient hour rather than the moment a meridian goes by.
+      </details>`;
 
     clearInterval(window.__clock);
     const tick = () => {
@@ -4844,30 +4971,16 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     if (air.source === "met.no") bits.push("wind and air from MET Norway");
     return bits.join(" · ");
   })();
-  const wgroup = (name, body) =>
-    `<div class="wgroup"><h3>${name}</h3>${body}</div>`;
-  const weatherCard = wideCard("Weather where she is" + NOWCHIP, waiting
-    ? row("Status", "waiting for position")
-    : `${airNote ? `<div class="air-note" style="font-size:12px;color:var(--muted);`
-                   + `margin:-4px 0 8px">${airNote}</div>` : ""}<div class="wcols">
-        ${wgroup(`Wind · ${beaufort(air.wind_ms)}`, `
-          ${row("Speed", `${N(air.wind_ms)} m/s`)}
-          ${row("From", `${compass(air.wind_direction_deg)} (${N(air.wind_direction_deg, 0)}°)`)}
-          ${row("Gusts", `${N(air.gust_ms)} m/s`)}
-          ${row("Pressure", `${N(air.pressure_hpa, 0)} hPa`)}`)}
-        ${wgroup("Sea", `
-          ${row("Waves", `${N(sea.wave_height_m)} m`)}
-          ${row("Swell", `${N(sea.swell_height_m)} m / ${N(sea.swell_period_s, 0)} s`)}
-          ${row("Wave direction", compass(sea.wave_direction_deg))}
-          ${row("Sea temperature", `${N(sea.sea_temp_c)} °C`)}`)}
-        ${wgroup(`Air${sky && sky.text ? ` · ${sky.text}` : ""}`, `
-          ${row("Temperature", `${sky ? `<span class="sky" title="${sky.text}">${sky.ic}</span> ` : ""}${N(air.temp_c)} °C`)}
-          ${row("Feels like", `${N(air.feels_c)} °C`)}
-          ${row("Cloud cover", `${N(air.cloud_pct, 0)} %`)}
-          ${row("Precipitation", `${N(air.precip_mm)} mm`)}`)}
-      </div>`,
-    { key: "weather", open: true,
-      note: waiting ? "" : beaufort(air.wind_ms) });
+  // "Weather where she is" was a card here until 18 December: "Alt det ligger jo i selve
+  // kartet." Wind, waves and air are in the strip and on the map; the sea's own story is
+  // "How rough is it?". What is left is the clock and the daylight, which were a card of
+  // their own beside the plan before that.
+  // The weather's credit line (MET Norway, or a held reading's age) rides on "How rough is
+  // it?"; that card is not shown in port, so there it comes here instead.
+  const noteHere = airNote && leg.inPort
+    ? `<div class="air-note rough-foot" style="margin:-4px 0 8px">${airNote}</div>` : "";
+  const timeCard = timeRows ? wideCard("Time &amp; daylight",
+    `${noteHere}<div class="timecols">${timeRows}</div>`, { key: "time", open: true }) : "";
 
   // ---- the five figures, above the map
   //
@@ -4935,14 +5048,15 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     // The rest of the voyage it does not exist, and the page opens on the plan as before.
     cameraCard,
     planCard,
-    boardCard,
+    roughCard(waiting ? null : air, sea, history, ahead,
+              { lat: p.lat, lon: p.lon }, leg.inPort, airNote),
 
     // Wind, Sea and Air used to be three cards side by side, each led by a big number.
     // Those three big numbers are now in the strip at the top of the page, where they are
     // the answer to "what is it like out there" at a glance - which left three cards whose
     // headline had been lifted out and whose remaining rows are all the same subject:
     // the weather where she is, this hour. So they are one card, in three named blocks.
-    weatherCard,
+    timeCard,
 
     progressCard,
     aheadCard,
