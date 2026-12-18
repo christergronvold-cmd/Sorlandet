@@ -886,6 +886,14 @@ VF_QUIET_H = float(os.environ.get("VF_QUIET_H", "6"))
 # the whole point is to catch the hour it happens. On 22 October the free feeds went
 # from 23:20 to 05:42 without a word, and she was due alongside at ten.
 VF_WATCH_MIN = float(os.environ.get("VF_WATCH_MIN", "60"))
+# ...and on the day she is due to SAIL, closer still. 17 December, Mindelo: asked at 13:27
+# (moored, 0.0 kn), asked again at 14:33 - by then 1.2 nm out at 5.8 knots under sail. She
+# had gone at about 14:15 and the notice went at 14:35, twenty minutes after. An hour is
+# fine for catching an arrival; a departure is the moment itself. A ship at a quay is
+# heard by the shore stations all the time, so every ask here returns a position and costs
+# a credit - ten minutes is about 145 a day at most, less once she has gone and the under-
+# way spacing takes over. "Hva blir regnestykket med hvert 10 min?" - "Ja gjør det".
+VF_DEPART_MIN = float(os.environ.get("VF_DEPART_MIN", "10"))
 # How near a port she must be for a fresh fix to change which CAMERA is open. Inside
 # this, the cadence is set by what she is doing; outside it, by VF_SEA_H below.
 VF_NEAR_NM = float(os.environ.get("VF_NEAR_NM", "50"))
@@ -1064,6 +1072,12 @@ def _move_expected_today(reach: list) -> bool:
     """
     today = today_iso()
     return any(q.get(k) == today for q in (reach or []) for k in ("arrive", "depart"))
+
+
+def _sail_expected_today(reach: list) -> bool:
+    """Is today the day the plan says she sails from a port within reach?"""
+    today = today_iso()
+    return any(q.get("depart") == today for q in (reach or []))
 
 
 def _lying_still(track_points: list) -> bool:
@@ -1320,13 +1334,20 @@ def poll_vesselfinder_while_empty(seconds: float, pot: dict, lock, plan_ports: l
     to say so every few minutes instead of once a round. The first position found ends
     it: the receipt then no longer says "nothing new", and the gate goes back to spacing.
     """
+    # ...and on the day she is due to sail, for the whole round. The gate keeps its own
+    # spacing (VF_DEPART_MIN); this only gives it the chance to be asked more than once a
+    # round. 17 December: she left Mindelo at about 14:15 and nothing asked until 14:33.
+    try:
+        sailing = _sail_expected_today(_ports_in_reach(plan_ports, track_points))
+    except Exception:
+        sailing = False
     end = time.monotonic() + seconds
     while not stop.wait(VF_EMPTY_RETRY_MIN * 60):
         if time.monotonic() >= end:
             return
         rec = read_json(VF_STATE, {}) or {}
-        if not (rec.get("nothing_new_utc")
-                and rec["nothing_new_utc"] >= (rec.get("asked_utc") or "")):
+        if not sailing and not (rec.get("nothing_new_utc")
+                                and rec["nothing_new_utc"] >= (rec.get("asked_utc") or "")):
             return
         with lock:
             have = [pot[t] for t in sorted(pot)]
@@ -1340,7 +1361,8 @@ def poll_vesselfinder_while_empty(seconds: float, pot: dict, lock, plan_ports: l
             with lock:
                 for pt in got:
                     pot.setdefault(pt["seen_utc"], pt)
-            return
+            if not sailing:
+                return
 
 
 def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) -> list:
@@ -1427,6 +1449,8 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
         print(f"  * VesselFinder budget: {budget_line}")
     elif _going_somewhere(track_points):
         wait_min, state = VF_MOVING_MIN, "under way"
+    elif _sail_expected_today(reach):
+        wait_min, state = VF_DEPART_MIN, "lying still on the day she is due to sail"
     elif _move_expected_today(reach):
         wait_min, state = VF_WATCH_MIN, "lying still on a day she is due to move"
     elif port is not None and any(port is q for q in passages):
@@ -1457,7 +1481,10 @@ def fetch_from_vesselfinder(have: list, plan_ports: list, track_points: list) ->
     # said "last seen 5 hours ago". An empty answer is a gap in THEIR coverage, usually
     # short, not a position bought - and it cost nothing. So after one, ask again every
     # round until she is heard.
-    fresh_enough_min = wait_min              # what a fix may be aged before satellite pays
+    # What a fix may be aged before satellite pays. On sailing day the ten-minute spacing
+    # is about catching her go, and a shore fix twenty minutes old is no reason to spend
+    # ten credits on the satellites - so there it is the hour-long watch, as before.
+    fresh_enough_min = VF_WATCH_MIN if wait_min == VF_DEPART_MIN else wait_min
     if (at_sea and receipt.get("nothing_new_utc")
             and receipt["nothing_new_utc"] >= (receipt.get("asked_utc") or "")):
         wait_min = min(wait_min, VF_EMPTY_RETRY_MIN)
