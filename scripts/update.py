@@ -3084,8 +3084,15 @@ def merge_recovered(points: list) -> list:
     """
     extra = (read_json(RECOVERED, {}) or {}).get("points") or []
     have = {pt.get("t") for pt in points}
+    # Newest wins everywhere, so a misread time in the future would hold every real
+    # position off the page - and keep VesselFinder from being asked - until it came round.
+    limit = now_utc() + timedelta(minutes=5)
+    late = [pt["t"] for pt in extra if pt.get("t") and parse_iso(pt["t"]) > limit]
+    if late:
+        print(f"  ! {RECOVERED.name}: left out, in the future: {', '.join(late)}",
+              file=sys.stderr)
     new = [dict(pt) for pt in extra
-           if pt.get("t") and pt["t"] not in have
+           if pt.get("t") and pt["t"] not in have and pt["t"] not in late
            and pt.get("lat") is not None and pt.get("lon") is not None]
     if not new:
         return points
@@ -5758,8 +5765,13 @@ def _where_she_is(position: dict, points: list) -> tuple[dict, float, float]:
             if not position.get("seen_utc") or newest_t > parse_iso(position["seen_utc"]):
                 position = dict(position, lat=points[-1]["lat"], lon=points[-1]["lon"],
                                 sog_kn=points[-1].get("sog"), cog_deg=points[-1].get("cog"),
-                                heading_deg=None, seen_utc=points[-1]["t"])
-                print("  -> position taken from the newest track point")
+                                heading_deg=None, seen_utc=points[-1]["t"],
+                                # Not the older fix's source and flags: they are not its own.
+                                source=points[-1].get("by") or "track",
+                                sog_derived=bool(points[-1].get("d")))
+                print("  -> position taken from the newest track point"
+                      f" ({points[-1].get('by') or 'track'}, {points[-1]['t']}); what was heard"
+                      " this round is older and only fills in the track")
         except Exception:
             pass
     return position, float(position["lat"]), float(position["lon"])
@@ -6423,7 +6435,10 @@ def main() -> int:
     demo = not streams
 
     track = read_json(TRACK, {"mmsi": MMSI, "ship": SHIP_NAME, "points": []})
-    points = track.get("points") or []
+    # The hand-entered positions go in FIRST, before anything asks how long ago she was
+    # heard. Merged only at the end, a screenshot from five minutes ago was unknown to the
+    # VesselFinder gate, which could then pay for a position older than the one we had.
+    points = merge_recovered(track.get("points") or [])
     previous = read_json(LATEST, {})
 
     # How long this round may listen. Short near a port while she moves (approach_mode),
