@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-19T05:24:02Z",
+ "updated_utc": "2026-12-19T05:56:58Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 11.942018333333333,
-  "lon": -25.915876666666666,
-  "sog_kn": 6.8,
-  "cog_deg": 184,
+  "lat": 11.86114,
+  "lon": -25.922648333333335,
+  "sog_kn": 7.0,
+  "cog_deg": 185,
   "heading_deg": null,
-  "seen_utc": "2026-12-19T04:59:29Z",
+  "seen_utc": "2026-12-19T05:41:30Z",
   "source": "foundation",
   "sog_derived": true,
   "nav_status": 8,
@@ -46,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-19T05:20:31Z",
+  "fetched_utc": "2026-12-19T05:53:25Z",
   "sea": {
    "wave_height_m": 2.64,
    "wave_direction_deg": 16,
    "wave_period_s": 9.25,
-   "swell_height_m": 1.64,
-   "swell_period_s": 7.6,
-   "wind_wave_height_m": 1.12,
-   "sea_temp_c": 27.0,
-   "time_utc": "2026-12-19T05:15"
+   "swell_height_m": 1.7,
+   "swell_period_s": 7.7,
+   "wind_wave_height_m": 1.1,
+   "sea_temp_c": 27.1,
+   "time_utc": "2026-12-19T05:45"
   },
   "air": {
-   "temp_c": 25.8,
-   "feels_c": 25.7,
-   "wind_ms": 9.01,
+   "temp_c": 26.0,
+   "feels_c": 25.8,
+   "wind_ms": 8.9,
    "gust_ms": 11.6,
-   "wind_direction_deg": 54,
-   "pressure_hpa": 1013.2,
-   "cloud_pct": 38,
+   "wind_direction_deg": 53,
+   "pressure_hpa": 1013.4,
+   "cloud_pct": 61,
    "precip_mm": 0.0,
-   "weather_code": 1,
-   "time_utc": "2026-12-19T05:15",
+   "weather_code": 2,
+   "time_utc": "2026-12-19T05:45",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-19T05:20:31Z"
+   "fetched_utc": "2026-12-19T05:53:25Z"
   }
  },
  "approach": {
@@ -78,7 +78,7 @@
  "sun": {
   "moon": {
    "age_days": 9.8,
-   "illumination": 0.74,
+   "illumination": 0.75,
    "phase": "waxing gibbous"
   },
   "civil_timezone": "America/Noronha",
@@ -89,8 +89,8 @@
   "daylight_hours": 11.4
  },
  "stats": {
-  "points": 1079,
-  "distance_nm": 5575.0,
+  "points": 1080,
+  "distance_nm": 5579.9,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
