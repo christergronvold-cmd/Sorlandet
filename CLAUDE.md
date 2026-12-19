@@ -17,6 +17,11 @@ Når du har committa og alle testane er grøne, push sjølv:
 
 Er éin eller fleire testar raude, skal du ikkje pushe. Sei frå kva som feila.
 
+Unntak: en commit som bare legger til punkter i `data/recovered.json` (posisjon fra
+MarineTraffic-skjermbilde, se under) trenger ikke hele testpakken. Der holder sjekken i
+steg 5 nedenfor, så posisjonen kommer raskt ut. Endres noen annen fil i samme commit,
+gjelder hovedregelen.
+
 ## Språk
 
 Commit-meldinger og annen norsk tekst skrives på bokmål, aldri nynorsk. Svar Christer på
@@ -38,7 +43,12 @@ Når Christer limer inn et skjermbilde av fartøykortet til Sørlandet fra Marin
 4. Ikke rør `track.json` eller `latest.json`. Jobben skriver dem selv. En push som endrer
    `data/recovered.json` starter `.github/workflows/fast-publish.yml`, som avbryter runden
    som går og starter en ny. Da er punktet båtens posisjon på siden etter noen minutter.
-5. Commit («Posisjon fra MarineTraffic <tid> UTC»), kjør testene og push.
+5. Sjekk før commit, i stedet for hele testpakken:
+
+       python3 -c "import json; d=json.load(open('data/recovered.json')); assert all(-90<=p['lat']<=90 and -180<=p['lon']<=180 and p['t'].endswith('Z') for p in d['points'])" && git diff --stat
+
+   Diffen skal bare vise `data/recovered.json`, og bare de nye linjene (filen har innrykk 1).
+   Commit («Posisjon fra MarineTraffic <tid> UTC») og push.
 6. Endringen må havne på `main`, for det er bare `main` jobben og siden leser. En skyøkt
    (Claude Code fra telefonen eller claude.ai/code) står på en egen `claude/...`-gren.
    Push derfor rett til main:
