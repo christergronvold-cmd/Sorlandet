@@ -19,7 +19,8 @@ Er éin eller fleire testar raude, skal du ikkje pushe. Sei frå kva som feila.
 
 ## Språk
 
-Commit-meldinger og annen norsk tekst skrives på bokmål, aldri nynorsk.
+Commit-meldinger og annen norsk tekst skrives på bokmål, aldri nynorsk. Svar Christer på
+bokmål, også i skyøkter fra telefonen.
 
 ## Posisjon fra MarineTraffic-skjermbilde
 
@@ -34,6 +35,18 @@ Når Christer limer inn et skjermbilde av fartøykortet til Sørlandet fra Marin
    Sør og vest er negative tall. Sorter `points` på `t`.
 3. Rimelighetssjekk mot siste punkt i `data/latest.json`: avstand delt på tid skal gi en
    fart som passer med farten på kortet. Spør før du committer hvis det ikke stemmer.
-4. Ikke rør `track.json` eller `latest.json`. Jobben skriver dem selv og fletter inn
-   punktet i neste runde (innen ca. 20 minutter), og da blir det båtens posisjon på siden.
-5. Commit («Posisjon fra MarineTraffic <tid> UTC»), kjør testene og push som vanlig.
+4. Ikke rør `track.json` eller `latest.json`. Jobben skriver dem selv. En push som endrer
+   `data/recovered.json` starter `.github/workflows/fast-publish.yml`, som avbryter runden
+   som går og starter en ny. Da er punktet båtens posisjon på siden etter noen minutter.
+5. Commit («Posisjon fra MarineTraffic <tid> UTC»), kjør testene og push.
+6. Endringen må havne på `main`, for det er bare `main` jobben og siden leser. En skyøkt
+   (Claude Code fra telefonen eller claude.ai/code) står på en egen `claude/...`-gren.
+   Push derfor rett til main:
+
+       git pull --rebase origin main && git push origin HEAD:main
+
+   Ikke lag pull request for dette. Blir push til main avvist, eller kan ikke testene
+   kjøres (for eksempel fordi Playwright eller Chromium mangler), si det rett ut til
+   Christer i stedet for å late som det er gjort.
+7. Fortell Christer kort hvilken posisjon og hvilket tidspunkt du leste av, og at den
+   vises i appen om noen minutter.

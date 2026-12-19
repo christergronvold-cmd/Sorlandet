@@ -1,0 +1,70 @@
+name: Publish hand-entered position now
+
+# When Christer sends a MarineTraffic screenshot, the position goes into
+# data/recovered.json (see CLAUDE.md). Without this, it waits for the chain in update.yml
+# to finish its current 29-minute listen and pull - up to half an hour.
+#
+# So a push that touches data/recovered.json cancels the run that is working and starts a
+# fresh one at once. A fresh run begins with its quick first pass (20 seconds of
+# listening), which merges recovered.json and saves - the position is on the page a few
+# minutes after the push.
+#
+# What the cancel costs: whatever the streams heard in the unfinished round. At sea that
+# is little, and the foundation's feed reaches days back, so the next round fills it in.
+#
+# Only one chain may exist. The cancelled run's own "Start the next run" step may also
+# dispatch a successor; both land in the concurrency group "position", where only the
+# newest pending run survives. Pushes by the bot use GITHUB_TOKEN and never trigger this.
+
+on:
+  push:
+    branches: [main]
+    paths: [data/recovered.json]
+
+permissions:
+  actions: write
+
+concurrency:
+  group: fast-publish
+  cancel-in-progress: true
+
+jobs:
+  restart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Cancel the run that is working
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ids=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "Update position" \
+                  --status in_progress --json databaseId --jq '.[].databaseId' || true)
+          for id in $ids; do
+            echo "cancelling run $id"
+            gh run cancel "$id" --repo "$GITHUB_REPOSITORY" || true
+          done
+          # Wait until it has really stopped, so the new run does not queue behind it.
+          for i in $(seq 1 36); do
+            left=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "Update position" \
+                     --status in_progress --json databaseId --jq 'length' || echo 0)
+            [ "${left:-0}" -eq 0 ] && break
+            sleep 5
+          done
+          echo "runs still working: ${left:-0}"
+
+      - name: Start a fresh run
+        env:
+          TOKEN: ${{ secrets.DISPATCH_TOKEN || github.token }}
+        run: |
+          code=$(curl -sS -o /tmp/out.txt -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"hours":"5.5","chain":"yes"}}')
+          if [ "$code" = "204" ]; then
+            echo "Fresh run requested - its quick first pass publishes the position."
+          else
+            echo "Could not start a fresh run (HTTP $code):"; cat /tmp/out.txt
+            exit 1
+          fi
