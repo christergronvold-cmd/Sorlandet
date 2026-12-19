@@ -1,5 +1,5 @@
 {
- "note": "Positions that were heard but never reached main - 4 December 2026, when every push from 12:50 to 15:03 UTC stopped on a rebase conflict. Recovered from the run's own log, one per round, position and time only. scripts/update.py merges them into track.json and skips any time already there, so this file can stay.",
+ "note": "Positions put in by hand. 4 December 2026: positions heard but never reached main, when every push from 12:50 to 15:03 UTC stopped on a rebase conflict - recovered from the run's own log. From 19 December 2026 also positions Christer reads off MarineTraffic and sends as screenshots (marked \"by\": \"marinetraffic\"). scripts/update.py merges them into track.json and skips any time already there, so this file can stay.",
  "points": [
   {
    "t": "2026-12-04T12:48:01Z",
@@ -70,6 +70,14 @@
    "lon": -15.40475,
    "sog": null,
    "cog": null
+  },
+  {
+   "t": "2026-12-19T11:07:00Z",
+   "lat": 11.2067,
+   "lon": -25.9683,
+   "sog": 7.0,
+   "cog": 183,
+   "by": "marinetraffic"
   }
  ]
 }
