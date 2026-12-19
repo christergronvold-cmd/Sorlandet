@@ -12,8 +12,8 @@ from pathlib import Path
 page = Path(__file__).resolve().parent.parent / "index.html"
 text = page.read_text(encoding="utf-8")
 
-neutral = re.sub(r'const BUILD = "[^"]*"', 'const BUILD = ""', text)
-digest = hashlib.sha1(neutral.encode("utf-8")).hexdigest()[:10]
+neutral = re.sub(r'const BUILD = "[^"]*";', 'const BUILD = "";', text)
+digest = hashlib.sha256(neutral.encode("utf-8")).hexdigest()[:10]
 
 new, n = re.subn(r'const BUILD = "[^"]*"', f'const BUILD = "{digest}"', text, count=1)
 if not n:

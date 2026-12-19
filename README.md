@@ -17,6 +17,8 @@ data/wind.json                wind forecast grid around the ship  <- written by 
 data/waves.json               wave forecast grid around the ship  <- written by the script
 data/history.json             one row per day: strongest wind, highest wave  <- written by the script
 data/wake.json                hour by hour: where she was and the weather there  <- written by the script
+data/keel.json                the seabed along this leg and the nearest Argo robot  <- written by the script
+scripts/keel.py               fetches those two
 data/course.json              the fastest sailing course and its tacks  <- written by the script
 scripts/sailrouter.py         the polar diagram and the isochrone router
 scripts/orbithunter.py        finds the satellite passes that covered her
@@ -508,6 +510,11 @@ same figure in bold, which reads as "that day, there, is the worst so far". The 
 that would suit "wave" better: teal came out 10.3 OKLab ΔE from the blue in dark mode,
 under the 15 floor, so the two would have been hard to tell apart. Rose passes every
 computable check - lightness band, chroma floor, CVD separation, contrast - in both themes.
+
+**Under the keel** draws the seabed along the leg she is on, with her on top, and the nearest
+Argo float with the temperatures it measured. The files are renewed every six hours or when the
+leg changes (`scripts/keel.py`); the page works out where she is along the line by itself. The
+card is hidden in port, and when she is more than 60 nm off the line in the file.
 
 **Share** shows a QR code for the page, a copy-link button and a ready-made message for a
 parents' group. If the address changes, run `python3 scripts/make_qr.py <new-url>`.
@@ -1057,6 +1064,8 @@ harmless and can be deleted.
 | Wind grid for the map | [Open-Meteo Forecast](https://open-meteo.com), multi-location | none |
 | Wave grid for the map | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api), multi-location | none |
 | Weather she has already sailed through | the same two endpoints with `past_days` | none |
+| Seabed along the leg | GEBCO 2020 via [OpenTopoData](https://www.opentopodata.org) | none |
+| Temperature down to 2,000 m | [Argo](https://argo.ucsd.edu) floats via [Ifremer ERDDAP](https://erddap.ifremer.fr) | none |
 | Map tiles | OpenStreetMap | none |
 | Satellite imagery | [NASA GIBS](https://worldview.earthdata.nasa.gov) - GOES-East, VIIRS | none |
 
