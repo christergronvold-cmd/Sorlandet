@@ -112,6 +112,18 @@
   .timecols .row, .timecols details{break-inside:avoid}
   .rough-foot{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
   @media (max-width:520px){.rough-row{grid-template-columns:1fr;gap:2px}}
+  .keel{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:8px 22px;margin-bottom:8px}
+  @media (max-width:760px){.keel{grid-template-columns:minmax(0,1fr)}}
+  .keel h3{margin:0 0 4px;font-size:13px;font-weight:600}
+  .keel svg{display:block;width:100%;touch-action:pan-y;font-size:11px}
+  .keel svg text{fill:var(--muted)}
+  .keel svg text.in{fill:#fff}
+  .keel svg text.ink{fill:var(--ink);font-weight:600}
+  .keel-read{min-height:1.5em;font-size:13px;color:var(--muted);margin-top:4px}
+  .keel-table{font-size:13px;margin-top:8px}
+  .keel-table table{border-collapse:collapse;margin-top:6px}
+  .keel-table td,.keel-table th{padding:2px 16px 2px 0;text-align:right;font-weight:400}
+  .keel-table th{color:var(--muted)}
   /* The live view, above the map, on the hour or so she is actually coming in. It is the
      only thing on the page that is worth more than the map itself, and only then. */
   .feed{
@@ -1378,7 +1390,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "7e69ca6e0b";
+const BUILD = "d006df5ba9";
 
 async function checkForNewBuild() {
   try {
@@ -3198,10 +3210,180 @@ function roughCard(air, sea, history, ahead, here, inPort, airNote = "") {
     { key: "rough", open: true, note: verdict ? verdict[0].toLowerCase() : "" });
 }
 
+// ------------------------------------------------------- under the keel
+// data/keel.json (scripts/keel.py): the seabed along this leg from GEBCO, and the nearest
+// Argo float with the temperature it measured on its way up.
+let KEEL = null;
+const SHIP_M = 64;
+const int = v => Math.round(v).toLocaleString("en-GB");
+
+// Read a value off [[x, y], ...] sorted on x; null outside it.
+function readOff(line, x) {
+  for (let i = 1; i < line.length; i++) {
+    const [a, u] = line[i - 1], [b, v] = line[i];
+    if (x >= a && x <= b) return u == null || v == null ? null : u + (v - u) * (b > a ? (x - a) / (b - a) : 0);
+  }
+  return null;
+}
+
+// Where she is on that leg now. Null when the file is for another leg than the one she is on.
+function keelState(p) {
+  const k = KEEL;
+  if (!k || !k.points || k.points.length < 2 || p.lat == null) return null;
+  const line = k.points.map(q => [q[0], q[1]]), total = k.points[k.points.length - 1][2];
+  const at = pos => {
+    const a = alongLeg(line, pos);
+    return { x: a.covered / a.legLength * total, off: a.offRoute };
+  };
+  const ship = at([p.lat, p.lon]);
+  if (ship.off > 60) return null;
+  const bed = k.points.map(q => [q[2], q[3]]);
+  const depth = readOff(bed, ship.x);
+  if (depth == null) return null;
+  const f = k.float;
+  const robot = f && f.profile && f.profile.length > 1
+    ? { ...f, x: at([f.lat, f.lon]).x, away: nm([p.lat, p.lon], [f.lat, f.lon]) } : null;
+  return { from: k.from, to: k.to, total, bed, x: ship.x, depth, robot };
+}
+
+function keelCard(s) {
+  if (!s) return "";
+  const line = (label, body) => body
+    ? `<div class="rough-row"><span>${label}</span><div>${body}</div></div>` : "";
+  const known = s.bed.filter(q => q[1] != null);
+  const deep = known.reduce((a, q) => q[1] > a[1] ? q : a);
+  const togo = deep[0] - s.x;
+  const last = known.filter(q => q[0] >= s.total - 30);
+  const foot = last.reduce((a, q) => q[1] > a[1] ? q : a);
+  const r = s.robot, t = z => readOff(r.profile, z);
+  const top = r && r.profile[0], end = r && r.profile[r.profile.length - 1];
+  const table = known.filter((q, i) => i % 24 === 0 || i === known.length - 1);
+  return wideCard("Under the keel", `
+    <div class="keel">
+      <div><h3>The seabed from ${s.from} to ${s.to}</h3>
+        <div id="keelbed"></div>
+        <div class="keel-read" id="keelread"></div></div>
+      ${r ? `<div><h3>How cold it gets on the way down</h3><div id="keeltemp"></div></div>` : ""}
+    </div>
+    ${line("Below her now", `<b>${int(s.depth)} m</b> of water — about ${
+      int(s.depth / SHIP_M)} Sørlandets end to end, straight down.`)}
+    ${line("Deepest on this leg", `${int(deep[1])} m, ${Math.abs(togo) < 10 ? "about where she is now"
+      : `${int(Math.abs(togo))} nm ${togo > 0 ? "ahead of her" : "behind her"}`}.`)}
+    ${foot[1] > 1500 ? line("The last stretch", `The seabed climbs from ${int(foot[1])} m to the shallows off ${
+      s.to} in only ${int(s.total - foot[0])} nm.`) : ""}
+    ${r ? line("The robot", `The nearest reporting Argo float, no. ${r.id}, came up ${int(r.away)} nm from where she is now, ${
+      ago(r.t)}. It drifts with the current, dives, and sends its readings by satellite when it
+      surfaces. It is the orange dot on the map.`) : ""}
+    ${r ? line("What it felt", `<b>${N(top[1])} °C</b> near the surface${t(100) != null
+      ? `, ${N(t(100))} °C at 100 m` : ""}${t(1000) != null ? `, ${N(t(1000))} °C at 1,000 m` : ""} and <b>${
+      N(end[1])} °C</b> at ${int(end[0])} m.`) : ""}
+    <details class="keel-table"><summary>Show the depths as a table</summary>
+      <table><tr><th>nm from ${s.from}</th><th>depth, m</th></tr>${
+        table.map(q => `<tr><td>${int(q[0])}</td><td>${int(q[1])}</td></tr>`).join("")}</table></details>
+    <div class="rough-foot">Depth is stretched enormously: to true scale, the whole ocean here would be
+      one thin line. Seabed: GEBCO 2020, not for navigation. Temperature: collected and made
+      freely available by the International Argo Program. The robot is drawn abreast of where it last came up.</div>`,
+    { key: "keel", open: true, note: `${int(s.depth)} m` });
+}
+
+function drawKeel(s) {
+  const el = document.getElementById("keelbed");
+  if (!s || !el) return;
+  const read = document.getElementById("keelread");
+  const rest = "Touch or point at the drawing to read the depth.";
+  const draw = () => {
+    const W = el.clientWidth;
+    if (!W) return;                                  // folded away; drawn when it opens
+    const H = 270, L0 = 54, R = 8, T = 40, B = 22;
+    const max = Math.ceil(Math.max(...s.bed.map(q => q[1] || 0)) / 1000 + .15) * 1000;
+    const X = v => L0 + v / s.total * (W - L0 - R), Y = z => T + z / max * (H - T - B);
+    const path = s.bed.filter(q => q[1] != null).map(q => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`);
+    const ticks = [];
+    for (let z = 0; z <= max; z += max > 4000 ? 2000 : 1000) ticks.push(z);
+    const sx = X(s.x), flip = sx > W * .6, r = s.robot;
+    const rx = r && X(Math.max(0, Math.min(s.total, r.x)));
+    const ry = r && Y(Math.min(r.deepest_m, readOff(s.bed, r.x) ?? r.deepest_m));
+    const rflip = rx > W * .6;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" tabindex="0" role="img"
+        aria-label="Seabed from ${s.from} to ${s.to}. ${int(s.depth)} metres below her now.">
+      <defs><linearGradient id="keelsea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4b9fd0"/><stop offset=".3" stop-color="#1a659b"/>
+        <stop offset="1" stop-color="#08294a"/></linearGradient></defs>
+      <rect x="${L0}" y="${T}" width="${W - L0 - R}" height="${H - T - B}" fill="url(#keelsea)"/>
+      ${ticks.map(z => `<text x="${L0 - 6}" y="${Y(z) + 4}" text-anchor="end">${z ? int(z) + " m" : "0"}</text>
+        ${z ? `<line x1="${L0}" x2="${W - R}" y1="${Y(z)}" y2="${Y(z)}" stroke="#fff" opacity=".16"/>` : ""}`).join("")}
+      <polygon points="${L0},${H - B} ${path.join(" ")} ${W - R},${H - B}" fill="#8b8172"/>
+      <polyline points="${path.join(" ")}" fill="none" stroke="#c9bda8" stroke-width="2" stroke-linejoin="round"/>
+      ${r ? `<line x1="${rx}" x2="${rx}" y1="${T}" y2="${ry}" stroke="#ffb27d" stroke-width="2"/>
+        <circle cx="${rx}" cy="${ry}" r="6" fill="#b5541b" stroke="#fff" stroke-width="2"/>
+        <text class="in" x="${rx + (rflip ? -11 : 11)}" y="${ry + 4}" text-anchor="${rflip ? "end" : "start"}">robot, ${int(r.deepest_m)} m</text>` : ""}
+      <line x1="${sx}" x2="${sx}" y1="${T}" y2="${Y(s.depth)}" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <text class="in" x="${sx - 7}" y="${Y(s.depth * .78)}" text-anchor="end">${int(s.depth)} m</text>
+      <g transform="translate(${sx} ${T})" fill="var(--ink)">
+        <path d="M-14 -5H15L11 1H-11Z"/><path d="M-9 -7V-21L-2 -7ZM-1 -7V-25L6 -7ZM7 -7V-20L13 -7Z"/></g>
+      <text class="ink" x="${sx + (flip ? -20 : 20)}" y="${T - 10}" text-anchor="${flip ? "end" : "start"}">Sørlandet</text>
+      <text x="${L0}" y="${H - 6}">${s.from}</text>
+      <text x="${W - R}" y="${H - 6}" text-anchor="end">${s.to}</text>
+      <line id="keelhair" y1="${T}" y2="${H - B}" stroke="#fff" opacity="0"/>
+    </svg>`;
+    const svg = el.firstElementChild, hair = svg.querySelector("#keelhair");
+    let nmAt = s.x;
+    const show = (x, z) => {
+      nmAt = Math.max(0, Math.min(s.total, x));
+      const d = readOff(s.bed, nmAt);
+      if (d == null) return;
+      hair.setAttribute("x1", X(nmAt)); hair.setAttribute("x2", X(nmAt));
+      hair.setAttribute("opacity", ".8");
+      const c = r && z != null && z < d ? readOff(r.profile, z) : null;
+      read.textContent = `${int(nmAt)} nm from ${s.from}: ${int(d)} m to the bottom` +
+        (c != null ? ` · about ${N(c)} °C at ${int(z)} m where the robot was` : "");
+    };
+    const hide = () => { hair.setAttribute("opacity", "0"); read.textContent = rest; };
+    const move = e => {
+      const b = svg.getBoundingClientRect();
+      show((e.clientX - b.left - L0) / (W - L0 - R) * s.total,
+           (e.clientY - b.top - T) / (H - T - B) * max);
+    };
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerdown", move);
+    svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", e => {
+      const step = { ArrowLeft: -10, ArrowRight: 10 }[e.key];
+      if (step) { e.preventDefault(); show(nmAt + step); }
+    });
+    read.textContent = rest;
+
+    const te = document.getElementById("keeltemp");
+    if (!te || !r) return;
+    const w = te.clientWidth, pr = r.profile, zMax = 2000, cMax = 30;
+    const x = c => L0 + c / cMax * (w - L0 - 14), y = z => T + z / zMax * (H - T - B);
+    const marks = [pr[0], [1000, readOff(pr, 1000)], pr[pr.length - 1]].filter(q => q[1] != null);
+    te.innerHTML = `<svg viewBox="0 0 ${w} ${H}" height="${H}" role="img"
+        aria-label="Temperature from ${N(pr[0][1])} degrees near the surface to ${N(pr[pr.length - 1][1])} at ${int(pr[pr.length - 1][0])} metres.">
+      ${[0, 500, 1000, 1500, 2000].map(z => `<text x="${L0 - 6}" y="${y(z) + 4}" text-anchor="end">${z ? int(z) + " m" : "0"}</text>
+        <line x1="${L0}" x2="${w - 14}" y1="${y(z)}" y2="${y(z)}" stroke="var(--line)"/>`).join("")}
+      ${[0, 10, 20, 30].map(c => `<text x="${x(c)}" y="${H - 6}" text-anchor="middle">${c}°</text>`).join("")}
+      <polyline points="${pr.map(q => `${x(q[1]).toFixed(1)},${y(q[0]).toFixed(1)}`).join(" ")}" fill="none"
+        stroke="var(--chart-a)" stroke-width="2" stroke-linejoin="round"/>
+      ${marks.map((q, i) => `<circle cx="${x(q[1])}" cy="${y(q[0])}" r="4" fill="var(--chart-a)" stroke="var(--panel)" stroke-width="2"/>
+        <text class="ink" x="${i ? x(q[1]) + 10 : x(q[1])}" y="${i ? y(q[0]) - 6 : y(q[0]) - 10}" text-anchor="${i ? "start" : "middle"}">${N(q[1])} °C</text>`).join("")}
+      ${pr.map((q, i) => `<circle cx="${x(q[1])}" cy="${y(q[0])}" r="9" fill="transparent"><title>${N(q[1])} °C at ${int(q[0])} m</title></circle>`).join("")}
+    </svg>`;
+  };
+  draw();
+  if (drawKeel.watch) drawKeel.watch.disconnect();
+  let seen = el.clientWidth;
+  drawKeel.watch = new ResizeObserver(() => {
+    if (el.clientWidth !== seen) { seen = el.clientWidth; draw(); }
+  });
+  drawKeel.watch.observe(el);
+}
+
 async function load() {
   const bust = "?v=" + Date.now();
   const [latest, track, plan, wind, waves, history, ahead, wakeFile, courseFile,
-         orbitFile, shoreFile, camStatus, pendingFile, movesFile, normalsFile] = await Promise.all([
+         orbitFile, shoreFile, camStatus, pendingFile, movesFile, normalsFile, keelFile] = await Promise.all([
     fetch("data/latest.json" + bust).then(r => r.json()),
     fetch("data/track.json" + bust).then(r => r.json()).catch(() => ({ points: [] })),
     fetch("data/ports.json" + bust).then(r => r.json()).catch(() => ({ ports: [] })),
@@ -3219,8 +3401,10 @@ async function load() {
       ? fetch("data/pending.json" + bust).then(r => r.json()).catch(() => null)
       : Promise.resolve(null)),
     fetch("data/moves.json" + bust).then(r => r.json()).catch(() => null),
-    fetch("data/normals.json" + bust).then(r => r.json()).catch(() => null)
+    fetch("data/normals.json" + bust).then(r => r.json()).catch(() => null),
+    fetch("data/keel.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null)
   ]);
+  KEEL = keelFile;
   NORMALS = normalsFile;
   hideDownCameras(plan, camStatus);
   render(latest, track, plan, history, ahead, wakeFile, courseFile, orbitFile, shoreFile,
@@ -3547,6 +3731,16 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   if (said) {
     statusEl.innerHTML = said.text + (said.since
       ? ` <small>· since ${fmtTime(said.since)}</small>` : "");
+  }
+  const keel = waiting || leg.inPort ? null : keelState(p);
+  if (keel && keel.robot) {
+    const r = keel.robot;
+    layers.push(L.circleMarker([r.lat, r.lon], { radius: 7, color: "#fff", weight: 2,
+        fillColor: "#b5541b", fillOpacity: 1 })
+      .bindTooltip("Argo ocean robot")
+      .bindPopup(`<b>Argo ocean robot ${r.id}</b><br>Came up here ${fmtTime(r.t)} UTC<br>` +
+        `Measured the sea down to ${r.deepest_m.toLocaleString("en-GB")} m`)
+      .addTo(map));
   }
   if (p.lat !== undefined && !waiting) {
     layers.push(L.marker([p.lat, p.lon], { icon: shipIcon(p.heading_deg ?? p.cog_deg) })
@@ -5050,6 +5244,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     planCard,
     roughCard(waiting ? null : air, sea, history, ahead,
               { lat: p.lat, lon: p.lon }, leg.inPort, airNote),
+    keelCard(keel),
 
     // Wind, Sea and Air used to be three cards side by side, each led by a big number.
     // Those three big numbers are now in the strip at the top of the page, where they are
@@ -5076,6 +5271,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
 
   wireSharing();
   rememberFolds();
+  drawKeel(keel);
 
   document.getElementById("stamp").textContent = d?.approach?.on
     ? " She is coming in or going out: the page refreshes itself every minute."
