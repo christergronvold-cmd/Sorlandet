@@ -4651,7 +4651,7 @@ def build_course(lat: float, lon: float, points: list | None = None) -> None:
         import polar as PL
         stored = read_json(POLAR, None)
         if stored:
-            table = PL.blended_table(stored, SR.boat_speed)
+            table = PL.blended_table(stored, SR.builtin_speed)
             if table.learned_bins:
                 SR.use_learned_polar(table)
                 print(f"  -> course: steering by {table.learned_bins} measured wind angles, "

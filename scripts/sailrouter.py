@@ -91,26 +91,33 @@ def use_learned_polar(speed_fn) -> None:
     _SPEED_CACHE.clear()
 
 
+def builtin_speed(twa: float, tws: float) -> float:
+    """The estimated polar alone, never the learned one.
+
+    This is what a learned polar must fall back on. It used to be handed boat_speed, which
+    asks the learned polar first - so from the day one wind angle had been learned, every
+    other angle went round in a ring until Python gave up, and the map had no sailing
+    course on the way to Fernando de Noronha in December 2026.
+    """
+    twa = abs(((twa + 180) % 360) - 180)          # fold onto 0..180
+    if twa < NO_GO:
+        return 0.0
+    per_row = [_interp(tws, TWS_COLS, POLAR[r]) for r in TWA_ROWS]
+    return min(MAX_SPEED, max(0.0, _interp(twa, TWA_ROWS, per_row)))
+
+
 def boat_speed(twa: float, tws: float) -> float:
     """Speed through the water at a true wind angle and speed, in knots."""
     twa = abs(((twa + 180) % 360) - 180)          # fold onto 0..180
     if twa < NO_GO:
         return 0.0
-    if _LEARNED is not None:
-        key = (int(twa + 0.5), int(tws * 2 + 0.5))
-        hit = _SPEED_CACHE.get(key)
-        if hit is None:
-            hit = min(MAX_SPEED, max(0.0, float(_LEARNED(twa, tws))))
-            _SPEED_CACHE[key] = hit
-        return hit
     key = (int(twa + 0.5), int(tws * 2 + 0.5))
     hit = _SPEED_CACHE.get(key)
-    if hit is not None:
-        return hit
-    per_row = [_interp(tws, TWS_COLS, POLAR[r]) for r in TWA_ROWS]
-    out = min(MAX_SPEED, max(0.0, _interp(twa, TWA_ROWS, per_row)))
-    _SPEED_CACHE[key] = out
-    return out
+    if hit is None:
+        hit = (builtin_speed(twa, tws) if _LEARNED is None
+               else min(MAX_SPEED, max(0.0, float(_LEARNED(twa, tws)))))
+        _SPEED_CACHE[key] = hit
+    return hit
 
 
 def best_vmg_angle(tws: float, to_wind: bool = True) -> tuple[float, float]:
