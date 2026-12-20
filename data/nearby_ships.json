@@ -1,18 +1,37 @@
 {
- "generated_utc": "2026-12-20T12:36:24Z",
+ "generated_utc": "2026-12-20T13:09:27Z",
  "source": "aisstream.io, openwaters.io, pelyr.com",
  "by_source": {
   "aisstream.io": 0,
   "openwaters.io": 0,
-  "pelyr.com": 0
+  "pelyr.com": 1
  },
  "centre": [
   8.055,
   -25.925
  ],
  "radius_nm": 30.0,
- "ships": [],
+ "ships": [
+  {
+   "mmsi": "247091500",
+   "name": null,
+   "type": null,
+   "type_code": null,
+   "lat": 7.94423,
+   "lon": -25.55437,
+   "cog": 23.3,
+   "sog": 14.0,
+   "heading": 25,
+   "t": "2026-12-20T13:08:46Z",
+   "nm": 23.0,
+   "pic": "9253208-247091500-9a8b31146e22aab053945236871db22a"
+  }
+ ],
  "known": {
+  "247091500": {
+   "pic": "9253208-247091500-9a8b31146e22aab053945236871db22a",
+   "t": "2026-12-20T13:09:27Z"
+  },
   "617105000": {
    "pic": "9150470-617105000-3d8c1542e5c7d8651f5cd8f54bfa48ae",
    "t": "2026-12-17T02:27:21Z",
@@ -3028,11 +3047,6 @@
    "name": "KINEIMARU NO.151",
    "type_code": 30,
    "t": "2026-11-25T14:44:56Z"
-  },
-  "431600000": {
-   "name": "SHOEI MARU NO.127",
-   "t": "2026-11-25T14:44:56Z",
-   "type_code": 30
   }
  }
 }
