@@ -134,6 +134,12 @@ def best_vmg_angle(tws: float, to_wind: bool = True) -> tuple[float, float]:
     return best_a, best_v
 
 
+# What a tack or a gybe costs, in hours of sailing lost. Wearing a full-rigged ship round
+# is all hands on the braces for a good half hour, and she bleeds speed doing it. The
+# exact figure matters less than that it is not zero: see isochrone_route.
+TURN_COST_H = 0.5
+
+
 # ------------------------------------------------------------------ geometry
 R_NM = 3440.065
 
@@ -326,8 +332,18 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
                     is_sea=None, step_h: float = 3.0, max_hours: float = 240.0,
                     headings: int = 36, sectors: int = 90,
                     arrive_within_nm: float = 12.0,
-                    approach: list | None = None):
+                    approach: list | None = None,
+                    course_now: float | None = None,
+                    turn_cost_h: float = TURN_COST_H):
     """The fastest sailing route from start to goal, or None if she cannot get there.
+
+    course_now is the course she is steering now, if known. Every tack or gybe costs
+    turn_cost_h hours of sailing, and that includes one at the very start, from the side
+    she is on now. Without that the router had no reason to prefer one order of legs over
+    another: on 20 December 2026, running south at 181° with the trade wind from 52°, it
+    drew her wearing round at once onto 260° and back onto 200° six hours later - two
+    manoeuvres a full-rigged ship would never make, when holding on and wearing once later
+    gets to the same place.
 
     Returns {"points": [{lat, lon, t, twa, tws, sog, course}], "hours": float,
              "tacks": [indices into points]}
@@ -337,8 +353,15 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
                 "tacks": []}
 
     # frontier entries: (lat, lon, hours, parent index, course steered, tws, twa, sog)
+    # The start carries the side she has the wind on now, so that leaving it is a
+    # manoeuvre like any other. Its twa is kept out of the output (see _unwind).
+    side0 = None
+    if course_now is not None:
+        tws0, wdir0 = field.at(start[0], start[1], depart)
+        if tws0 > 0:
+            side0 = ((course_now - wdir0 + 180) % 360) - 180
     nodes = [{"lat": start[0], "lon": start[1], "h": 0.0, "parent": None,
-              "course": None, "tws": None, "twa": None, "sog": None}]
+              "course": None, "tws": None, "twa": None, "sog": None, "side": side0}]
     frontier = [0]
     steps = int(max_hours / step_h)
 
@@ -356,7 +379,12 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
                 sog = boat_speed(twa, tws)
                 if sog <= 0.05:
                     continue
-                dist = sog * step_h
+                was = n["twa"] if n["twa"] is not None else n.get("side")
+                turned = (was is not None and was * twa < 0
+                          and abs(was) + abs(twa) > 40)
+                dist = sog * max(0.0, step_h - (turn_cost_h if turned else 0.0))
+                if dist <= 0:
+                    continue
                 pos = step_from((n["lat"], n["lon"]), course, dist)
                 # The endpoint first, because it is one lookup and rejects most of them,
                 # then the water in between - see leg_clear.

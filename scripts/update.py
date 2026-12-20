@@ -4641,7 +4641,8 @@ COURSE_MAX_HOURS = float(os.environ.get("COURSE_MAX_HOURS", "168"))
 COURSE_STEP_H = float(os.environ.get("COURSE_STEP_H", "3"))
 
 
-def build_course(lat: float, lon: float, points: list | None = None) -> None:
+def build_course(lat: float, lon: float, points: list | None = None,
+                 cog: float | None = None, sog: float | None = None) -> None:
     try:
         import sailrouter as SR
     except ImportError as exc:
@@ -4717,9 +4718,15 @@ def build_course(lat: float, lon: float, points: list | None = None) -> None:
         # Sail to the sea entrance, then walk the rest in. See _unwind in sailrouter.
         router_goal = approach[0] if approach else goal
         run_in = (approach[1:] + [goal]) if approach else None
+        # Her course over ground now, so the router starts her on the side she is on
+        # rather than wearing round at once. Only while she is under way at sea: in port,
+        # or drifting, a cog says nothing about which tack she will leave on.
+        course_now = None
+        if cog is not None and (sog or 0) >= 2 and not here and depart <= now_utc():
+            course_now = float(cog)
         route = SR.isochrone_route(start, router_goal, depart, field, is_sea=is_sea,
                                   step_h=COURSE_STEP_H, max_hours=horizon,
-                                  approach=run_in)
+                                  approach=run_in, course_now=course_now)
         if not route or len(route.get("points") or []) < 2:
             print("  ! could not work out a sailing course", file=sys.stderr)
             return
@@ -6770,7 +6777,7 @@ def main() -> int:
     #   ahead  - walks along the course at her measured rate of closing on the port
     build_wake(points)
     build_polar()
-    build_course(lat, lon, points)
+    build_course(lat, lon, points, position.get("cog_deg"), position.get("sog_kn"))
     build_ahead(lat, lon, position.get("sog_kn"), points)
     if not demo:
         build_keel()               # reads the route build_ahead has just written
