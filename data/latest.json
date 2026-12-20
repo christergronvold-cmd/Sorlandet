@@ -2,18 +2,18 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-20T22:49:44Z",
+ "updated_utc": "2026-12-20T23:12:04Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 6.710705,
-  "lon": -25.927373333333332,
-  "sog_kn": 6.9,
-  "cog_deg": 183,
+  "lat": 6.6167,
+  "lon": -25.9317,
+  "sog_kn": 5.0,
+  "cog_deg": 182,
   "heading_deg": null,
-  "seen_utc": "2026-12-20T22:09:11Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "seen_utc": "2026-12-20T23:02:00Z",
+  "source": "marinetraffic",
+  "sog_derived": false,
   "nav_status": 8,
   "nav_status_utc": "2026-12-20T13:34:29Z"
  },
@@ -46,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-20T22:46:13Z",
+  "fetched_utc": "2026-12-20T23:11:10Z",
   "sea": {
    "wave_height_m": 2.02,
-   "wave_direction_deg": 15,
-   "wave_period_s": 8.75,
-   "swell_height_m": 1.4,
-   "swell_period_s": 5.95,
-   "wind_wave_height_m": 0.42,
+   "wave_direction_deg": 14,
+   "wave_period_s": 8.8,
+   "swell_height_m": 1.42,
+   "swell_period_s": 6.05,
+   "wind_wave_height_m": 0.38,
    "sea_temp_c": 28.3,
-   "time_utc": "2026-12-20T22:45"
+   "time_utc": "2026-12-20T23:00"
   },
   "air": {
    "temp_c": 27.6,
    "feels_c": 29.9,
-   "wind_ms": 6.52,
-   "gust_ms": 8.9,
-   "wind_direction_deg": 49,
+   "wind_ms": 6.49,
+   "gust_ms": 8.7,
+   "wind_direction_deg": 50,
    "pressure_hpa": 1016.1,
    "cloud_pct": 100,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-20T22:45",
+   "time_utc": "2026-12-20T23:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-20T22:46:13Z"
+   "fetched_utc": "2026-12-20T23:11:10Z"
   }
  },
  "approach": {
@@ -78,7 +78,7 @@
  "sun": {
   "moon": {
    "age_days": 11.5,
-   "illumination": 0.88,
+   "illumination": 0.89,
    "phase": "waxing gibbous"
   },
   "civil_timezone": "America/Noronha",
@@ -90,7 +90,7 @@
  },
  "stats": {
   "points": 1177,
-  "distance_nm": 5889.2,
+  "distance_nm": 5894.9,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
