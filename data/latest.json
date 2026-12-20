@@ -2,19 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-19T23:44:05Z",
+ "updated_utc": "2026-12-20T00:17:33Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 9.48177,
-  "lon": -25.92978,
-  "sog_kn": 8.6,
-  "cog_deg": 180.5,
-  "heading_deg": 176,
+  "lat": 9.40265,
+  "lon": -25.92852,
+  "sog_kn": 8.2,
+  "cog_deg": 178.7,
+  "heading_deg": 175,
   "nav_status": 8,
-  "seen_utc": "2026-12-19T23:38:30Z",
+  "seen_utc": "2026-12-20T00:13:01Z",
   "source": "pelyr.com",
-  "nav_status_utc": "2026-12-19T23:38:30Z"
+  "nav_status_utc": "2026-12-20T00:13:01Z"
  },
  "voyage": {
   "destination": "BR FEN",
@@ -45,30 +45,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-19T23:38:57Z",
+  "fetched_utc": "2026-12-20T00:13:31Z",
   "sea": {
-   "wave_height_m": 2.34,
-   "wave_direction_deg": 14,
-   "wave_period_s": 9.2,
-   "swell_height_m": 2.08,
-   "swell_period_s": 8.25,
-   "wind_wave_height_m": 0.76,
-   "sea_temp_c": 28.0,
-   "time_utc": "2026-12-19T23:30"
+   "wave_height_m": 2.4,
+   "wave_direction_deg": 16,
+   "wave_period_s": 9.05,
+   "swell_height_m": 1.94,
+   "swell_period_s": 8.75,
+   "wind_wave_height_m": 0.94,
+   "sea_temp_c": 28.1,
+   "time_utc": "2026-12-20T00:00"
   },
   "air": {
    "temp_c": 26.4,
-   "feels_c": 27.8,
-   "wind_ms": 8.11,
-   "gust_ms": 10.9,
+   "feels_c": null,
+   "wind_ms": 8.2,
+   "gust_ms": null,
    "wind_direction_deg": 55,
-   "pressure_hpa": 1014.9,
-   "cloud_pct": 89,
+   "pressure_hpa": 1014.7,
+   "cloud_pct": 97.7,
    "precip_mm": 0.0,
-   "weather_code": 3,
-   "time_utc": "2026-12-19T23:30",
-   "source": "open-meteo",
-   "fetched_utc": "2026-12-19T23:38:57Z"
+   "weather_code": 2,
+   "time_utc": "2026-12-20T00:00",
+   "source": "met.no",
+   "fetched_utc": "2026-12-20T00:14:02Z"
   }
  },
  "approach": {
@@ -76,20 +76,20 @@
  },
  "sun": {
   "moon": {
-   "age_days": 10.5,
+   "age_days": 10.6,
    "illumination": 0.81,
    "phase": "waxing gibbous"
   },
   "civil_timezone": "America/Noronha",
   "civil_place": "Fernando de Noronha",
   "civil_country": "Brazil",
-  "sunrise_utc": "2026-12-19T07:53",
-  "sunset_utc": "2026-12-19T19:28",
+  "sunrise_utc": "2026-12-20T07:54",
+  "sunset_utc": "2026-12-20T19:28",
   "daylight_hours": 11.6
  },
  "stats": {
-  "points": 1127,
-  "distance_nm": 5722.6,
+  "points": 1137,
+  "distance_nm": 5727.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
