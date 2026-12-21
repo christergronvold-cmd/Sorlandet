@@ -2,18 +2,18 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-21T21:05:40Z",
+ "updated_utc": "2026-12-21T21:38:49Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 4.76,
-  "lon": -25.5867,
-  "sog_kn": 4.0,
-  "cog_deg": 148,
+  "lat": 4.73001,
+  "lon": -25.572421666666667,
+  "sog_kn": 3.9,
+  "cog_deg": 155,
   "heading_deg": null,
-  "seen_utc": "2026-12-21T20:59:00Z",
-  "source": "marinetraffic",
-  "sog_derived": false
+  "seen_utc": "2026-12-21T21:30:02Z",
+  "source": "foundation",
+  "sog_derived": true
  },
  "voyage": {
   "destination": "BR FEN",
@@ -44,30 +44,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-21T21:04:49Z",
+  "fetched_utc": "2026-12-21T21:35:16Z",
   "sea": {
-   "wave_height_m": 1.8,
-   "wave_direction_deg": 14,
+   "wave_height_m": 1.78,
+   "wave_direction_deg": 13,
    "wave_period_s": 9.1,
-   "swell_height_m": 1.38,
-   "swell_period_s": 6.45,
+   "swell_height_m": 1.22,
+   "swell_period_s": 6.5,
    "wind_wave_height_m": 0.1,
    "sea_temp_c": 29.0,
-   "time_utc": "2026-12-21T21:00"
+   "time_utc": "2026-12-21T21:30"
   },
   "air": {
-   "temp_c": 27.8,
-   "feels_c": 31.6,
-   "wind_ms": 3.16,
-   "gust_ms": 4.9,
-   "wind_direction_deg": 49,
-   "pressure_hpa": 1014.6,
-   "cloud_pct": 64,
+   "temp_c": 27.7,
+   "feels_c": 31.5,
+   "wind_ms": 3.18,
+   "gust_ms": 4.7,
+   "wind_direction_deg": 53,
+   "pressure_hpa": 1015.2,
+   "cloud_pct": 78,
    "precip_mm": 0.0,
    "weather_code": 2,
-   "time_utc": "2026-12-21T21:00",
+   "time_utc": "2026-12-21T21:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-21T21:04:49Z"
+   "fetched_utc": "2026-12-21T21:35:16Z"
   }
  },
  "approach": {
@@ -75,7 +75,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 12.4,
+   "age_days": 12.5,
    "illumination": 0.94,
    "phase": "waxing gibbous"
   },
@@ -87,8 +87,8 @@
   "daylight_hours": 11.8
  },
  "stats": {
-  "points": 1186,
-  "distance_nm": 6011.8,
+  "points": 1188,
+  "distance_nm": 6013.8,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
