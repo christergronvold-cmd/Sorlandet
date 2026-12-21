@@ -2,24 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-21T03:03:15Z",
+ "updated_utc": "2026-12-21T03:38:58Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 6.6167,
-  "lon": -25.9317,
+  "ais_src": "SAT",
+  "lat": 6.27388,
+  "lon": -25.94794,
   "sog_kn": 5.0,
-  "cog_deg": 182,
-  "heading_deg": null,
-  "seen_utc": "2026-12-20T23:02:00Z",
-  "source": "marinetraffic",
-  "sog_derived": false
+  "cog_deg": 181.6,
+  "heading_deg": 175,
+  "nav_status": 8,
+  "destination": "BR FEN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-21T02:50:50Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-21T02:50:50Z"
  },
  "voyage": {
   "destination": "BR FEN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-18T23:43:51Z",
+  "heard_utc": "2026-12-21T02:50:50Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -44,30 +48,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-21T02:59:43Z",
+  "fetched_utc": "2026-12-21T03:32:42Z",
   "sea": {
    "wave_height_m": 2.02,
-   "wave_direction_deg": 14,
-   "wave_period_s": 8.7,
-   "swell_height_m": 1.46,
-   "swell_period_s": 5.85,
-   "wind_wave_height_m": 0.5,
-   "sea_temp_c": 28.3,
-   "time_utc": "2026-12-21T02:45"
+   "wave_direction_deg": 12,
+   "wave_period_s": 8.8,
+   "swell_height_m": 1.36,
+   "swell_period_s": 7.3,
+   "wind_wave_height_m": 0.42,
+   "sea_temp_c": 28.4,
+   "time_utc": "2026-12-21T03:30"
   },
   "air": {
-   "temp_c": 27.4,
-   "feels_c": 29.8,
-   "wind_ms": 6.26,
-   "gust_ms": 8.9,
+   "temp_c": 27.5,
+   "feels_c": 30.0,
+   "wind_ms": 5.83,
+   "gust_ms": 8.1,
    "wind_direction_deg": 51,
-   "pressure_hpa": 1014.4,
-   "cloud_pct": 99,
+   "pressure_hpa": 1013.8,
+   "cloud_pct": 100,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-21T02:45",
+   "time_utc": "2026-12-21T03:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-21T02:59:43Z"
+   "fetched_utc": "2026-12-21T03:32:42Z"
   }
  },
  "approach": {
@@ -84,11 +88,11 @@
   "civil_country": "Brazil",
   "sunrise_utc": "2026-12-21T07:49",
   "sunset_utc": "2026-12-21T19:34",
-  "daylight_hours": 11.7
+  "daylight_hours": 11.8
  },
  "stats": {
-  "points": 1173,
-  "distance_nm": 5894.9,
+  "points": 1174,
+  "distance_nm": 5915.5,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
