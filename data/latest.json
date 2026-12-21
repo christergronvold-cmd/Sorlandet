@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-21T09:46:15Z",
+ "updated_utc": "2026-12-21T10:15:16Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 5.6895,
-  "lon": -25.9731,
-  "sog_kn": 6.0,
-  "cog_deg": 177,
+  "lat": 5.5833,
+  "lon": -25.9733,
+  "sog_kn": 5.0,
+  "cog_deg": 179,
   "heading_deg": null,
-  "seen_utc": "2026-12-21T09:08:00Z",
+  "seen_utc": "2026-12-21T10:11:00Z",
   "source": "marinetraffic",
   "sog_derived": false,
   "nav_status": 8,
@@ -46,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-21T09:42:43Z",
+  "fetched_utc": "2026-12-21T10:14:23Z",
   "sea": {
-   "wave_height_m": 1.88,
+   "wave_height_m": 1.86,
    "wave_direction_deg": 12,
    "wave_period_s": 8.95,
-   "swell_height_m": 1.28,
-   "swell_period_s": 8.65,
-   "wind_wave_height_m": 0.32,
-   "sea_temp_c": 28.6,
-   "time_utc": "2026-12-21T09:30"
+   "swell_height_m": 1.26,
+   "swell_period_s": 8.5,
+   "wind_wave_height_m": 0.28,
+   "sea_temp_c": 28.7,
+   "time_utc": "2026-12-21T10:00"
   },
   "air": {
    "temp_c": 27.4,
-   "feels_c": 29.3,
-   "wind_ms": 6.65,
-   "gust_ms": 9.1,
-   "wind_direction_deg": 67,
-   "pressure_hpa": 1014.0,
-   "cloud_pct": 100,
+   "feels_c": 29.4,
+   "wind_ms": 6.35,
+   "gust_ms": 8.9,
+   "wind_direction_deg": 65,
+   "pressure_hpa": 1014.3,
+   "cloud_pct": 91,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-21T09:30",
+   "time_utc": "2026-12-21T10:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-21T09:42:43Z"
+   "fetched_utc": "2026-12-21T10:14:23Z"
   }
  },
  "approach": {
@@ -85,12 +85,12 @@
   "civil_place": "Fernando de Noronha",
   "civil_country": "Brazil",
   "sunrise_utc": "2026-12-21T07:48",
-  "sunset_utc": "2026-12-21T19:35",
+  "sunset_utc": "2026-12-21T19:36",
   "daylight_hours": 11.8
  },
  "stats": {
-  "points": 1176,
-  "distance_nm": 5950.6,
+  "points": 1177,
+  "distance_nm": 5957.0,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
