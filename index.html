@@ -238,6 +238,17 @@
   .big .sky{font-size:23px; vertical-align:-1px}
   .arrow{display:inline-block; color:var(--accent)}
   .card.wide{grid-column:1/-1}
+  /* The port fact card: the photo beside the text where there is room, above it on a phone. */
+  .portinfo{display:grid; grid-template-columns:minmax(0,240px) 1fr; gap:14px; align-items:start}
+  .portinfo figure{margin:0}
+  .portinfo img{width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:10px; display:block;
+    background:var(--line)}
+  .portinfo figcaption{font-size:10.5px; color:var(--muted); margin-top:4px; line-height:1.35}
+  .portinfo figcaption a, .portinfo .src a{color:inherit}
+  .portinfo .desc{font-weight:650; margin:0 0 6px}
+  .portinfo p{margin:0 0 8px; line-height:1.5}
+  .portinfo .src{font-size:12px; color:var(--muted)}
+  @media (max-width:560px){ .portinfo{grid-template-columns:1fr} }
 
   /* Voyage plan and the clock carry the compound values - "26 Sept 08:00 · as the crew set
      it, 12 hours ago", "nautical zone UTC+0 · 2 hours behind St. Malo". In a 243px column
@@ -1390,7 +1401,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "d006df5ba9";
+const BUILD = "1456d05e49";
 
 async function checkForNewBuild() {
   try {
@@ -3214,6 +3225,9 @@ function roughCard(air, sea, history, ahead, here, inPort, airNote = "") {
 // data/keel.json (scripts/keel.py): the seabed along this leg from GEBCO, and the nearest
 // Argo float with the temperature it measured on its way up.
 let KEEL = null;
+// data/portinfo.json: a few lines and a photo for every port, from Wikipedia. Fetched by
+// hand with scripts/portinfo.py, never by the job - see the top of that script.
+let PORTINFO = null;
 const SHIP_M = 64;
 const int = v => Math.round(v).toLocaleString("en-GB");
 
@@ -3383,7 +3397,8 @@ function drawKeel(s) {
 async function load() {
   const bust = "?v=" + Date.now();
   const [latest, track, plan, wind, waves, history, ahead, wakeFile, courseFile,
-         orbitFile, shoreFile, camStatus, pendingFile, movesFile, normalsFile, keelFile] = await Promise.all([
+         orbitFile, shoreFile, camStatus, pendingFile, movesFile, normalsFile, keelFile,
+         portInfoFile] = await Promise.all([
     fetch("data/latest.json" + bust).then(r => r.json()),
     fetch("data/track.json" + bust).then(r => r.json()).catch(() => ({ points: [] })),
     fetch("data/ports.json" + bust).then(r => r.json()).catch(() => ({ ports: [] })),
@@ -3402,8 +3417,10 @@ async function load() {
       : Promise.resolve(null)),
     fetch("data/moves.json" + bust).then(r => r.json()).catch(() => null),
     fetch("data/normals.json" + bust).then(r => r.json()).catch(() => null),
-    fetch("data/keel.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null)
+    fetch("data/keel.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch("data/portinfo.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null)
   ]);
+  PORTINFO = portInfoFile;
   KEEL = keelFile;
   NORMALS = normalsFile;
   hideDownCameras(plan, camStatus);
@@ -4238,6 +4255,32 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
       { key: "progress", open: true,
         note: `${pct < 1 ? pct.toFixed(2) : pct.toFixed(0)}% of the voyage` });
   }
+
+  // ---- about the port: where she is, or where she is going
+  //
+  // Most families had never heard of Fernando de Noronha or Mindelo before the plan came
+  // out. A photo and three sentences answer "what sort of place is that" without anybody
+  // leaving the page; the link is there for those who want the rest. In port it is about
+  // the port she is in, at sea about the next one.
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const aboutPort = leg.inPort || nextPort;
+  const info = aboutPort && PORTINFO && PORTINFO.ports && PORTINFO.ports[aboutPort.name];
+  const portInfoCard = info ? wideCard(`About ${esc(aboutPort.name)}`, `
+    <div class="portinfo">
+      ${info.image ? `<figure>
+        <img src="${esc(info.image)}" alt="${esc(info.title)}" loading="lazy">
+        <figcaption>Photo: <a href="${esc(info.image_credit.file_page)}" target="_blank"
+          rel="noopener">${esc(info.image_credit.author)}</a>, ${esc(info.image_credit.license)}</figcaption>
+      </figure>` : ""}
+      <div>
+        ${info.description ? `<p class="desc">${esc(info.description)}</p>` : ""}
+        <p>${esc(info.extract)}</p>
+        <div class="src"><a href="${esc(info.url)}" target="_blank" rel="noopener">Read more
+          on Wikipedia</a> · text CC BY-SA</div>
+      </div>
+    </div>`, { key: "portinfo", open: true,
+      note: leg.inPort ? "where she is" : "next port" }) : "";
 
   // ---- ship's log
   const marks = milestones(track.points || [], ports, todayISO, d.voyage?.log);
@@ -5254,6 +5297,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     timeCard,
 
     progressCard,
+    portInfoCard,
     aheadCard,
     logCard,
     reviewCard,
