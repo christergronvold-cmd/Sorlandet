@@ -139,6 +139,13 @@ def best_vmg_angle(tws: float, to_wind: bool = True) -> tuple[float, float]:
 # exact figure matters less than that it is not zero: see isochrone_route.
 TURN_COST_H = 0.5
 
+# In light air she does not sit and wait for wind: she is a school ship with a schedule, and
+# she has an engine. Below ENGINE_BELOW_KN of true wind the router lets her motor at
+# ENGINE_KN on any heading, or sail if that is faster. Both are estimates, like the polar:
+# the point is that a calm is something she crosses, not somewhere she drifts for days.
+ENGINE_BELOW_KN = 7.0
+ENGINE_KN = 5.5
+
 
 # ------------------------------------------------------------------ geometry
 R_NM = 3440.065
@@ -293,6 +300,73 @@ class WindField:
         return speed, (math.degrees(math.atan2(sx, sy)) + 360) % 360
 
 
+class CurrentField(WindField):
+    """Ocean current on the same lattice as a WindField, from Open-Meteo's marine model.
+
+    at() gives speed in knots and the direction the water flows TOWARDS - the oceanographic
+    convention, the opposite of wind. Near the equator this is the South Equatorial Current,
+    setting west at half a knot to a knot and a half: a quarter of her speed in light air,
+    and the reason a ship bound for Fernando de Noronha keeps her easting.
+    """
+
+    # What Open-Meteo may answer in, to knots.
+    TO_KN = {"km/h": 1 / 1.852, "m/s": 3600 / 1852, "kn": 1.0, "mph": 1609.344 / 1852}
+
+    @classmethod
+    def fetch_like(cls, wind: WindField, depart: datetime, hours: int,
+                   get_json) -> "CurrentField | None":
+        nodes = [(la, lo) for la in wind.lats for lo in wind.lons]
+        params = {
+            "latitude": ",".join(f"{la:.3f}" for la, _ in nodes),
+            "longitude": ",".join(f"{lo:.3f}" for _, lo in nodes),
+            "hourly": "ocean_current_velocity,ocean_current_direction",
+            "forecast_days": str(max(2, min(8, hours // 24 + 2))),
+            "timezone": "UTC",
+        }
+        data = get_json("https://marine-api.open-meteo.com/v1/marine?"
+                        + urllib.parse.urlencode(params), timeout=60)
+        return cls.from_blocks(data, nodes, wind.lats, wind.lons, depart, hours)
+
+    @classmethod
+    def from_blocks(cls, data, nodes, lats, lons, depart: datetime, hours: int,
+                    step_h: int = 3) -> "CurrentField | None":
+        if not data:
+            return None
+        blocks = data if isinstance(data, list) else [data]
+        if len(blocks) < len(nodes):
+            return None
+        unit = ((blocks[0].get("hourly_units") or {}).get("ocean_current_velocity") or "km/h")
+        factor = cls.TO_KN.get(unit.strip())
+        if factor is None:
+            return None                       # an unknown unit is worse than no current
+        raw_times = (blocks[0].get("hourly") or {}).get("time") or []
+        if not raw_times:
+            return None
+        stamps = [datetime.strptime(t, "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                  for t in raw_times]
+        keep = [i for i, t in enumerate(stamps)
+                if depart - timedelta(hours=step_h) <= t <= depart + timedelta(hours=hours + step_h)
+                and t.hour % step_h == 0]
+        if len(keep) < 2:
+            keep = list(range(0, len(stamps), step_h))
+        speed: dict = {}
+        direction: dict = {}
+        any_water = False
+        for k, (la, lo) in enumerate(nodes):
+            h = blocks[k].get("hourly") or {}
+            vs, ds = h.get("ocean_current_velocity") or [], h.get("ocean_current_direction") or []
+            key = (round(la, 3), round(lo, 3))
+            # Land, and ocean the model does not cover, come back as nulls; at() skips them.
+            speed[key] = [vs[i] * factor if i < len(vs) and vs[i] is not None else None
+                          for i in keep]
+            direction[key] = [ds[i] if i < len(ds) else None for i in keep]
+            any_water = any_water or any(v is not None for v in speed[key])
+        if not any_water:
+            return None
+        return cls([round(x, 3) for x in lats], [round(x, 3) for x in lons],
+                   [stamps[i] for i in keep], speed, direction)
+
+
 # ----------------------------------------------------------------- the router
 
 
@@ -334,7 +408,10 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
                     arrive_within_nm: float = 12.0,
                     approach: list | None = None,
                     course_now: float | None = None,
-                    turn_cost_h: float = TURN_COST_H):
+                    turn_cost_h: float = TURN_COST_H,
+                    current: "CurrentField | None" = None,
+                    engine_below_kn: float | None = ENGINE_BELOW_KN,
+                    engine_kn: float = ENGINE_KN):
     """The fastest sailing route from start to goal, or None if she cannot get there.
 
     course_now is the course she is steering now, if known. Every tack or gybe costs
@@ -344,6 +421,10 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
     drew her wearing round at once onto 260° and back onto 200° six hours later - two
     manoeuvres a full-rigged ship would never make, when holding on and wearing once later
     gets to the same place.
+
+    current, if given, sets her along with the water: the speed from the polar is through
+    the water, and the step over the ground adds the drift. engine_below_kn lets her motor
+    at engine_kn in light air (None to never motor); a leg under engine is no tack or gybe.
 
     Returns {"points": [{lat, lon, t, twa, tws, sog, course}], "hours": float,
              "tacks": [indices into points]}
@@ -371,28 +452,37 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
             n = nodes[idx]
             when = depart + timedelta(hours=n["h"])
             tws, wdir = field.at(n["lat"], n["lon"], when)
-            if tws <= 0:
+            calm = engine_below_kn is not None and tws < engine_below_kn
+            if tws <= 0 and not calm:
                 continue
+            cur_kn, cur_to = current.at(n["lat"], n["lon"], when) if current else (0.0, 0.0)
             for hi in range(headings):
                 course = hi * (360.0 / headings)
                 twa = ((course - wdir + 180) % 360) - 180
-                sog = boat_speed(twa, tws)
-                if sog <= 0.05:
+                stw = boat_speed(twa, tws) if tws > 0 else 0.0
+                engine = calm and engine_kn > stw
+                if engine:
+                    stw = engine_kn
+                if stw <= 0.05:
                     continue
                 was = n["twa"] if n["twa"] is not None else n.get("side")
-                turned = (was is not None and was * twa < 0
-                          and abs(was) + abs(twa) > 40)
-                dist = sog * max(0.0, step_h - (turn_cost_h if turned else 0.0))
+                turned = (not engine and not n.get("engine") and was is not None
+                          and was * twa < 0 and abs(was) + abs(twa) > 40)
+                dist = stw * max(0.0, step_h - (turn_cost_h if turned else 0.0))
                 if dist <= 0:
                     continue
                 pos = step_from((n["lat"], n["lon"]), course, dist)
+                if cur_kn > 0.05:
+                    pos = step_from(pos, cur_to, cur_kn * step_h)
+                sog = nm_between((n["lat"], n["lon"]), pos) / step_h
                 # The endpoint first, because it is one lookup and rejects most of them,
                 # then the water in between - see leg_clear.
                 if is_sea and not is_sea(pos[0], pos[1]):
                     continue
                 if not leg_clear((n["lat"], n["lon"]), pos, is_sea, free_from=start):
                     continue
-                candidates.append((pos, n["h"] + step_h, idx, course, tws, twa, sog))
+                candidates.append((pos, n["h"] + step_h, idx, course, tws, twa, sog,
+                                   engine, stw))
 
         if not candidates:
             break
@@ -411,9 +501,10 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
         frontier = []
         arrived = None
         for _, cand in best.values():
-            pos, hours, parent, course, tws, twa, sog = cand
+            pos, hours, parent, course, tws, twa, sog, engine, stw = cand
             nodes.append({"lat": pos[0], "lon": pos[1], "h": hours, "parent": parent,
-                          "course": course, "tws": tws, "twa": twa, "sog": sog})
+                          "course": course, "tws": tws, "twa": twa, "sog": sog,
+                          "engine": engine, "stw": stw})
             here = len(nodes) - 1
             frontier.append(here)
             if nm_between(pos, goal) <= arrive_within_nm:
@@ -452,6 +543,8 @@ def _unwind(nodes: list, end: int, depart: datetime, goal: tuple,
             "tws": None if n["tws"] is None else round(n["tws"], 1),
             "sog": None if n["sog"] is None else round(n["sog"], 1),
         })
+        if n.get("engine"):
+            points[-1]["engine"] = True
 
     # ...and then the run in.
     #
@@ -499,7 +592,7 @@ def _unwind(nodes: list, end: int, depart: datetime, goal: tuple,
     tacks = []
     for k in range(2, len(points)):
         a, b = points[k - 1]["twa"], points[k]["twa"]
-        if a is None or b is None:
+        if a is None or b is None or points[k - 1].get("engine") or points[k].get("engine"):
             continue
         if a * b < 0 and abs(a) + abs(b) > 40:
             tacks.append(k)

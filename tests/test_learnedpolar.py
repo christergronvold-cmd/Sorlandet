@@ -60,6 +60,9 @@ class Wind:
 
 real, fetch = SR.WindField, SR.WindField.fetch
 SR.WindField = Wind
+# Still water: the current has a test of its own (test_current.py), and this one stays off
+# the network.
+SR.CurrentField.fetch_like = classmethod(lambda cls, *a, **k: None)
 log = io.StringIO()
 with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
     U.build_course(8.0, -26.0, track)

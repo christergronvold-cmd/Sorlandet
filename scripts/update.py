@@ -4700,6 +4700,18 @@ def build_course(lat: float, lon: float, points: list | None = None,
             print("  ! no wind field for the course estimate", file=sys.stderr)
             return
 
+        # The current on the same lattice. Without it the router had her sailing in still
+        # water, and near the equator the South Equatorial Current sets west at up to a
+        # knot and a half - which is why she kept her easting on 21 December 2026 while
+        # the drawn line went south-west. No current is no reason to draw no course.
+        try:
+            current = SR.CurrentField.fetch_like(field, depart, horizon, get_json)
+        except Exception as exc:
+            print(f"  ! no ocean current for the course ({exc})", file=sys.stderr)
+            current = None
+        if current is None:
+            print("  ! no ocean current for the course - routing in still water")
+
         sea_grid()                                # make sure the bitmap is loaded
 
         # The land mask keeps a 6 km clearance, so her actual position in or near a
@@ -4726,7 +4738,8 @@ def build_course(lat: float, lon: float, points: list | None = None,
             course_now = float(cog)
         route = SR.isochrone_route(start, router_goal, depart, field, is_sea=is_sea,
                                   step_h=COURSE_STEP_H, max_hours=horizon,
-                                  approach=run_in, course_now=course_now)
+                                  approach=run_in, course_now=course_now,
+                                  current=current)
         if not route or len(route.get("points") or []) < 2:
             print("  ! could not work out a sailing course", file=sys.stderr)
             return
@@ -4746,6 +4759,8 @@ def build_course(lat: float, lon: float, points: list | None = None,
                                    for i in range(1, len(pts))), 1),
             "tacks": route["tacks"],
             "wind_kn": {"min": round(min(winds), 1), "max": round(max(winds), 1)} if winds else None,
+            "current": current is not None,       # False: routed in still water
+            "engine_hours": round(sum(1 for p in pts if p.get("engine")) * COURSE_STEP_H, 1),
             "points": pts,
         }
         write_json(COURSE, payload)
@@ -4755,7 +4770,9 @@ def build_course(lat: float, lon: float, points: list | None = None,
             extra = f", plan allows {plan_hours:.0f} h"
         print(f"  -> sailing course to {port['name']}: {verdict} in {route['hours']:.0f} h"
               f"{extra}, {len(route['tacks'])} tacks over {payload['sailed_nm']:.0f} nm "
-              f"({payload['direct_nm']:.0f} nm direct)")
+              f"({payload['direct_nm']:.0f} nm direct)"
+              + ("" if current else ", no current")
+              + (f", {payload['engine_hours']:.0f} h under engine" if payload["engine_hours"] else ""))
     except Exception as exc:
         print(f"  ! course estimate failed: {exc}", file=sys.stderr)
 
