@@ -468,6 +468,11 @@
      clear of it - otherwise the last line, which is now the visitor count, sits under it. */
   body.hinting .wrap{padding-bottom:132px}
   .hint button{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;float:right;padding:0 2px}
+/* Leaflet positions the marker itself with a transform, so the nudge goes on the span. */
+.equator-label { pointer-events: none; }
+.equator-label span { display: inline-block; transform: translate(-50%, -140%);
+  color: #c0392b; font: 600 11px/1 system-ui, sans-serif; white-space: nowrap;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff; }
 </style>
 </head>
 <body>
@@ -1458,6 +1463,22 @@ const seamarks = L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.p
   maxZoom: 18, opacity: 0.95, attribution: "© OpenSeaMap"
 });
 seamarks.addTo(map);
+
+// The equator, because on the passage to Fernando de Noronha in December 2026 crossing it
+// was the event of the leg, and a blank sea gave no idea how far off it was. Drawn three
+// times round the world so it is there whichever copy of the world worldCopyJump shows. Its
+// label rides along at the middle of the view, so it can be read at any zoom without
+// hunting for it. Not interactive: it must never take a tap meant for the track.
+const equator = L.polyline([[0, -540], [0, 540]], {
+  color: "#c0392b", weight: 1.5, opacity: .7, dashArray: "8 6", interactive: false
+}).addTo(map);
+const equatorLabel = L.marker([0, -25], {
+  interactive: false, keyboard: false,
+  icon: L.divIcon({ className: "equator-label", html: "<span>Equator 0°</span>", iconSize: null })
+}).addTo(map);
+const placeEquatorLabel = () => equatorLabel.setLatLng([0, map.getCenter().lng]);
+map.on("move", placeEquatorLabel);
+placeEquatorLabel();
 
 // They are simply ON, with no control. They began behind a button, and the button turned
 // out to be one that usually did nothing you could see: the marks are drawn at CHART
