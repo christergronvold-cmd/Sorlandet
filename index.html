@@ -495,6 +495,10 @@
 .equator-label span { display: inline-block; transform: translate(-50%, -140%);
   color: #c0392b; font: 600 11px/1 system-ui, sans-serif; white-space: nowrap;
   text-shadow: 0 0 2px #fff, 0 0 2px #fff; }
+.zone-label { pointer-events: none; }
+.zone-label span { display: inline-block; transform: translateX(-50%);
+  color: #5b4a8a; font: 600 11px/1 system-ui, sans-serif; white-space: nowrap;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff; }
 </style>
 </head>
 <body>
@@ -1429,7 +1433,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "fd8ccda5ed";
+const BUILD = "88480d3edb";
 
 async function checkForNewBuild() {
   try {
@@ -1502,6 +1506,41 @@ const equatorLabel = L.marker([0, -25], {
 const placeEquatorLabel = () => equatorLabel.setLatLng([0, map.getCenter().lng]);
 map.on("move", placeEquatorLabel);
 placeEquatorLabel();
+
+// The time zones, asked for on 22 December 2026. These are the NAUTICAL zones, the same rule
+// as "Her own clock" on the card: fifteen degrees each, with the changes at 7.5, 22.5, 37.5 and so on. They are not the zones ashore, which follow borders
+// and summer time. So a label only shows while a zone line is in view: zoomed in on a
+// harbour, a lone "UTC+0" would read as the local time there, and it often is not.
+const zoneLines = L.polyline(
+  Array.from({ length: 72 }, (_, i) => [[-85, -532.5 + 15 * i], [85, -532.5 + 15 * i]]), {
+    color: "#5b4a8a", weight: 1, opacity: .55, dashArray: "3 6", interactive: false
+  }).addTo(map);
+const zoneLabels = new Map();   // zone number, counted on past 12 on the next copy of the world
+const placeZoneLabels = () => {
+  const size = map.getSize(), keep = new Set();
+  const xOf = lng => map.latLngToContainerPoint([0, lng]).x;
+  const zoneAt = x => Math.round(map.containerPointToLatLng([x, 0]).lng / 15);
+  const first = zoneAt(0), last = zoneAt(size.x);
+  // Zoomed out to the whole voyage the zones are narrow: name every other one.
+  const wide = xOf(15) - xOf(0), narrow = wide < 60;
+  if (size.x && size.y && wide > 36 && first !== last) for (let k = first; k <= last; k++) {
+    // The middle of the part in view, clear of the zoom buttons; none if it would not fit.
+    const left = Math.max(xOf(k * 15 - 7.5), 46), right = Math.min(xOf(k * 15 + 7.5), size.x);
+    if (right - left < (narrow ? 36 : 46) || (narrow && k % 2)) continue;
+    const at = map.containerPointToLatLng([(left + right) / 2, 8]);
+    const z = ((k + 12) % 24 + 24) % 24 - 12;
+    const text = z === -12 ? "UTC±12" : `UTC${z >= 0 ? "+" : ""}${z}`;
+    keep.add(k);
+    if (zoneLabels.has(k)) zoneLabels.get(k).setLatLng(at);
+    else zoneLabels.set(k, L.marker(at, {
+      interactive: false, keyboard: false,
+      icon: L.divIcon({ className: "zone-label", html: `<span>${text}</span>`, iconSize: null })
+    }).addTo(map));
+  }
+  for (const [k, m] of zoneLabels) if (!keep.has(k)) { m.remove(); zoneLabels.delete(k); }
+};
+map.on("move resize", placeZoneLabels);
+placeZoneLabels();
 
 // They are simply ON, with no control. They began behind a button, and the button turned
 // out to be one that usually did nothing you could see: the marks are drawn at CHART
@@ -4227,10 +4266,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
       const dt = new Date(stamp.endsWith("Z") ? stamp : stamp + "Z");
       return isNaN(dt) ? "–" : inZone(dt, false);
     };
-    // Where the next change falls, which is the fun part: it is a line on the chart.
-    const nextMeridian = 15 * (zone + (p.cog_deg > 180 ? -0.5 : 0.5));
-    const dms = Math.abs(nextMeridian);
-    const goingWest = p.cog_deg > 180;
+    // Where the next change falls is not said here: the zone lines on the map show it.
 
     // The clock that leads the card is the one ASHORE, not the nautical zone.
     //
@@ -4281,8 +4317,6 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
           zoneGap === 0 ? "the same ashore"
             : `${Math.abs(zoneGap)} ${Math.abs(zoneGap) === 1 ? "hour" : "hours"} ${
                 zoneGap > 0 ? "behind" : "ahead of"} ${shorePort.name}`}</span>`) : ""}
-      ${row("Zone changes at", `${dms.toFixed(1)}° ${nextMeridian >= 0 ? "E" : "W"}` +
-        `<span style="color:var(--muted)"> · ${goingWest ? "one hour back" : "one hour on"}</span>`)}
       ${row("Sunrise", shoreFromUTC(sun.sunrise_utc))}
       ${row("Sunset", shoreFromUTC(sun.sunset_utc))}
       ${row("Daylight", sun.daylight_hours ? `${sun.daylight_hours} h` : "–")}
