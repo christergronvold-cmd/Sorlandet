@@ -248,6 +248,17 @@
   .portinfo .desc{font-weight:650; margin:0 0 6px}
   .portinfo p{margin:0 0 8px; line-height:1.5}
   .portinfo .src{font-size:12px; color:var(--muted)}
+  .portinfo .facts{margin:2px 0 10px}
+  .portinfo .facts small{display:block; font-weight:500; color:var(--muted); font-size:12px}
+  .portinfo h3{font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted);
+    margin:4px 0 6px; font-weight:650}
+  .staydays{display:grid; grid-template-columns:repeat(auto-fill,minmax(56px,1fr)); gap:6px;
+    margin:0 0 10px}
+  .staydays div{border:1px solid var(--line); border-radius:10px; padding:6px 4px; text-align:center;
+    font-size:12px; line-height:1.35; font-variant-numeric:tabular-nums}
+  .staydays b{display:block; font-size:11.5px}
+  .staydays .ic{font-size:20px; display:block; margin:2px 0}
+  .staydays .lo{color:var(--muted)}
   @media (max-width:560px){ .portinfo{grid-template-columns:1fr} }
 
   /* Voyage plan and the clock carry the compound values - "26 Sept 08:00 · as the crew set
@@ -1406,7 +1417,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "5aecab2922";
+const BUILD = "46adc9bb0c";
 
 async function checkForNewBuild() {
   try {
@@ -3249,6 +3260,9 @@ let KEEL = null;
 // data/portinfo.json: a few lines and a photo for every port, from Wikipedia. Fetched by
 // hand with scripts/portinfo.py, never by the job - see the top of that script.
 let PORTINFO = null;
+// data/portdays.json: the forecast for the stay and today's exchange rate, written by the
+// job (scripts/portdays.py) only in the days around a port call.
+let PORTDAYS = null;
 const SHIP_M = 64;
 const int = v => Math.round(v).toLocaleString("en-GB");
 
@@ -3419,7 +3433,7 @@ async function load() {
   const bust = "?v=" + Date.now();
   const [latest, track, plan, wind, waves, history, ahead, wakeFile, courseFile,
          orbitFile, shoreFile, camStatus, pendingFile, movesFile, normalsFile, keelFile,
-         portInfoFile] = await Promise.all([
+         portInfoFile, portDaysFile] = await Promise.all([
     fetch("data/latest.json" + bust).then(r => r.json()),
     fetch("data/track.json" + bust).then(r => r.json()).catch(() => ({ points: [] })),
     fetch("data/ports.json" + bust).then(r => r.json()).catch(() => ({ ports: [] })),
@@ -3439,9 +3453,11 @@ async function load() {
     fetch("data/moves.json" + bust).then(r => r.json()).catch(() => null),
     fetch("data/normals.json" + bust).then(r => r.json()).catch(() => null),
     fetch("data/keel.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null),
-    fetch("data/portinfo.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null)
+    fetch("data/portinfo.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch("data/portdays.json" + bust).then(r => r.ok ? r.json() : null).catch(() => null)
   ]);
   PORTINFO = portInfoFile;
+  PORTDAYS = portDaysFile;
   KEEL = keelFile;
   NORMALS = normalsFile;
   hideDownCameras(plan, camStatus);
@@ -4294,6 +4310,42 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   const aboutPort = leg.inPort
     || (nextPort && !waiting && kpiRun != null && kpiRun <= PORTINFO_NM ? nextPort : null);
   const info = aboutPort && PORTINFO && PORTINFO.ports && PORTINFO.ports[aboutPort.name];
+  // The days in port, when the job has them: country facts from Wikidata (portinfo.json),
+  // today's rate and the forecast for the stay (portdays.json).
+  const portDays = aboutPort && PORTDAYS && PORTDAYS.ports && PORTDAYS.ports[aboutPort.name];
+  const cty = info && info.country;
+  const money = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  const portRate = portDays && portDays.rate && cty && portDays.rate.code === cty.currency_code ? portDays.rate : null;
+  const rateText = portRate ? Object.entries(portRate.per)
+    .map(([b, v]) => `<span style="white-space:nowrap">1 ${b} = ${money(v)} ${esc(portRate.code)}</span>`).join(" · ") : "";
+  const factRows = cty ? [
+    cty.currency ? row("Currency", `${esc(cty.currency)} (${esc(cty.currency_code)})${
+      rateText ? `<small>${rateText}</small>` : ""}`) : "",
+    (cty.languages || []).length ? row(cty.languages.length > 1 ? "Languages" : "Language",
+      esc(cty.languages.join(", "))) : "",
+    cty.calling ? row("Phone code", esc(cty.calling)) : "",
+    cty.drives ? row("Traffic", `drives on the ${esc(cty.drives)}`) : ""
+  ].join("") : "";
+  // Only the days still ahead, by the port's own calendar: a forecast for yesterday is not.
+  const portToday = new Date().toLocaleDateString("en-CA", aboutPort && aboutPort.tz
+    ? { timeZone: aboutPort.tz } : undefined);
+  const stayDays = ((portDays && portDays.forecast) || []).filter(x => x.d >= portToday);
+  const stayStrip = stayDays.length ? `
+    <h3>Weather in port</h3>
+    <div class="staydays">${stayDays.map(x => {
+      const dt = new Date(x.d + "T12:00:00Z");
+      return `<div title="${esc(WMO_TEXT[x.wc] || "")}, wind up to ${N(x.wind_ms, 0)} m/s">
+        <b>${dt.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" })} ${
+          dt.getUTCDate()}</b>
+        <span class="ic">${WMO[x.wc] || "🌡️"}</span>
+        ${N(x.tmax, 0)}° <span class="lo">${N(x.tmin, 0)}°</span><br>
+        <span class="lo">💧${N(x.rain_pct, 0)}%</span></div>`;
+    }).join("")}</div>` : "";
+  const credits = [stayDays.length ? `forecast <a href="https://open-meteo.com/" target="_blank"
+      rel="noopener">Open-Meteo</a>` : "",
+    portRate ? `<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By
+      Exchange Rate API</a>` : "",
+    cty ? "facts Wikidata" : ""].filter(Boolean).join(" · ");
   const portInfoCard = info ? wideCard(`About ${esc(aboutPort.name)}`, `
     <div class="portinfo">
       ${info.image ? `<figure>
@@ -4304,8 +4356,10 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
       <div>
         ${info.description ? `<p class="desc">${esc(info.description)}</p>` : ""}
         <p>${esc(info.extract)}</p>
+        ${factRows ? `<div class="facts">${factRows}</div>` : ""}
+        ${stayStrip}
         <div class="src"><a href="${esc(info.url)}" target="_blank" rel="noopener">Read more
-          on Wikipedia</a> · text CC BY-SA</div>
+          on Wikipedia</a> · text CC BY-SA${credits ? ` · ${credits}` : ""}</div>
       </div>
     </div>`, { key: "portinfo", open: true,
       note: leg.inPort ? "where she is" : `${N(kpiRun, 0)} nm to go` }) : "";

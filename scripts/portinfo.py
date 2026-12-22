@@ -8,6 +8,11 @@ browsers talk to nobody but GitHub.
 
     python3 scripts/portinfo.py            # every port missing from portinfo.json
     python3 scripts/portinfo.py --all      # refetch every port
+    python3 scripts/portinfo.py --countries  # refetch only the country facts
+
+The country facts - currency, language, dialling code, which side they drive on - come
+from Wikidata. REST Countries was the first choice; on 22 December 2026 its v3 answered
+only "this API version has been deprecated", so it is not used.
 
 Text is CC BY-SA, so the card links the article. The photo's own author and licence come
 from Wikimedia Commons (extmetadata) and are shown under it; a photo whose licence cannot
@@ -37,6 +42,62 @@ TITLES = {
     "Charleston": "Charleston, South Carolina",
     "Horta": "Horta (Azores)",
 }
+
+# Which country each port is in, ISO 3166 alpha-2. Funchal and Horta are Portugal, Las
+# Palmas Spain; St. Martin is the French side (Marigot), so MF and the euro.
+COUNTRY = {
+    "Kristiansand": "NO", "Lerwick": "GB", "Dublin": "IE", "St. Malo": "FR", "Vigo": "ES",
+    "Funchal": "PT", "Sevilla": "ES", "Las Palmas": "ES", "Mindelo": "CV",
+    "Fernando de Noronha": "BR", "Paramaribo": "SR", "Bridgetown": "BB", "St. Martin": "MF",
+    "Charleston": "US", "New York City": "US", "Horta": "PT", "Scheveningen": "NL",
+    "Skagen": "DK",
+}
+# Where Wikidata's "official language" is not what a visitor will hear. For the United
+# States it lists Spanish, Chamorro, Hawaiian and Samoan, in that order, and no English.
+# Norway it gives as "Norwegian, Nynorsk", which is one language and one of its two
+# written forms.
+LANGUAGES = {"US": ["English"], "NO": ["Norwegian"]}
+
+COUNTRY_QUERY = """
+SELECT ?iso ?countryLabel ?currencyLabel ?code ?langLabel ?calling ?sideLabel WHERE {
+  VALUES ?iso { %s }
+  ?country wdt:P297 ?iso .
+  OPTIONAL { ?country wdt:P38 ?currency . ?currency wdt:P498 ?code . }
+  OPTIONAL { ?country wdt:P37 ?lang . }
+  OPTIONAL { ?country wdt:P474 ?calling . }
+  OPTIONAL { ?country wdt:P1622 ?side . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}"""
+
+
+def countries(isos):
+    """Currency, languages, dialling code and driving side per ISO code, from Wikidata."""
+    q = COUNTRY_QUERY % " ".join(f'"{i}"' for i in sorted(isos))
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode(
+        {"query": q, "format": "json"})
+    out = {}
+    for b in json.loads(get(url))["results"]["bindings"]:
+        v = {k: x["value"] for k, x in b.items()}
+        c = out.setdefault(v["iso"], {"iso": v["iso"], "name": v.get("countryLabel"),
+                                      "languages": []})
+        # A country can list a currency it has retired; keep the first with an ISO code.
+        if v.get("code") and "currency_code" not in c:
+            c["currency_code"], c["currency"] = v["code"], v.get("currencyLabel")
+        lang = v.get("langLabel")
+        if lang and lang not in c["languages"] and len(c["languages"]) < 2:
+            c["languages"].append(lang)
+        if v.get("calling"):
+            # The North American plan writes +1246 for Barbados; the way it is dialled
+            # and printed is +1 246.
+            call = v["calling"]
+            c.setdefault("calling", "+1 " + call[2:] if call.startswith("+1") and len(call) > 2
+                         else call)
+        if v.get("sideLabel") in ("left", "right"):
+            c.setdefault("drives", v["sideLabel"])
+    for iso, langs in LANGUAGES.items():
+        if iso in out:
+            out[iso]["languages"] = langs
+    return out
 
 
 def get(url):
@@ -124,8 +185,9 @@ def main():
     dest = DATA / "portinfo.json"
     have = {} if "--all" in sys.argv or not dest.exists() else json.loads(dest.read_text())["ports"]
     IMAGES.mkdir(parents=True, exist_ok=True)
+    refresh_countries = "--countries" in sys.argv
     for port in plan["ports"]:
-        if port["name"] in have:
+        if port["name"] in have or refresh_countries:
             continue
         try:
             have[port["name"]] = fetch(port)
@@ -133,8 +195,17 @@ def main():
                   "(photo)" if "image" in have[port["name"]] else "(no photo)")
         except Exception as e:
             print("FAIL", port["name"], e)
+    isos = {COUNTRY[q["name"]] for q in plan["ports"] if q["name"] in COUNTRY}
+    facts = countries(isos)
+    for name, e in have.items():
+        iso = COUNTRY.get(name)
+        if iso in facts:
+            e["country"] = facts[iso]
+        else:
+            print("no country facts for", name)
     dest.write_text(json.dumps({"source": "English Wikipedia (text CC BY-SA 4.0); photos "
-                                          "from Wikimedia Commons, credited per photo",
+                                          "from Wikimedia Commons, credited per photo; "
+                                          "country facts from Wikidata (CC0)",
                                 "ports": have}, ensure_ascii=False, indent=1) + "\n")
 
 

@@ -4820,6 +4820,18 @@ def build_keel() -> None:
               file=sys.stderr)
 
 
+def build_portdays() -> None:
+    """Forecast for the stay and the exchange rate, for the port she is nearly at - see
+    portdays.py. Two small calls at most, and only in the days around a port call."""
+    try:
+        import portdays
+        portdays.DATA = DATA
+        portdays.refresh()
+    except Exception as exc:
+        print(f"  ! portdays failed ({type(exc).__name__}: {exc}) - keeping what we had",
+              file=sys.stderr)
+
+
 def build_orbit(points: list) -> None:
     try:
         import orbithunter
@@ -6798,6 +6810,7 @@ def main() -> int:
     build_ahead(lat, lon, position.get("sog_kn"), points)
     if not demo:
         build_keel()               # reads the route build_ahead has just written
+        build_portdays()
     build_orbit(points)
     build_shore()
     build_pending(capture_latest())

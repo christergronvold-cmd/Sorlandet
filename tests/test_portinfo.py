@@ -2,7 +2,9 @@
 leg, at the top of the page under the map, and never mid-ocean; credits the photo, keeps Wikipedia's text as text, and is simply absent without a file.
 
 Also checks the real data/portinfo.json covers every port in the plan with a photo that
-exists. Nothing goes on the network.
+exists and the country facts, and that scripts/portdays.py fetches the forecast and the
+rate only around a port call and keeps what it had when a fetch fails. Nothing goes on the
+network.
 """
 import http.server
 import json
@@ -17,6 +19,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import portdays as PD  # noqa: E402
+
 fails = []
 
 
@@ -39,6 +44,55 @@ for q in json.loads((ROOT / "data" / "ports.json").read_text())["ports"]:
             fails.append(f"{q['name']}: {e['image']} is missing")
         if not (e.get("image_credit") or {}).get("license"):
             fails.append(f"{q['name']}: photo without a licence")
+    c = e.get("country") or {}
+    if not (c.get("currency_code") and c.get("languages") and c.get("calling") and c.get("drives")):
+        fails.append(f"{q['name']}: country facts incomplete: {c}")
+check("Noronha pays in reais", real["Fernando de Noronha"]["country"]["currency_code"], "BRL")
+check("Barbados drives on the left", real["Bridgetown"]["country"]["drives"], "left")
+check("the US speaks English", real["New York City"]["country"]["languages"], ["English"])
+
+# ---- portdays.py, against a fake network
+pdir = Path(tempfile.mkdtemp())
+(pdir / "ports.json").write_text(json.dumps({"ports": [
+    {"name": "Isle", "lat": -3.8, "lon": -32.4, "tz": "America/Noronha",
+     "arrive": "2026-12-29", "depart": "2027-01-02"}]}))
+(pdir / "portinfo.json").write_text(json.dumps({"ports": {"Isle": {
+    "country": {"currency_code": "BRL"}}}}))
+asked, down = [], [False]
+
+
+def fake(url):
+    asked.append(url)
+    if down[0]:
+        raise OSError("down")
+    if "open-meteo" in url:
+        return {"daily": {"time": ["2026-12-29", "2026-12-30"], "weather_code": [3, 61],
+                          "temperature_2m_max": [28, 27], "temperature_2m_min": [26, 25],
+                          "precipitation_probability_max": [40, 80],
+                          "wind_speed_10m_max": [8, 6]}}
+    return {"result": "success", "time_last_update_utc": "x",
+            "rates": {"BRL": 1, "NOK": 1.75, "EUR": 0.165, "USD": 0.176}}
+
+
+PD.DATA, PD.get = pdir, fake
+T = lambda d, h=12: datetime(2026, 12, d, h, tzinfo=timezone.utc)
+check("a week out: nothing fetched", (PD.refresh(T(20)), asked), (False, []))
+check("five days out: written", PD.refresh(T(24)), True)
+pd = json.loads((pdir / "portdays.json").read_text())["ports"]["Isle"]
+check("the forecast is for the stay", [x["d"] for x in pd["forecast"]],
+      ["2026-12-29", "2026-12-30"])
+check("asked from the day she arrives", "start_date=2026-12-29" in asked[0], True)
+check("1 NOK buys 0.57 reais", pd["rate"]["per"]["NOK"], 0.5714)
+asked.clear()
+check("an hour later: nothing asked", (PD.refresh(T(24, 13)), asked), (False, []))
+down[0] = True
+PD.refresh(T(24, 16))
+pd2 = json.loads((pdir / "portdays.json").read_text())["ports"]["Isle"]
+check("network down: what we had is kept", pd2["forecast"], pd["forecast"])
+down[0] = False
+check("after she sails the port drops out", PD.refresh(datetime(2027, 1, 3, tzinfo=timezone.utc)), True)
+check("...and the file is empty", json.loads((pdir / "portdays.json").read_text())["ports"], {})
+shutil.rmtree(pdir, ignore_errors=True)
 
 tmp = Path(tempfile.mkdtemp()) / "site"
 shutil.copytree(ROOT, tmp,
@@ -73,7 +127,13 @@ put("portinfo.json", {"ports": {
               "extract": "Warm & <script>window.hacked=1</script> sunny.",
               "url": "https://en.wikipedia.org/wiki/South", "image": photo["image"],
               "image_credit": {"author": "A. Photographer", "license": "CC BY-SA 3.0",
-                               "file_page": "https://commons.wikimedia.org/wiki/File:x.jpg"}}}})
+                               "file_page": "https://commons.wikimedia.org/wiki/File:x.jpg"},
+              "country": {"currency": "Brazilian real", "currency_code": "BRL",
+                          "languages": ["Portuguese"], "calling": "+55", "drives": "right"}}}})
+put("portdays.json", {"ports": {"South": {
+    "rate": {"code": "BRL", "per": {"NOK": 0.5697, "EUR": 6.0727, "USD": 5.6743}},
+    "forecast": [{"d": day(d), "wc": 61, "tmax": 28.4, "tmin": 25.6, "rain_pct": 46,
+                  "wind_ms": 8} for d in (-1, 3, 4)]}}})
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -111,6 +171,12 @@ with sync_playwright() as pw:
         text = pg.inner_text(CARD)
         check("about the next port", "about south" in text.lower(), True)
         check("says how far", "60 nm to go" in text, True)
+        check("currency and today's rate", "Brazilian real (BRL)" in text
+              and "1 NOK = 0.57 BRL" in text and "1 EUR = 6.07 BRL" in text, True)
+        check("phone code and traffic", "+55" in text and "drives on the right" in text, True)
+        check("two days of forecast, not yesterday", pg.locator(f"{CARD} .staydays > div").count(), 2)
+        check("credits the forecast and the rates",
+              "Open-Meteo" in text and "Rates By Exchange Rate API" in text, True)
         check("Wikipedia's text stays text", "<b>in</b>" in text and "<script>" in text, True)
         check("nothing from it ran", pg.evaluate("window.hacked"), None)
         check("photo credited", "A. Photographer, CC BY-SA 3.0" in text, True)
