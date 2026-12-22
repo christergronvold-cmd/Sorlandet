@@ -2,18 +2,17 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-22T02:35:48Z",
+ "updated_utc": "2026-12-22T02:38:14Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 4.73001,
-  "lon": -25.572421666666667,
-  "sog_kn": 3.9,
-  "cog_deg": 155,
+  "lat": 4.508333333333334,
+  "lon": -25.645,
+  "sog_kn": null,
+  "cog_deg": null,
   "heading_deg": null,
-  "seen_utc": "2026-12-21T21:30:02Z",
-  "source": "foundation",
-  "sog_derived": true
+  "seen_utc": "2026-12-22T01:17:01Z",
+  "source": "foundation"
  },
  "voyage": {
   "destination": "BR FEN",
@@ -44,30 +43,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-22T02:32:10Z",
+  "fetched_utc": "2026-12-22T02:37:22Z",
   "sea": {
    "wave_height_m": 1.7,
-   "wave_direction_deg": 15,
+   "wave_direction_deg": 16,
    "wave_period_s": 9.05,
    "swell_height_m": 1.34,
    "swell_period_s": 6.45,
    "wind_wave_height_m": 0.1,
-   "sea_temp_c": 28.8,
+   "sea_temp_c": 28.9,
    "time_utc": "2026-12-22T02:30"
   },
   "air": {
    "temp_c": 27.5,
    "feels_c": 30.9,
-   "wind_ms": 4.18,
-   "gust_ms": 6.1,
-   "wind_direction_deg": 49,
-   "pressure_hpa": 1013.7,
+   "wind_ms": 4.03,
+   "gust_ms": 5.7,
+   "wind_direction_deg": 53,
+   "pressure_hpa": 1013.8,
    "cloud_pct": 100,
    "precip_mm": 0.0,
    "weather_code": 3,
    "time_utc": "2026-12-22T02:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-22T02:32:10Z"
+   "fetched_utc": "2026-12-22T02:37:22Z"
   }
  },
  "approach": {
@@ -83,12 +82,12 @@
   "civil_place": "Fernando de Noronha",
   "civil_country": "Brazil",
   "sunrise_utc": "2026-12-22T07:45",
-  "sunset_utc": "2026-12-22T19:36",
-  "daylight_hours": 11.8
+  "sunset_utc": "2026-12-22T19:37",
+  "daylight_hours": 11.9
  },
  "stats": {
-  "points": 1182,
-  "distance_nm": 6013.8,
+  "points": 1183,
+  "distance_nm": 6027.8,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
