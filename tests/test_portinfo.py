@@ -1,5 +1,5 @@
-"""About the port: the Wikipedia card shows the next port at sea and the port she is in,
-credits the photo, keeps Wikipedia's text as text, and is simply absent without a file.
+"""About the port: the Wikipedia card shows the next port only in the last 150 nm of the
+leg, at the top of the page under the map, and never mid-ocean; credits the photo, keeps Wikipedia's text as text, and is simply absent without a file.
 
 Also checks the real data/portinfo.json covers every port in the plan with a photo that
 exists. Nothing goes on the network.
@@ -55,12 +55,10 @@ put("ports.json", {"ports": [
      "depart": day(-3)},
     {"name": "South", "country": "X", "lat": 0.0, "lon": -30.0, "arrive": day(3),
      "depart": day(6)}]})
-put("track.json", {"points": [
-    {"t": (NOW - timedelta(hours=h)).strftime(Z), "lat": la, "lon": -30.0, "sog": 6.0, "cog": 180}
-    for h, la in ((50, 10.0), (25, 7.5), (0, 5.0))]})
-
-
 def latest(lat):
+    put("track.json", {"points": [
+        {"t": (NOW - timedelta(hours=h)).strftime(Z), "lat": la, "lon": -30.0, "sog": 6.0,
+         "cog": 180} for h, la in ((50, 10.0), (25, (10.0 + lat) / 2), (0, lat))]})
     put("latest.json", {"ship": "Sørlandet", "updated_utc": stamp, "weather": {}, "position": {
         "lat": lat, "lon": -30.0, "sog_kn": 6.0, "cog_deg": 180, "seen_utc": stamp,
         "source": "foundation"}})
@@ -104,10 +102,15 @@ with sync_playwright() as pw:
         pg.wait_for_timeout(800)
         return pg.locator(CARD).count()
 
-    check("at sea: the card is there", visit(), 1)
+    check("300 nm out: no card", visit(), 0)
+    latest(1.0)
+    check("60 nm out: the card is there", visit(), 1)
+    check("and it is the first card, under the map", pg.evaluate(
+        "document.querySelector('#cards > *').dataset.fold"), "portinfo")
     if pg.locator(CARD).count():
         text = pg.inner_text(CARD)
         check("about the next port", "about south" in text.lower(), True)
+        check("says how far", "60 nm to go" in text, True)
         check("Wikipedia's text stays text", "<b>in</b>" in text and "<script>" in text, True)
         check("nothing from it ran", pg.evaluate("window.hacked"), None)
         check("photo credited", "A. Photographer, CC BY-SA 3.0" in text, True)

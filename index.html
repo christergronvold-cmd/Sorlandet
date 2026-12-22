@@ -1406,7 +1406,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "4adbb95667";
+const BUILD = "5aecab2922";
 
 async function checkForNewBuild() {
   try {
@@ -4277,15 +4277,22 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
         note: `${pct < 1 ? pct.toFixed(2) : pct.toFixed(0)}% of the voyage` });
   }
 
-  // ---- about the port: where she is, or where she is going
+  // ---- about the port: where she is, or where she is about to be
   //
   // Most families had never heard of Fernando de Noronha or Mindelo before the plan came
   // out. A photo and three sentences answer "what sort of place is that" without anybody
-  // leaving the page; the link is there for those who want the rest. In port it is about
-  // the port she is in, at sea about the next one.
+  // leaving the page; the link is there for those who want the rest.
+  //
+  // Only on the doorstep, and then at the top. The first version showed the next port the
+  // whole way across and sat halfway down the page: "info om havn skal komme opp rett før
+  // de er der, under kartet. Ikke underveis hele tiden" (22 December). So it appears in the
+  // last PORTINFO_NM of the leg - about a day's sailing - stays while she is in port, and
+  // is gone again once she has sailed. No position, no card: we cannot say she is close.
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const aboutPort = leg.inPort || nextPort;
+  const PORTINFO_NM = 150;
+  const aboutPort = leg.inPort
+    || (nextPort && !waiting && kpiRun != null && kpiRun <= PORTINFO_NM ? nextPort : null);
   const info = aboutPort && PORTINFO && PORTINFO.ports && PORTINFO.ports[aboutPort.name];
   const portInfoCard = info ? wideCard(`About ${esc(aboutPort.name)}`, `
     <div class="portinfo">
@@ -4301,7 +4308,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
           on Wikipedia</a> · text CC BY-SA</div>
       </div>
     </div>`, { key: "portinfo", open: true,
-      note: leg.inPort ? "where she is" : "next port" }) : "";
+      note: leg.inPort ? "where she is" : `${N(kpiRun, 0)} nm to go` }) : "";
 
   // ---- ship's log
   const marks = milestones(track.points || [], ports, todayISO, d.voyage?.log);
@@ -5305,6 +5312,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     // page, directly under the map, and the rest of the page shuffles down for those hours.
     // The rest of the voyage it does not exist, and the page opens on the plan as before.
     cameraCard,
+    portInfoCard,
     planCard,
     roughCard(waiting ? null : air, sea, history, ahead,
               { lat: p.lat, lon: p.lon }, leg.inPort, airNote),
@@ -5318,7 +5326,6 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     timeCard,
 
     progressCard,
-    portInfoCard,
     aheadCard,
     logCard,
     reviewCard,
