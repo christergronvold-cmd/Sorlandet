@@ -109,12 +109,15 @@ put("ports.json", {"ports": [
      "depart": day(-3)},
     {"name": "South", "country": "X", "lat": 0.0, "lon": -30.0, "arrive": day(3),
      "depart": day(6)}]})
-def latest(lat):
+def latest(lat, sog=6.0):
+    track = [(50, 10.0, 6.0), (25, (10.0 + lat) / 2, 6.0), (0, lat, sog)]
+    if not sog:                       # a day lying still, so she counts as in port
+        track[1:1] = [(24 - h, lat, 0.0) for h in range(0, 24, 3)]
     put("track.json", {"points": [
-        {"t": (NOW - timedelta(hours=h)).strftime(Z), "lat": la, "lon": -30.0, "sog": 6.0,
-         "cog": 180} for h, la in ((50, 10.0), (25, (10.0 + lat) / 2), (0, lat))]})
+        {"t": (NOW - timedelta(hours=h)).strftime(Z), "lat": la, "lon": -30.0, "sog": v,
+         "cog": 180} for h, la, v in track]})
     put("latest.json", {"ship": "Sørlandet", "updated_utc": stamp, "weather": {}, "position": {
-        "lat": lat, "lon": -30.0, "sog_kn": 6.0, "cog_deg": 180, "seen_utc": stamp,
+        "lat": lat, "lon": -30.0, "sog_kn": sog, "cog_deg": 180, "seen_utc": stamp,
         "source": "foundation"}})
 
 
@@ -163,6 +166,9 @@ with sync_playwright() as pw:
         return pg.locator(CARD).count()
 
     check("300 nm out: no card", visit(), 0)
+    folded = lambda: pg.evaluate("document.body.classList.contains('mapfolded')")
+    check("at sea the map is there", (folded(), pg.is_visible("#map"),
+                                      pg.is_visible("#mapfold")), (False, True, False))
     latest(1.0)
     check("60 nm out: the card is there", visit(), 1)
     check("and it is the first card, under the map", pg.evaluate(
@@ -185,6 +191,24 @@ with sync_playwright() as pw:
         check("links the article", pg.locator(
             f'{CARD} a[href="https://en.wikipedia.org/wiki/South"]').count(), 1)
         check("fits a phone", pg.evaluate("document.documentElement.scrollWidth"), 390)
+
+    # In port: the map folds away, one button brings it back, and it stays open after that.
+    latest(0.0, sog=0.0)
+    visit()
+    check("in port the map is folded", (folded(), pg.is_visible("#map")), (True, False))
+    check("the port card is first", pg.evaluate(
+        "document.querySelector('#cards > *').dataset.fold"), "portinfo")
+    check("and says she is there", "where she is" in pg.inner_text(CARD), True)
+    pg.click("#mapfold")
+    pg.wait_for_timeout(400)
+    check("the button opens it", (folded(), pg.is_visible("#map")), (False, True))
+    check("and Leaflet has a real size", pg.evaluate(
+        "document.getElementById('map').clientHeight > 100"), True)
+    visit()
+    check("still open after the page reloads", folded(), False)
+    pg.click("#mapfold")
+    check("and folds again", folded(), True)
+    latest(1.0)
 
     info = json.loads((data / "portinfo.json").read_text())
     del info["ports"]["South"]

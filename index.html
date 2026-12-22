@@ -196,6 +196,17 @@
   .feed .cams button:hover{border-color:var(--accent)}
   .feed .cams button.on{background:var(--accent); border-color:var(--accent); color:#fff}
   .feed .foot{padding:8px 12px; font-size:12px; color:var(--muted)}
+  /* In port the map folds away and the port card and cameras take the top of the page;
+     one button brings it back. See applyMapFold. */
+  body.mapfolded #map, body.mapfolded #windbar, body.mapfolded #rewind{display:none !important}
+  .mapfold{display:flex; align-items:center; gap:8px; width:100%; margin:0 0 10px;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    box-shadow:var(--shadow); padding:11px 14px; font:inherit; font-size:14px;
+    color:var(--ink); cursor:pointer; text-align:left}
+  .mapfold:hover{border-color:var(--accent)}
+  .mapfold[hidden]{display:none}
+  .mapfold small{color:var(--muted); font-size:12.5px; margin-left:auto}
+  body:not(.mapfolded) .mapfold{width:auto; padding:5px 11px; font-size:13px; margin-left:auto}
   #map{
     height:min(56vh,480px); border-radius:14px; border:1px solid var(--line);
     box-shadow:var(--shadow); background:var(--panel); z-index:0;
@@ -502,6 +513,7 @@
   </div>
   <div class="kpi" id="kpi" hidden></div>
   <div class="feed" id="feed" hidden></div>
+  <button id="mapfold" class="mapfold" hidden></button>
   <div id="map"></div>
 
   <div class="windbar" id="windbar" hidden>
@@ -1417,7 +1429,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "46adc9bb0c";
+const BUILD = "fd8ccda5ed";
 
 async function checkForNewBuild() {
   try {
@@ -3429,6 +3441,39 @@ function drawKeel(s) {
   drawKeel.watch.observe(el);
 }
 
+// In port the map is folded away: "når båten er i port, at kartet lukkes, men kan åpnes
+// for de som vil. Så er Port info og eventuelt web-cam oppe" (22 December). At sea it is
+// always there. A reader who opens it keeps it open for the rest of that port call - the
+// page reloads every few minutes and should not keep shutting it on them - and at the
+// next port it starts folded again. Kept in the reader's own browser, nothing sent.
+let lastFit = null;
+function applyMapFold(port) {
+  const btn = document.getElementById("mapfold");
+  if (!port) {
+    btn.hidden = true;
+    document.body.classList.remove("mapfolded");
+    return;
+  }
+  const key = `mapopen:${port.name}:${port.arrive}`;
+  let open = false;
+  try { open = localStorage.getItem(key) === "1"; } catch {}
+  const show = () => {
+    document.body.classList.toggle("mapfolded", !open);
+    btn.innerHTML = open ? "Hide the map"
+      : `🗺️ Show the map <small>she is in ${port.name}</small>`;
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.hidden = false;
+  show();
+  btn.onclick = () => {
+    open = !open;
+    try { open ? localStorage.setItem(key, "1") : localStorage.removeItem(key); } catch {}
+    show();
+    // Leaflet measured a hidden box as 0 x 0; let it measure again, then frame her.
+    if (open) { map.invalidateSize(); if (lastFit) map.fitBounds(...lastFit); }
+  };
+}
+
 async function load() {
   const bust = "?v=" + Date.now();
   const [latest, track, plan, wind, waves, history, ahead, wakeFile, courseFile,
@@ -3802,10 +3847,12 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
       .addTo(map));
     const all = (pts.length > 1 ? pts.slice() : []).concat([[p.lat, p.lon]]);
     if (nextPort) all.push([nextPort.lat, nextPort.lon]);
-    map.fitBounds(L.latLngBounds(all).pad(.18), { maxZoom: 8 });
+    lastFit = [L.latLngBounds(all).pad(.18), { maxZoom: 8 }];
   } else if (ports.length) {
-    map.fitBounds(L.latLngBounds(ports.map(q => [q.lat, q.lon])).pad(.1), { maxZoom: 5 });
+    lastFit = [L.latLngBounds(ports.map(q => [q.lat, q.lon])).pad(.1), { maxZoom: 5 }];
   }
+  if (lastFit) map.fitBounds(...lastFit);
+  applyMapFold(leg.inPort && !waiting ? leg.inPort : null);
 
   // ---- voyage plan card
   let planCard = "", kpiRun = null, kpiTo = null;
