@@ -166,6 +166,15 @@ with sync_playwright() as pw:
         return pg.locator(CARD).count()
 
     check("300 nm out: no card", visit(), 0)
+    # 23 December: "Time & daylight" is gone; local time is a row in the Voyage plan where
+    # "Reported draught" was.
+    plan = pg.inner_text('details[data-fold="plan"]')
+    check("no Time & daylight card", pg.locator('details[data-fold="time"]').count(), 0)
+    check("local time in the plan, no draught", ("Local time" in plan, "draught" in plan.lower()),
+          (True, False))
+    check("and the clock runs", bool(__import__("re").fullmatch(
+        r"\d\d:\d\d:\d\d", pg.inner_text("#shipclock"))), True)
+    check("at sea it is her own zone (30 W is UTC-2), not the port's", "UTC-2 ·" in plan, True)
     folded = lambda: pg.evaluate("document.body.classList.contains('mapfolded')")
     check("at sea the map is there", (folded(), pg.is_visible("#map"),
                                       pg.is_visible("#mapfold")), (False, True, False))

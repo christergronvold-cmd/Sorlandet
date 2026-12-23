@@ -108,8 +108,6 @@
   .rough-row{display:grid;grid-template-columns:9.5em 1fr;gap:10px;padding:6px 0;
     border-top:1px solid var(--line, rgba(127,127,127,.18));font-size:14px;line-height:1.45}
   .rough-row > span{color:var(--muted)}
-  .timecols{columns:2 300px;column-gap:32px}
-  .timecols .row, .timecols details{break-inside:avoid}
   .rough-foot{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
   @media (max-width:520px){.rough-row{grid-template-columns:1fr;gap:2px}}
   .keel{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:8px 22px;margin-bottom:8px}
@@ -1433,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "88480d3edb";
+const BUILD = "7c210ede5c";
 
 async function checkForNewBuild() {
   try {
@@ -3314,6 +3312,9 @@ let PORTINFO = null;
 // data/portdays.json: the forecast for the stay and today's exchange rate, written by the
 // job (scripts/portdays.py) only in the days around a port call.
 let PORTDAYS = null;
+// Where the local-time row goes in the Voyage plan. The plan's rows are written before the
+// clock is worked out, so they leave this mark and the row replaces it afterwards.
+const LOCAL_TIME_SLOT = "<!--localtime-->";
 const SHIP_M = 64;
 const int = v => Math.round(v).toLocaleString("en-GB");
 
@@ -4011,7 +4012,11 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
  changes it.">· as the crew set it${voy.heard_utc
             ? `, ${ago(voy.heard_utc)}` : ""}</span>`);
       }
-      if (voy.draught_m) rows += row("Reported draught", `${N(voy.draught_m)} m`);
+      // Local time took the draught's place on 23 December, when "Time & daylight" went:
+      // "Ta vekk hele time&daylight seksjonen. Legg inn lokal time i Voyage plan der du kan
+      // erstatte den med Reported Draught." The row itself is built with the clock further
+      // down and dropped in here; see LOCAL_TIME_SLOT.
+      rows += LOCAL_TIME_SLOT;
     }
     // "Last seen" and this row are two different clocks, and reading them as one number is
     // the easiest mistake on the page: 22:01 was her last AIS message, twenty-five minutes
@@ -4231,7 +4236,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
       note: Number.isFinite(ahead.distance_nm) ? `${Math.round(ahead.distance_nm)} nm to run`
           : "" }) : "";
 
-  // ---- the clock on board, sun and moon
+  // ---- the clock: local time ashore, or ship's time at sea
   // Ship's time, worked out the way ships do it: nautical zones, fifteen degrees of
   // longitude each, zone 0 running 7.5 W to 7.5 E. So the offset is simply the longitude
   // divided by fifteen and rounded.
@@ -4242,12 +4247,9 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   // MarineTraffic logged "Vessel Changed Time Zone, from UTC+1 to UTC+0" at 10:21, which is
   // exactly when she crossed 7.5 E going west. Same rule, same answer.
   //
-  // Sunrise and sunset are computed at HER position, so putting them in her own clock is
-  // more use than putting them in a port's: this is the daylight the crew actually gets.
-  const sun = d.sun || {}, moon = sun.moon || {};
-  // The clock used to be a card of its own beside the plan; since 18 December it is a
-  // block in the weather card, and its place beside the plan is "How rough is it?".
-  let timeRows = "";
+  // Since 23 December this is one row in the Voyage plan, not a card: sunrise, sunset,
+  // daylight and the moon were taken off the page with "Time & daylight".
+  let localTimeRow = "";
   if (p.lon !== undefined && !waiting) {
     const zone = Math.round(p.lon / 15);            // hours ahead of UTC
     const label = `UTC${zone >= 0 ? "+" : ""}${zone}`;
@@ -4261,14 +4263,9 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     const diff = Math.round(zone - youOff);
     const vsYou = diff === 0 ? "same as your clock"
       : `${Math.abs(diff)} ${Math.abs(diff) === 1 ? "hour" : "hours"} ${diff < 0 ? "behind" : "ahead of"} you`;
-    const fromUTC = stamp => {
-      if (!stamp) return "–";
-      const dt = new Date(stamp.endsWith("Z") ? stamp : stamp + "Z");
-      return isNaN(dt) ? "–" : inZone(dt, false);
-    };
     // Where the next change falls is not said here: the zone lines on the map show it.
 
-    // The clock that leads the card is the one ASHORE, not the nautical zone.
+    // The clock is the one ASHORE, not the nautical zone.
     //
     // The nautical zone is what the bridge runs on, and it is a real answer, but it is not
     // the answer to the question people are actually asking - which is "what time is it
@@ -4277,11 +4274,11 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     // ring, or when a webcam might catch her alongside, was reading a clock an hour out.
     // Real zones also carry summer time, which no meridian rule can know about.
     //
-    // The zone comes from the port she is in or making for - at sea there is no shore clock
-    // where she is, and the one that matters is the one she is heading into. The nautical
-    // zone stays on the card as its own row, because it is what her own day runs on.
-    const shorePort = (leg.inPort && leg.inPort.tz) ? leg.inPort
-                    : (nextPort && nextPort.tz) ? nextPort : null;
+    // In port the clock is the port's own zone. At sea it is the nautical zone she is in,
+    // from her longitude - not the port she is making for. It used to be the next port's
+    // clock all the way across; on 23 December: "Time skal være i henhold til hvilken
+    // tidssone de befinner seg i."
+    const shorePort = (leg.inPort && leg.inPort.tz) ? leg.inPort : null;
     const tz = shorePort ? shorePort.tz : null;
     const inShore = (date, withSeconds) => new Intl.DateTimeFormat("en-GB", {
       timeZone: tz, hour: "2-digit", minute: "2-digit",
@@ -4301,36 +4298,12 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     const sVsYou = sDiff === 0 ? "same as your clock"
       : `${Math.abs(sDiff)} ${Math.abs(sDiff) === 1 ? "hour" : "hours"} ${
           sDiff < 0 ? "behind" : "ahead of"} you`;
-    const shoreFromUTC = stamp => {
-      if (!stamp) return "–";
-      const dt = new Date(stamp.endsWith("Z") ? stamp : stamp + "Z");
-      return isNaN(dt) ? "–" : (tz ? inShore(dt, false) : fromUTC(stamp));
-    };
-    const zoneGap = sOff - zone;
 
-    timeRows = `
-      ${row(tz ? `<span title="Ashore in ${shorePort.name}">Local time</span>` : "Ship's time",
+    localTimeRow = row(`<em style="font-style:normal" title="${tz ? `The time ashore in ${shorePort.name}`
+        : "The time zone she is sailing in, from her longitude: ships keep nautical zones of fifteen degrees each. The master may hold a zone a while or change the clocks at a convenient hour, so it can be an hour out."}">Local time</em>`,
         `<b id="shipclock">--:--</b><span style="color:var(--muted)"> · ${
-          tz ? `${sLabel} · ${sVsYou}` : `nautical zone ${label} · ${vsYou}`}</span>`)}
-      ${tz ? row("Her own clock", `nautical zone ${label}` +
-        `<span style="color:var(--muted)"> · ${
-          zoneGap === 0 ? "the same ashore"
-            : `${Math.abs(zoneGap)} ${Math.abs(zoneGap) === 1 ? "hour" : "hours"} ${
-                zoneGap > 0 ? "behind" : "ahead of"} ${shorePort.name}`}</span>`) : ""}
-      ${row("Sunrise", shoreFromUTC(sun.sunrise_utc))}
-      ${row("Sunset", shoreFromUTC(sun.sunset_utc))}
-      ${row("Daylight", sun.daylight_hours ? `${sun.daylight_hours} h` : "–")}
-      ${row("Moon", moon.phase ? `${moon.phase} · ${Math.round(moon.illumination * 100)}% lit` : "–")}
-      <details class="why" style="font-size:12px;color:var(--muted)"><summary>${
-        tz ? "which clock is this" : "why this is an estimate"}</summary>
-        ${tz ? `This is the time ashore in ${shorePort.name} — the real zone, summer time
-        and all — because that is the clock anyone ringing them is working to. Her own day
-        runs on the nautical zone, which can be an hour or more away from it.`
-        : `Ships set their clocks by nautical zones, fifteen degrees of longitude each,
-        and this is worked out from her longitude the same way.`}
-        A master may in any case hold a zone through a passage, or shift the clocks at a
-        convenient hour rather than the moment a meridian goes by.
-      </details>`;
+          tz ? `${sLabel} · ${sVsYou}` : `${label} · ${vsYou}`}</span>`);
+
 
     clearInterval(window.__clock);
     const tick = () => {
@@ -5379,8 +5352,11 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   // it?"; that card is not shown in port, so there it comes here instead.
   const noteHere = airNote && leg.inPort
     ? `<div class="air-note rough-foot" style="margin:-4px 0 8px">${airNote}</div>` : "";
-  const timeCard = timeRows ? wideCard("Time &amp; daylight",
-    `${noteHere}<div class="timecols">${timeRows}</div>`, { key: "time", open: true }) : "";
+  // "Time & daylight" is gone (23 December): local time is a row in the Voyage plan, and
+  // sunrise, sunset, daylight and moon went with the card. The in-port weather credit it
+  // carried goes at the foot of the plan instead.
+  planCard = planCard.replace(LOCAL_TIME_SLOT, localTimeRow);
+  if (noteHere) planCard = planCard.replace(/<\/div>(<\/details>)?$/, m => noteHere + m);
 
   // ---- the five figures, above the map
   //
@@ -5452,13 +5428,6 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     roughCard(waiting ? null : air, sea, history, ahead,
               { lat: p.lat, lon: p.lon }, leg.inPort, airNote),
     keelCard(keel),
-
-    // Wind, Sea and Air used to be three cards side by side, each led by a big number.
-    // Those three big numbers are now in the strip at the top of the page, where they are
-    // the answer to "what is it like out there" at a glance - which left three cards whose
-    // headline had been lifted out and whose remaining rows are all the same subject:
-    // the weather where she is, this hour. So they are one card, in three named blocks.
-    timeCard,
 
     progressCard,
     aheadCard,

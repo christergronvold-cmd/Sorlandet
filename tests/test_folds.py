@@ -35,8 +35,9 @@ fails = []
 
 # The five that did not fold, and the keys they fold under.
 # 18 December 2026: the clock and "Weather where she is" became "Time & daylight" and
-# "How rough is it?".
-MUST = {"plan": "Voyage plan", "time": "the clock and daylight",
+# "How rough is it?". 23 December 2026: "Time & daylight" was taken off the page; its
+# clock is a row in the Voyage plan.
+MUST = {"plan": "Voyage plan",
         "rough": "How rough is it?", "progress": "Voyage progress",
         "ahead": "the forecast along her course"}
 
@@ -135,7 +136,7 @@ if early:
 for key in ("rough", "progress"):
     if after.get(key) is not False:
         fails.append(f"{key} did not stay shut when the reader came back")
-for key in ("plan", "time", "ahead"):
+for key in ("plan", "ahead"):
     if after.get(key) is not True:
         fails.append(f"{key} was shut too - one card's choice is closing another's")
 
