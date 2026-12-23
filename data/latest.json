@@ -2,7 +2,7 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-23T20:24:29Z",
+ "updated_utc": "2026-12-23T20:57:29Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
@@ -13,9 +13,7 @@
   "heading_deg": null,
   "seen_utc": "2026-12-23T17:32:00Z",
   "source": "marinetraffic",
-  "sog_derived": false,
-  "nav_status": 8,
-  "nav_status_utc": "2026-12-23T08:28:31Z"
+  "sog_derived": false
  },
  "voyage": {
   "destination": "BR FEN",
@@ -46,30 +44,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-23T20:20:30Z",
+  "fetched_utc": "2026-12-23T20:53:58Z",
   "sea": {
-   "wave_height_m": 1.6,
-   "wave_direction_deg": 35,
+   "wave_height_m": 1.58,
+   "wave_direction_deg": 36,
    "wave_period_s": 9.55,
-   "swell_height_m": 0.98,
-   "swell_period_s": 6.4,
-   "wind_wave_height_m": 0.14,
+   "swell_height_m": 0.96,
+   "swell_period_s": 6.35,
+   "wind_wave_height_m": 0.12,
    "sea_temp_c": 29.1,
-   "time_utc": "2026-12-23T20:15"
+   "time_utc": "2026-12-23T20:45"
   },
   "air": {
-   "temp_c": 26.9,
-   "feels_c": 29.8,
-   "wind_ms": 5.45,
-   "gust_ms": 5.2,
-   "wind_direction_deg": 103,
-   "pressure_hpa": 1011.9,
-   "cloud_pct": 24,
+   "temp_c": 27.0,
+   "feels_c": 30.8,
+   "wind_ms": 4.05,
+   "gust_ms": 5.9,
+   "wind_direction_deg": 110,
+   "pressure_hpa": 1012.2,
+   "cloud_pct": 48,
    "precip_mm": 0.0,
    "weather_code": 1,
-   "time_utc": "2026-12-23T20:15",
+   "time_utc": "2026-12-23T20:45",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-23T20:20:30Z"
+   "fetched_utc": "2026-12-23T20:53:58Z"
   }
  },
  "approach": {
