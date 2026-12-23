@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-23T12:31:46Z",
+ "updated_utc": "2026-12-23T13:04:48Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 3.1672883333333335,
-  "lon": -26.856261666666665,
-  "sog_kn": 2.7,
-  "cog_deg": 217,
+  "lat": 3.106856666666667,
+  "lon": -26.907161666666667,
+  "sog_kn": 5.0,
+  "cog_deg": 245,
   "heading_deg": null,
-  "seen_utc": "2026-12-23T10:12:10Z",
+  "seen_utc": "2026-12-23T11:33:40Z",
   "source": "foundation",
   "sog_derived": true,
   "nav_status": 8,
@@ -46,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-23T12:28:14Z",
+  "fetched_utc": "2026-12-23T13:01:16Z",
   "sea": {
    "wave_height_m": 1.64,
-   "wave_direction_deg": 31,
-   "wave_period_s": 9.35,
-   "swell_height_m": 1.04,
+   "wave_direction_deg": 32,
+   "wave_period_s": 9.4,
+   "swell_height_m": 1.02,
    "swell_period_s": 6.45,
-   "wind_wave_height_m": 0.26,
+   "wind_wave_height_m": 0.22,
    "sea_temp_c": 29.0,
-   "time_utc": "2026-12-23T12:15"
+   "time_utc": "2026-12-23T13:00"
   },
   "air": {
-   "temp_c": 26.6,
-   "feels_c": 29.8,
-   "wind_ms": 5.1,
-   "gust_ms": 7.2,
-   "wind_direction_deg": 69,
-   "pressure_hpa": 1013.8,
-   "cloud_pct": 96,
-   "precip_mm": 0.03,
-   "weather_code": 51,
-   "time_utc": "2026-12-23T12:15",
+   "temp_c": 27.2,
+   "feels_c": 32.0,
+   "wind_ms": 4.95,
+   "gust_ms": 6.8,
+   "wind_direction_deg": 98,
+   "pressure_hpa": 1013.1,
+   "cloud_pct": 35,
+   "precip_mm": 0.0,
+   "weather_code": 1,
+   "time_utc": "2026-12-23T13:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-23T12:28:14Z"
+   "fetched_utc": "2026-12-23T13:01:16Z"
   }
  },
  "approach": {
@@ -85,12 +85,12 @@
   "civil_place": "Fernando de Noronha",
   "civil_country": "Brazil",
   "sunrise_utc": "2026-12-23T07:48",
-  "sunset_utc": "2026-12-23T19:44",
+  "sunset_utc": "2026-12-23T19:45",
   "daylight_hours": 11.9
  },
  "stats": {
-  "points": 1196,
-  "distance_nm": 6141.6,
+  "points": 1198,
+  "distance_nm": 6146.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
