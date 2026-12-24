@@ -2,26 +2,29 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-24T06:58:02Z",
+ "updated_utc": "2026-12-24T07:31:01Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
+  "ais_src": "SAT",
   "lat": 2.2617,
   "lon": -27.6917,
   "sog_kn": 3.0,
   "cog_deg": 228,
   "heading_deg": null,
+  "nav_status": 8,
+  "destination": "BR FEN",
+  "draught_m": 4.1,
   "seen_utc": "2026-12-24T06:53:00Z",
   "source": "marinetraffic",
   "sog_derived": false,
-  "nav_status": 8,
-  "nav_status_utc": "2026-12-23T20:45:32Z"
+  "nav_status_utc": "2026-12-24T06:48:31Z"
  },
  "voyage": {
   "destination": "BR FEN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-23T21:05:00Z",
+  "heard_utc": "2026-12-24T06:53:00Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -46,30 +49,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-24T06:57:10Z",
+  "fetched_utc": "2026-12-24T07:27:29Z",
   "sea": {
    "wave_height_m": 1.6,
    "wave_direction_deg": 38,
-   "wave_period_s": 9.5,
+   "wave_period_s": 9.45,
    "swell_height_m": 0.9,
-   "swell_period_s": 7.55,
-   "wind_wave_height_m": 0.18,
+   "swell_period_s": 8.7,
+   "wind_wave_height_m": 0.22,
    "sea_temp_c": 28.6,
-   "time_utc": "2026-12-24T06:45"
+   "time_utc": "2026-12-24T07:15"
   },
   "air": {
-   "temp_c": 26.4,
-   "feels_c": 29.7,
-   "wind_ms": 4.71,
-   "gust_ms": 7.5,
-   "wind_direction_deg": 94,
-   "pressure_hpa": 1010.9,
-   "cloud_pct": 63,
+   "temp_c": 26.5,
+   "feels_c": 29.9,
+   "wind_ms": 4.5,
+   "gust_ms": 6.9,
+   "wind_direction_deg": 89,
+   "pressure_hpa": 1011.1,
+   "cloud_pct": 77,
    "precip_mm": 0.08,
    "weather_code": 51,
-   "time_utc": "2026-12-24T06:45",
+   "time_utc": "2026-12-24T07:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-24T06:57:10Z"
+   "fetched_utc": "2026-12-24T07:27:29Z"
   }
  },
  "approach": {
@@ -77,7 +80,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 14.8,
+   "age_days": 14.9,
    "illumination": 1.0,
    "phase": "full moon"
   },
