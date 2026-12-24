@@ -139,11 +139,11 @@ def best_vmg_angle(tws: float, to_wind: bool = True) -> tuple[float, float]:
 # exact figure matters less than that it is not zero: see isochrone_route.
 TURN_COST_H = 0.5
 
-# In light air she does not sit and wait for wind: she is a school ship with a schedule, and
-# she has an engine. Below ENGINE_BELOW_KN of true wind the router lets her motor at
-# ENGINE_KN on any heading, or sail if that is faster. Both are estimates, like the polar:
-# the point is that a calm is something she crosses, not somewhere she drifts for days.
-ENGINE_BELOW_KN = 7.0
+# The engine is there, but off by default. Below engine_below_kn of true wind the router can
+# let her motor at ENGINE_KN on any heading, or sail if that is faster. On 24 December 2026
+# Christer said they mean to sail the whole way to Fernando de Noronha, light air or not,
+# so the drawn course does the same: a calm is something she ghosts through under sail.
+ENGINE_BELOW_KN = None
 ENGINE_KN = 5.5
 
 
@@ -365,6 +365,112 @@ class CurrentField(WindField):
             return None
         return cls([round(x, 3) for x in lats], [round(x, 3) for x in lons],
                    [stamps[i] for i in keep], speed, direction)
+
+
+class GridField:
+    """The map's own wind grid (data/wind.json): fine, hourly, and only near her.
+
+    The routing field is fetched for the whole passage and so is coarse - on the way to
+    Fernando de Noronha its nodes were 2.25 degrees apart. Across the doldrums, where the
+    north-east trade meets the south-east one inside a degree or two, that averaged the two
+    into an easterly that blew nowhere, and the drawn line disagreed with the arrows drawn
+    under it. This is the 9 x 9 grid those arrows come from, about 0.6 degrees apart.
+    """
+
+    def __init__(self, cells: list, times: list[datetime]):
+        self.cells, self.times = cells, times
+        self.lat_lo = min(c["lat"] for c in cells)
+        self.lat_hi = max(c["lat"] for c in cells)
+        self.lon_lo = min(c["lon"] for c in cells)
+        self.lon_hi = max(c["lon"] for c in cells)
+        gaps = [abs(a["lat"] - b["lat"]) + abs(a["lon"] - b["lon"])
+                for a in cells[:12] for b in cells if a is not b]
+        self.spacing = max(0.1, min((g for g in gaps if g > 0.05), default=0.6))
+        self._stamps = [t.timestamp() for t in times]
+
+    @classmethod
+    def from_json(cls, grid: dict | None) -> "GridField | None":
+        """wind.json as the job writes it: speeds in m/s, directions the wind comes FROM."""
+        if not grid or not grid.get("cells") or not grid.get("times"):
+            return None
+        try:
+            times = [datetime.strptime(t[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                     for t in grid["times"]]
+        except ValueError:
+            return None
+        cells = []
+        for c in grid["cells"]:
+            ws, wd = c.get("ws") or [], c.get("wd") or []
+            if c.get("lat") is None or c.get("lon") is None or not ws:
+                continue
+            cells.append({"lat": float(c["lat"]), "lon": float(c["lon"]),
+                          "ws": [None if v is None else v * 3600 / 1852 for v in ws],
+                          "wd": wd})
+        if len(cells) < 4 or len(times) < 2:
+            return None
+        return cls(cells, times)
+
+    def weight(self, lat: float, lon: float, when: datetime) -> float:
+        """How far to trust this grid here: 1 well inside it, easing to 0 at its edges and
+        over its last six hours, so the route does not jump where it hands over."""
+        edge = min(lat - self.lat_lo, self.lat_hi - lat, lon - self.lon_lo, self.lon_hi - lon)
+        if edge <= 0:
+            return 0.0
+        w = min(1.0, edge / self.spacing)
+        t = when.timestamp()
+        if t < self._stamps[0] or t > self._stamps[-1]:
+            return 0.0
+        return w * min(1.0, (self._stamps[-1] - t) / (6 * 3600))
+
+    def at(self, lat: float, lon: float, when: datetime) -> tuple[float, float]:
+        t = when.timestamp()
+        k1 = next((i for i, s in enumerate(self._stamps) if s >= t), len(self._stamps) - 1)
+        k0 = max(0, k1 - 1)
+        span = self._stamps[k1] - self._stamps[k0]
+        fk = 0.0 if span <= 0 else min(1.0, max(0.0, (t - self._stamps[k0]) / span))
+        reach = 1.5 * self.spacing
+        sx = sy = ssum = wsum = 0.0
+        for c in self.cells:
+            d = math.hypot(c["lat"] - lat, c["lon"] - lon)
+            if d > reach:
+                continue
+            wc = 1.0 / max(d, 0.01) ** 2
+            for k, wk in ((k0, 1 - fk), (k1, fk)):
+                if wk <= 0 or k >= len(c["ws"]) or k >= len(c["wd"]):
+                    continue
+                s, dr = c["ws"][k], c["wd"][k]
+                if s is None or dr is None:
+                    continue
+                w = wc * wk
+                r = math.radians(dr)
+                sx += w * math.sin(r) * s
+                sy += w * math.cos(r) * s
+                ssum += w * s
+                wsum += w
+        if wsum <= 0:
+            return 0.0, 0.0
+        return ssum / wsum, (math.degrees(math.atan2(sx, sy)) + 360) % 360
+
+
+class BlendedField:
+    """The fine grid where it reaches, the coarse field everywhere else, eased between."""
+
+    def __init__(self, coarse, fine: GridField):
+        self.coarse, self.fine = coarse, fine
+
+    def at(self, lat: float, lon: float, when: datetime) -> tuple[float, float]:
+        w = self.fine.weight(lat, lon, when)
+        if w <= 0:
+            return self.coarse.at(lat, lon, when)
+        fs, fd = self.fine.at(lat, lon, when)
+        if w >= 1 and fs > 0:
+            return fs, fd
+        cs, cd = self.coarse.at(lat, lon, when)
+        if fs <= 0:
+            return cs, cd
+        x = w * fs * math.sin(math.radians(fd)) + (1 - w) * cs * math.sin(math.radians(cd))
+        y = w * fs * math.cos(math.radians(fd)) + (1 - w) * cs * math.cos(math.radians(cd))
+        return w * fs + (1 - w) * cs, (math.degrees(math.atan2(x, y)) + 360) % 360
 
 
 # ----------------------------------------------------------------- the router

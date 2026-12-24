@@ -70,7 +70,8 @@ check("speed over ground includes the current", leg["sog"] > SR.boat_speed(90, 1
 start, goal = (4.0, -26.0), (3.0, -26.0)
 sail_only = SR.isochrone_route(start, goal, depart, Steady(4, 180), engine_below_kn=None,
                                max_hours=24)
-engine = SR.isochrone_route(start, goal, depart, Steady(4, 180), max_hours=24)
+engine = SR.isochrone_route(start, goal, depart, Steady(4, 180), max_hours=24,
+                            engine_below_kn=7.0)
 check("in a calm under sail alone she does not get there", sail_only.get("reached") is not True)
 check("in a calm she motors there", engine.get("reached") is True)
 legs = [p for p in engine["points"] if p.get("course") is not None]
@@ -81,7 +82,12 @@ check("motoring straight at the engine's speed",
       f"({engine['hours']} h for 60 nm)")
 
 # In a proper breeze she sails, even if the engine would be as quick.
-breeze = SR.isochrone_route((4.0, -26.0), (2.0, -26.0), depart, Steady(14, 90))
+breeze = SR.isochrone_route((4.0, -26.0), (2.0, -26.0), depart, Steady(14, 90),
+                            engine_below_kn=7.0)
+# ...and by default she never motors: they sail the whole way, light air or not.
+light = SR.isochrone_route((4.0, -26.0), (3.0, -26.0), depart, Steady(5, 90), max_hours=48)
+check("by default she sails in light air", light.get("reached") is True
+      and not any(p.get("engine") for p in light["points"]))
 check("in a breeze she sails", not any(p.get("engine") for p in breeze["points"]))
 
 

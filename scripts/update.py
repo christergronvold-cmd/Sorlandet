@@ -4712,6 +4712,17 @@ def build_course(lat: float, lon: float, points: list | None = None,
         if current is None:
             print("  ! no ocean current for the course - routing in still water")
 
+        # Near her, steer by the map's own fine wind grid; see GridField. It is only taken
+        # if it is centred somewhere near where she is now - an old grid left from a port
+        # call would be someone else's weather.
+        fine = SR.GridField.from_json(read_json(WIND, None))
+        if fine and fine.lat_lo <= lat <= fine.lat_hi and fine.lon_lo <= lon <= fine.lon_hi:
+            field = SR.BlendedField(field, fine)
+            print(f"  -> course: fine wind grid near her ({len(fine.cells)} points, "
+                  f"{fine.spacing:.2f}° apart), the coarse field beyond")
+        else:
+            fine = None
+
         sea_grid()                                # make sure the bitmap is loaded
 
         # The land mask keeps a 6 km clearance, so her actual position in or near a
@@ -4760,6 +4771,7 @@ def build_course(lat: float, lon: float, points: list | None = None,
             "tacks": route["tacks"],
             "wind_kn": {"min": round(min(winds), 1), "max": round(max(winds), 1)} if winds else None,
             "current": current is not None,       # False: routed in still water
+            "fine_wind": fine is not None,        # the map's wind grid near her, see GridField
             "engine_hours": round(sum(1 for p in pts if p.get("engine")) * COURSE_STEP_H, 1),
             "points": pts,
         }
