@@ -2,18 +2,18 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-26T08:54:35Z",
+ "updated_utc": "2026-12-26T09:02:51Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": 0.5805416666666666,
-  "lon": -28.517176666666668,
-  "sog_kn": 4.9,
-  "cog_deg": 198,
+  "lat": 0.5217,
+  "lon": -28.53,
+  "sog_kn": 5.0,
+  "cog_deg": 192,
   "heading_deg": null,
-  "seen_utc": "2026-12-26T08:16:21Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "seen_utc": "2026-12-26T08:56:00Z",
+  "source": "marinetraffic",
+  "sog_derived": false,
   "nav_status": 8,
   "nav_status_utc": "2026-12-26T07:01:59Z"
  },
@@ -46,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-26T08:51:03Z",
+  "fetched_utc": "2026-12-26T09:01:56Z",
   "sea": {
    "wave_height_m": 1.84,
    "wave_direction_deg": 343,
    "wave_period_s": 12.9,
-   "swell_height_m": 1.42,
+   "swell_height_m": 1.44,
    "swell_period_s": 13.25,
    "wind_wave_height_m": 0.0,
    "sea_temp_c": 27.7,
-   "time_utc": "2026-12-26T08:45"
+   "time_utc": "2026-12-26T09:00"
   },
   "air": {
    "temp_c": 26.3,
-   "feels_c": 30.4,
-   "wind_ms": 3.06,
-   "gust_ms": 4.2,
-   "wind_direction_deg": 95,
-   "pressure_hpa": 1011.2,
-   "cloud_pct": 96,
-   "precip_mm": 0.0,
-   "weather_code": 3,
-   "time_utc": "2026-12-26T08:45",
+   "feels_c": 30.5,
+   "wind_ms": 3.02,
+   "gust_ms": 4.5,
+   "wind_direction_deg": 97,
+   "pressure_hpa": 1011.3,
+   "cloud_pct": 95,
+   "precip_mm": 0.03,
+   "weather_code": 51,
+   "time_utc": "2026-12-26T09:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-26T08:51:03Z"
+   "fetched_utc": "2026-12-26T09:01:56Z"
   }
  },
  "approach": {
@@ -89,8 +89,8 @@
   "daylight_hours": 12.1
  },
  "stats": {
-  "points": 1183,
-  "distance_nm": 6310.0,
+  "points": 1184,
+  "distance_nm": 6313.6,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
