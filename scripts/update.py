@@ -3525,7 +3525,8 @@ def under_engine(points: list | None, window_h: float = ENGINE_WINDOW_H) -> bool
 
 
 def pace_along(legs_nm: float, vmg_kn: float | None, plan_h: float | None,
-               cruise_kn: float, hold_h: float = 24.0, tau_h: float = PACE_TAU_H):
+               cruise_kn: float, hold_h: float = 24.0, tau_h: float = PACE_TAU_H,
+               source: str = "made good"):
     """Distance along the route at hour h, and a word for what it is based on.
 
     Two questions were being answered with one number, and each answer ruined the other.
@@ -3553,7 +3554,7 @@ def pace_along(legs_nm: float, vmg_kn: float | None, plan_h: float | None,
         return (lambda h: rate * h), "cruise", rate
 
     v0 = min(vmg_kn, cruise_kn)
-    steady = (lambda h: v0 * h), "made good", v0
+    steady = (lambda h: v0 * h), source, v0
     if not plan_h or plan_h <= 1:
         return steady
 
@@ -3575,7 +3576,55 @@ def pace_along(legs_nm: float, vmg_kn: float | None, plan_h: float | None,
         g = h - hold
         return held + resid * g + (v0 - resid) * tau_h * (1 - math.exp(-g / tau_h))
 
-    return distance_at, "made good easing to the plan", v0
+    return distance_at, f"{source} easing to the plan", v0
+
+
+# How fresh a reported speed must be to pace the route on, and how long it is then held.
+REPORTED_FRESH_H = float(os.environ.get("REPORTED_FRESH_H", "3"))
+REPORTED_HOLD_H = float(os.environ.get("REPORTED_HOLD_H", "6"))
+
+
+def reported_rate(points: list | None, route: list) -> dict | None:
+    """Her newest REPORTED speed, as progress along the route, or None.
+
+    Christer, 26 December 2026: the line has to move with the speed she reports, from his
+    MarineTraffic screenshots or from AIS. The 24-hour made-good rate did not: after a night
+    becalmed in the doldrums it was 1.2 knots, so the slider had her eleven miles on in a
+    day while she was already making five.
+
+    Only a speed she sent herself counts - a fix carrying sog, not one where the job worked
+    it out from two positions ("d"), and not one older than REPORTED_FRESH_H. Over the
+    ground is not along the route: on a cross tack she can make seven knots and close on
+    nothing, so it is the part of her speed that lies along the route's opening leg.
+    """
+    if not points or not route or len(route) < 2:
+        return None
+    cut = now_utc() - timedelta(hours=REPORTED_FRESH_H)
+    for p in reversed(points):
+        try:
+            when = parse_iso(p["t"])
+        except Exception:
+            continue
+        if when < cut:
+            return None
+        if p.get("sog") is None or p.get("d"):
+            continue
+        sog = float(p["sog"])
+        along = sog
+        if p.get("cog") is not None and sog > 0:
+            # The route's opening direction: towards the first point ten miles along it,
+            # so a stub of a first leg cannot swing it.
+            aim, run = route[-1], 0.0
+            for i in range(1, len(route)):
+                run += nm_between(route[i - 1], route[i])
+                if run >= 10:
+                    aim = route[i]
+                    break
+            off = math.radians(abs(((float(p["cog"]) - bearing(route[0], aim)) + 180) % 360 - 180))
+            along = max(0.0, sog * math.cos(off))
+        return {"kn": along, "sog": sog, "cog": p.get("cog"), "t": p["t"],
+                "by": p.get("by") or "ais"}
+    return None
 
 
 def positions_ahead(route: list, distance_at, hours: list, wait_h: float = 0.0) -> list:
@@ -4491,8 +4540,17 @@ def _build_ahead(lat: float, lon: float, speed_kn: float | None,
         winding = max(1.0, min(3.0, legs / direct_nm)) if direct_nm > 1 else 1.0
         vmg_route = None if vmg is None else vmg * winding
 
-        distance_at, basis, near_kn = pace_along(legs, vmg_route, plan_h, cruise * winding,
-                                                hold_h=float(vmg_window or 24))
+        # The speed she reports comes first, when there is a fresh one: see reported_rate.
+        # It is already along the route, so it is not scaled by the winding.
+        reported = reported_rate(track_points, route)
+        if reported and reported["kn"] > 0.1:
+            distance_at, basis, near_kn = pace_along(legs, reported["kn"], plan_h,
+                                                    cruise * winding, hold_h=REPORTED_HOLD_H,
+                                                    source="reported")
+        else:
+            reported = None
+            distance_at, basis, near_kn = pace_along(legs, vmg_route, plan_h, cruise * winding,
+                                                    hold_h=float(vmg_window or 24))
         wait_h = max(0.0, (sails_at - now_utc()).total_seconds() / 3600)
 
         # When she gets there, solved from the pace itself. This has to be searched well
@@ -4533,6 +4591,9 @@ def _build_ahead(lat: float, lon: float, speed_kn: float | None,
             "vmg_window_h": vmg_window,           # measured over her last N hours
             "vmg_hold_h": None if vmg is None else float(vmg_window or 24),
             "pace_basis": basis,
+            "reported": None if not reported else {
+                "kn": round(reported["kn"], 1), "sog": reported["sog"], "cog": reported["cog"],
+                "t": reported["t"], "by": reported["by"], "hold_h": REPORTED_HOLD_H},
             "due_utc": due_utc,
             "eta_utc": iso(now_utc() + timedelta(hours=wait_h + eta_h)),
             "route": [[round(a, 4), round(b, 4)] for a, b in route],

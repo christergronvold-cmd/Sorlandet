@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "7c210ede5c";
+const BUILD = "171b2c95ad";
 
 async function checkForNewBuild() {
   try {
@@ -4161,6 +4161,19 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     const dueDay = a.due_utc
       ? new Date(a.due_utc).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
       : null;
+    // The speed she last reported - from AIS or a MarineTraffic screenshot - is what the
+    // first hours are drawn at when there is a fresh one (reported_rate in update.py).
+    if (a.pace_basis && a.pace_basis.startsWith("reported") && a.reported) {
+      const r = a.reported;
+      const when = new Date(r.t).toLocaleTimeString("en-GB",
+        { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+      const src = r.by === "marinetraffic" ? "MarineTraffic" : "AIS";
+      return ` · paced on the speed she last reported, ${N(r.sog)} kn at ${when} UTC (${src})` +
+        (Math.abs(r.kn - r.sog) >= 0.3 ? `, ${N(r.kn)} kn of it along the route` : "") +
+        (a.pace_basis === "reported easing to the plan"
+          ? ` · held for ${r.hold_h} hours, then eased towards the plan${
+              dueDay ? `, which has her due ${dueDay}` : ""}` : "");
+    }
     if (a.pace_basis === "made good easing to the plan" && a.vmg_kn) {
       return ` · closing on ${a.to} at ${N(a.vmg_kn)} kn, measured over her last ` +
         `${a.vmg_window_h} hours · that rate is held for the next ${
