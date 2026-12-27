@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "fd78953ffe";
+const BUILD = "00bffc4ef3";
 
 async function checkForNewBuild() {
   try {
@@ -2748,7 +2748,9 @@ function wakeAt(whenMs) {
 // there at 6, 12, 24, 36, 48 and 72 hours out; anything between two of those is
 // interpolated, so the slider can stop anywhere.
 function aheadAt(hoursOut) {
-  const pts = (window.__ahead?.points || []).filter(x => x && x.lat != null)
+  // Not past the port: the slider holds her alongside rather than walk her out onto the
+  // next leg, for the same reason the map draws no marks beyond it (see render).
+  const pts = (window.__ahead?.points || []).filter(x => x && x.lat != null && x.where !== "onward")
     .slice().sort((a, b) => a.hours - b.hours);
   if (!pts.length) return null;
   if (hoursOut <= pts[0].hours) return pts[0];
@@ -3917,7 +3919,12 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
       }).bindTooltip("She would come about here", { direction: "top" }).addTo(map));
     });
 
-    (ahead.points || []).forEach(pt => {
+    // Only the points on the way there. The ladder runs on through her days in port and out
+    // onto the next leg, which is right for the forecast cards - but on the map, on 27
+    // December 2026, the 168-hour mark stood beyond Fernando de Noronha on the way to
+    // Paramaribo, and the expected course read as sailing past the port. It stops there.
+    // In port the port's own marker says where she is; no second dot is drawn on top of it.
+    (ahead.points || []).filter(pt => !pt.where || pt.where === "sea").forEach(pt => {
       layers.push(L.circleMarker([pt.lat, pt.lon], {
         radius: 4, color: "#0b6ea8", weight: 2, fillColor: "var(--panel)", fillOpacity: 1
       }).bindTooltip(
