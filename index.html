@@ -497,6 +497,12 @@
 .zone-label span { display: inline-block; transform: translateX(-50%);
   color: #5b4a8a; font: 600 11px/1 system-ui, sans-serif; white-space: nowrap;
   text-shadow: 0 0 2px #fff, 0 0 2px #fff; }
+/* The clock ashore at the port she is in or making for. Leaflet moves the marker with a
+   transform, so the nudge goes on the span. */
+.port-clock { pointer-events: none; }
+.port-clock span { display: inline-block; transform: translate(10px, -50%); white-space: nowrap;
+  font: 600 11px/1.2 system-ui, sans-serif; color: #0b3d5c; background: rgba(255,255,255,.85);
+  border-radius: 4px; padding: 2px 5px; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
 </style>
 </head>
 <body>
@@ -1431,7 +1437,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "171b2c95ad";
+const BUILD = "bb1f472e76";
 
 async function checkForNewBuild() {
   try {
@@ -3757,6 +3763,19 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   // A plan line is an overview of nine months and nineteen ports. It cannot be pilotage
   // for the last mile, and pretending otherwise is what puts it ashore. The port markers
   // already say exactly where each call is, to the metre.
+  // "09:41 (UTC−2)" in a port's own zone. The offset is read out of the zone itself, so it
+  // follows summer time there.
+  const portClock = tz => {
+    const now = new Date();
+    const hm = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit",
+                                                  minute: "2-digit", hour12: false }).format(now);
+    const there = new Date(now.toLocaleString("en-US", { timeZone: tz }));
+    const utc = new Date(now.toLocaleString("en-US", { timeZone: "UTC" }));
+    const off = Math.round((there - utc) / 36e5 * 2) / 2;
+    const offTxt = (off < 0 ? "−" : "+") + (Number.isInteger(off) ? Math.abs(off)
+      : `${Math.trunc(Math.abs(off))}:30`);
+    return `${hm} (UTC${offTxt})`;
+  };
   const routeLine = [];
   const nearSame = (a, b) => a && b && Math.abs(a[0] - b[0]) < 1e-6
                                     && Math.abs(a[1] - b[1]) < 1e-6;
@@ -3785,11 +3804,36 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
         fillColor: passed ? "#7c8ea0" : "#fff",
         fillOpacity: 1
       }).bindTooltip(
-        `<b>${q.name}</b><br>${q.country}<br>${dayName(q.arrive)}–${dayName(q.depart)}` +
-        (q.events ? "<br>" + q.events.join("<br>") : ""),
+        // A function, so the clock in it is read when the tooltip opens, not when it was made.
+        () => `<b>${q.name}</b><br>${q.country}<br>${dayName(q.arrive)}–${dayName(q.depart)}` +
+          (q.tz ? `<br>Local time ${portClock(q.tz)}` : "") +
+          (q.events ? "<br>" + q.events.join("<br>") : ""),
         { direction: "top" }
       ).addTo(map));
     });
+
+    // The clock ashore, on the map, at the port she is in or making for. Asked for on 27
+    // December 2026: what a parent needs when the children ring from port is the time in
+    // THAT country, not the nautical zone the bridge keeps at sea - and the land zones
+    // follow borders and summer time, which no line drawn by longitude can. So the clock is
+    // read from the port's own zone (its tz in ports.json) and carries summer time with it.
+    // One port only, so the map does not fill with clocks; every port's tooltip has its own.
+    const clockPort = leg.inPort || leg.to;
+    clearInterval(window.__portClock);
+    if (clockPort && clockPort.tz) {
+      const clockMark = L.marker([clockPort.lat, clockPort.lon], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "port-clock", iconSize: null,
+                          html: `<span>${clockPort.name} · <b>--:--</b></span>` })
+      }).addTo(map);
+      layers.push(clockMark);
+      const show = () => {
+        const el = clockMark.getElement();
+        if (el) el.innerHTML = `<span>${clockPort.name} · <b>${portClock(clockPort.tz)}</b></span>`;
+      };
+      show();
+      window.__portClock = setInterval(show, 30000);
+    }
   }
 
   // The course she is expected to sail from here to the next port. This is the isochrone
