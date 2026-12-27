@@ -2,21 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-27T06:18:02Z",
+ "updated_utc": "2026-12-27T06:50:59Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "SAT",
-  "lat": -1.20714,
-  "lon": -29.66904,
-  "sog_kn": 8.0,
-  "cog_deg": 209.6,
-  "heading_deg": 206,
+  "lat": -1.3065666666666667,
+  "lon": -29.745515,
+  "sog_kn": 8.6,
+  "cog_deg": 217,
+  "heading_deg": null,
+  "seen_utc": "2026-12-27T06:21:30Z",
+  "source": "foundation",
+  "sog_derived": true,
   "nav_status": 8,
-  "destination": "BR FEN",
-  "draught_m": 4.1,
-  "seen_utc": "2026-12-27T05:29:01Z",
-  "source": "vesselfinder",
   "nav_status_utc": "2026-12-27T05:29:01Z"
  },
  "voyage": {
@@ -48,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-27T06:12:56Z",
+  "fetched_utc": "2026-12-27T06:47:25Z",
   "sea": {
-   "wave_height_m": 1.8,
-   "wave_direction_deg": 354,
-   "wave_period_s": 11.0,
-   "swell_height_m": 1.44,
+   "wave_height_m": 1.82,
+   "wave_direction_deg": 355,
+   "wave_period_s": 10.85,
+   "swell_height_m": 1.42,
    "swell_period_s": 11.4,
    "wind_wave_height_m": 0.38,
    "sea_temp_c": 28.1,
-   "time_utc": "2026-12-27T06:00"
+   "time_utc": "2026-12-27T06:45"
   },
   "air": {
-   "temp_c": 27.1,
-   "feels_c": 29.5,
-   "wind_ms": 6.04,
-   "gust_ms": 7.7,
-   "wind_direction_deg": 97,
-   "pressure_hpa": 1010.6,
-   "cloud_pct": 98,
-   "precip_mm": 0.05,
-   "weather_code": 51,
-   "time_utc": "2026-12-27T06:00",
+   "temp_c": 27.0,
+   "feels_c": 29.0,
+   "wind_ms": 6.64,
+   "gust_ms": 8.2,
+   "wind_direction_deg": 102,
+   "pressure_hpa": 1010.9,
+   "cloud_pct": 99,
+   "precip_mm": 0.13,
+   "weather_code": 53,
+   "time_utc": "2026-12-27T06:45",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-27T06:12:56Z"
+   "fetched_utc": "2026-12-27T06:47:25Z"
   }
  },
  "approach": {
@@ -91,8 +89,8 @@
   "daylight_hours": 12.2
  },
  "stats": {
-  "points": 1127,
-  "distance_nm": 6437.4,
+  "points": 1129,
+  "distance_nm": 6444.9,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
