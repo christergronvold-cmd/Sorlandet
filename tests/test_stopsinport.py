@@ -24,11 +24,11 @@ def check(label, ok, detail=""):
         fails.append(f"{label} {detail}".strip())
 
 
-# 27 December 2026: 171 nm in the voyage plan, 191 nm in "On the way to", unexplained.
-check("the voyage plan names the expected course's distance when it differs",
-      "nm along the expected course`" in SRC)
-check("the way-to card says its distance is along the expected course",
-      "nm to run along the expected course" in SRC)
+# 27 December 2026: 171 nm in the voyage plan, 191 nm in "On the way to". One distance only,
+# along the expected course: every place that says how far is left asks runAlongCourse.
+check("one distance: the plan card, the tile and the way-to card share runAlongCourse",
+      SRC.count("runAlongCourse()") >= 6 and "nm straight line" not in SRC
+      and "Math.round(ahead.distance_nm)" not in SRC)
 check("the map draws only the points on the way there",
       '.filter(pt => !pt.where || pt.where === "sea")' in SRC)
 

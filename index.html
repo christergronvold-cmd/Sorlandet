@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "b2dd354436";
+const BUILD = "7169dc1c66";
 
 async function checkForNewBuild() {
   try {
@@ -3640,6 +3640,15 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   // fallback. Everything on the page that says "which port next", "which ports are behind
   // her" or "is she alongside" comes from this one answer, so no two cards can disagree.
   const leg = voyageState(track.points || [], ports, todayISO);
+  // What is left to run, along the expected course - the dashed line on the map - from where
+  // she is now. Christer, 27 December 2026: "Jeg kan ikke operere med to forskjellige
+  // avstander. Bruk kun etter forventet rute." So the plan card, the tile at the top, the
+  // card on the way there and the line's own tooltip all give this one figure; the planned
+  // track is the fallback only when there is no course drawn.
+  function runAlongCourse() {
+    if (ahead?.route?.length > 1 && p.lat !== undefined) return legToRun(ahead.route, [p.lat, p.lon]);
+    return Number.isFinite(ahead?.distance_nm) ? ahead.distance_nm : null;
+  }
 
   // Work the totals out from the track itself. latest.json only knows what the job saw
   // on its last run, so a backfill would leave it saying "0 nm over 1 position".
@@ -3896,7 +3905,7 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
       dashArray: "7,5"
     }).bindTooltip(
       `<b>${sailed ? "Expected sailing course" : "Expected route"} to ${ahead.to}</b><br>` +
-      `${Math.round(ahead.distance_nm)} nm through the water` +
+      `${N(runAlongCourse(), 0)} nm to run along it` +
       (sailed && ahead.direct_nm
         ? ` · ${Math.round(ahead.direct_nm)} nm direct, so ${
             Math.round((ahead.winding - 1) * 100)}% further for the tacks` : "") +
@@ -3967,7 +3976,7 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   applyMapFold(leg.inPort && !waiting ? leg.inPort : null);
 
   // ---- voyage plan card
-  let planCard = "", kpiRun = null, kpiTo = null;
+  let planCard = "", kpiRun = null, kpiTo = null, kpiBasis = "along the planned track";
   if (ports.length) {
     const inPort = leg.inPort;
     // The port the leg started from, by index rather than by date - the same way the
@@ -4019,38 +4028,20 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
         // 440 nm to Lerwick when the whole leg is 338 and she was 126 along it - 239 nm of
         // pure doubling back. It is the identical mistake the progress bar had, fixed there
         // and left here, and the two numbers sat on the same screen disagreeing.
-        const toRun = legToRun([[legStart.lat, legStart.lon], ...(nextPort.waypoints || []),
-                                [nextPort.lat, nextPort.lon]], [p.lat, p.lon]);
+        const planRun = legToRun([[legStart.lat, legStart.lon], ...(nextPort.waypoints || []),
+                                  [nextPort.lat, nextPort.lon]], [p.lat, p.lon]);
+        // One distance only, along the expected course when there is one (runAlongCourse).
+        const onCourse = !onward && drawAhead && ahead.to === nextPort.name
+                         && runAlongCourse() != null;
+        const toRun = onCourse ? runAlongCourse() : planRun;
         // The strip at the top shows this same figure. One computation, so the headline and
         // the row underneath can never drift apart - which is the fault that has bitten this
         // page twice already.
         kpiRun = toRun;
         kpiTo = nextPort.name;
-        // Two honest answers to "how far is she", and they are not the same number. This one
-        // is what is left of the PLANNED TRACK - which swings south round Bressay before it
-        // turns back up to the quay, and which she is currently miles to one side of. The
-        // camera card, a few inches further down the same screen, gives the straight line,
-        // because a webcam does not care what the plan says. On the approach they differed
-        // by seven miles and read as a contradiction. So when they disagree by enough to
-        // notice, both are shown here, once, each saying what it is.
-        const crow = nm([p.lat, p.lon], [nextPort.lat, nextPort.lon]);
-        // ...and a third, the expected sailing course in "On the way to", which on 27 December
-        // 2026 said 191 nm under this card's 171 with nothing to say why: the course goes
-        // with the wind and the current and round to the anchorage, and is longer. When it
-        // differs by enough to notice, it is named here too, so the two cards agree.
-        const courseNm = (!onward && ahead && ahead.to === nextPort.name
-                          && Number.isFinite(ahead.distance_nm)) ? ahead.distance_nm : null;
-        const extra = [];
-        if (Math.abs(toRun - crow) >= 3) extra.push(`${N(crow, 0)} nm straight line`);
-        if (courseNm != null && Math.abs(courseNm - toRun) >= 3)
-          extra.push(`${N(courseNm, 0)} nm along the expected course`);
-        rows += row(onward ? "That passage" : "Distance", `${N(toRun, 0)} nm to run${
-          extra.length
-            ? ` <span style="color:var(--muted)" title="The first figure follows the planned\
- track, round the waypoints. The straight line is the direct distance from where she is now.\
- The expected course is the one drawn on the map: with the wind and the current, and round to\
- the anchorage.">· ${extra.join(" · ")}</span>`
-            : ""}`);
+        kpiBasis = onCourse ? "along the expected course" : "along the planned track";
+        rows += row(onward ? "That passage" : "Distance", `${N(toRun, 0)} nm to run <span
+          style="color:var(--muted)">· ${kpiBasis}</span>`);
       }
       if (nextPort.events) rows += row("Programme", nextPort.events.join("<br>"));
     } else {
@@ -4356,15 +4347,15 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   const aheadCard = aheadStrip ? wideCard(
     `On the way to ${ahead.to}`,
     `<div style="font-size:13px;color:var(--muted);margin:-4px 0 9px">
-       ${Number.isFinite(ahead.distance_nm)
-           ? `${Math.round(ahead.distance_nm)} nm to run along the expected course${
+       ${runAlongCourse() != null
+           ? `${N(runAlongCourse(), 0)} nm to run along the expected course${
                paceNote(ahead)} · ` : ""}forecast
        for where she will be, not where she is — including the days she is alongside${
          (ahead.points || []).some(x => x.hours > 120)
            ? " · beyond five days it is an outlook, not a forecast" : ""}
      </div>${windNote(ahead)}<div class="fc">${aheadStrip}</div>`,
     { key: "ahead", open: true,
-      note: Number.isFinite(ahead.distance_nm) ? `${Math.round(ahead.distance_nm)} nm to run`
+      note: runAlongCourse() != null ? `${N(runAlongCourse(), 0)} nm to run`
           : "" }) : "";
 
   // ---- the clock: local time ashore, or ship's time at sea
@@ -4979,7 +4970,8 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
                ? ` <span style="color:var(--muted)">(From ${declaredAnchor.lying_off.source}
                    — her satellite positions out here are hours apart and cannot show
                    it.)</span>` : ""}`
-          : `She is ${Math.round(off)} nm from ${camPort.name} in a straight line, closing at
+          : `She has ${Math.round(drawAhead && ahead.to === camPort.name && runAlongCourse() != null
+               ? runAlongCourse() : off)} nm to run to ${camPort.name}, closing at
              ${N(closing)} knots${!timedFix() || minsOut > APPROACH_MIN
                ? ` — <b>near enough to be in shot</b>${timedFix() && isFinite(minsOut) && minsOut > 120
                    ? `, though ${Math.round(minsOut / 60)} hours off at that rate` : ""}. A
@@ -5539,7 +5531,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
       // under sun and under sleet. Same WMO code the card below and the map's sky layer use.
       tile(N(air.temp_c), "°C", "Air", sky ? sky.text : "", sky ? sky.ic : ""),
       kpiRun != null
-        ? tile(N(kpiRun, 0), "nm", "To go", `${N(kpiRun, 0)} nm still to run to ${kpiTo}, along the planned track`)
+        ? tile(N(kpiRun, 0), "nm", "To go", `${N(kpiRun, 0)} nm still to run to ${kpiTo}, ${kpiBasis}`)
         : tile("—", "", "To go")
     ].join("");
     kpi.hidden = false;

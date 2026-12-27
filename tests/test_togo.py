@@ -24,8 +24,8 @@ for name in ("nm", "alongLeg", "legToRun"):
     fns.append(m.group(0))
 
 fails = []
-if "const toRun = legToRun(" not in SRC:
-    fails.append("the To go tile does not use legToRun")
+if "const planRun = legToRun(" not in SRC or "return legToRun(ahead.route" not in SRC:
+    fails.append("the To go tile does not use legToRun, for the plan and the expected course alike")
 
 # The leg as planned on 9 December: Las Palmas, the waypoints, Mindelo.
 LEG = [[28.1, -15.3], [28.1, -15.3], [27.8, -15.3], [17.0, -24.9], [16.9, -24.8],
