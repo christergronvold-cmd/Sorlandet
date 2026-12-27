@@ -2,24 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-27T05:43:28Z",
+ "updated_utc": "2026-12-27T06:18:02Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": -0.907115,
-  "lon": -29.431461666666667,
-  "sog_kn": 6.6,
-  "cog_deg": 218,
-  "heading_deg": null,
-  "seen_utc": "2026-12-27T01:52:41Z",
-  "source": "foundation",
-  "sog_derived": true
+  "ais_src": "SAT",
+  "lat": -1.20714,
+  "lon": -29.66904,
+  "sog_kn": 8.0,
+  "cog_deg": 209.6,
+  "heading_deg": 206,
+  "nav_status": 8,
+  "destination": "BR FEN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-27T05:29:01Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-27T05:29:01Z"
  },
  "voyage": {
   "destination": "BR FEN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-25T02:59:51Z",
+  "heard_utc": "2026-12-27T05:29:01Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -44,30 +48,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-27T05:39:56Z",
+  "fetched_utc": "2026-12-27T06:12:56Z",
   "sea": {
    "wave_height_m": 1.8,
-   "wave_direction_deg": 349,
-   "wave_period_s": 11.3,
-   "swell_height_m": 1.54,
-   "swell_period_s": 10.9,
-   "wind_wave_height_m": 0.36,
-   "sea_temp_c": 28.0,
-   "time_utc": "2026-12-27T05:30"
+   "wave_direction_deg": 354,
+   "wave_period_s": 11.0,
+   "swell_height_m": 1.44,
+   "swell_period_s": 11.4,
+   "wind_wave_height_m": 0.38,
+   "sea_temp_c": 28.1,
+   "time_utc": "2026-12-27T06:00"
   },
   "air": {
-   "temp_c": 27.2,
-   "feels_c": 29.9,
-   "wind_ms": 5.84,
+   "temp_c": 27.1,
+   "feels_c": 29.5,
+   "wind_ms": 6.04,
    "gust_ms": 7.7,
-   "wind_direction_deg": 100,
-   "pressure_hpa": 1010.7,
-   "cloud_pct": 97,
-   "precip_mm": 0.03,
+   "wind_direction_deg": 97,
+   "pressure_hpa": 1010.6,
+   "cloud_pct": 98,
+   "precip_mm": 0.05,
    "weather_code": 51,
-   "time_utc": "2026-12-27T05:30",
+   "time_utc": "2026-12-27T06:00",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-27T05:39:56Z"
+   "fetched_utc": "2026-12-27T06:12:56Z"
   }
  },
  "approach": {
@@ -83,12 +87,12 @@
   "civil_place": "Fernando de Noronha",
   "civil_country": "Brazil",
   "sunrise_utc": "2026-12-27T07:53",
-  "sunset_utc": "2026-12-27T20:04",
+  "sunset_utc": "2026-12-27T20:05",
   "daylight_hours": 12.2
  },
  "stats": {
-  "points": 1126,
-  "distance_nm": 6414.4,
+  "points": 1127,
+  "distance_nm": 6437.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
