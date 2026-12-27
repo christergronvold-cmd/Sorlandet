@@ -1,65 +1,72 @@
 {
- "generated_utc": "2026-12-27T10:09:18Z",
+ "generated_utc": "2026-12-27T10:16:38Z",
  "to": "Fernando de Noronha",
  "country": "Brazil",
- "distance_nm": 219.3,
- "direct_nm": 213.4,
+ "distance_nm": 201.2,
+ "direct_nm": 189.9,
  "route_basis": "course",
  "under_engine": false,
- "winding": 1.03,
+ "winding": 1.06,
  "tacks": [],
- "speed_kn": 6.2,
- "vmg_kn": 6.07,
+ "speed_kn": 6.9,
+ "vmg_kn": 6.31,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
- "pace_basis": "made good easing to the plan",
- "reported": null,
+ "pace_basis": "reported easing to the plan",
+ "reported": {
+  "kn": 6.9,
+  "sog": 7.0,
+  "cog": 215,
+  "t": "2026-12-27T10:08:00Z",
+  "by": "marinetraffic",
+  "hold_h": 6.0
+ },
  "due_utc": "2026-12-29T12:00:00Z",
- "eta_utc": "2026-12-29T04:09:18Z",
+ "eta_utc": "2026-12-29T12:16:38Z",
  "route": [
   [
-   -1.3996,
-   -29.8181
+   -1.715,
+   -30.06
   ],
   [
-   -1.6353,
-   -30.0435
+   -1.9534,
+   -30.2934
   ],
   [
-   -1.8257,
-   -30.2981
+   -2.1238,
+   -30.5259
   ],
   [
-   -1.9996,
-   -30.5426
+   -2.2986,
+   -30.7658
   ],
   [
-   -2.1818,
-   -30.8026
+   -2.481,
+   -31.0163
   ],
   [
-   -2.3828,
-   -31.0822
+   -2.6937,
+   -31.2989
   ],
   [
-   -2.5989,
-   -31.3694
+   -2.8969,
+   -31.5658
   ],
   [
-   -2.8331,
-   -31.5882
+   -3.101,
+   -31.8343
   ],
   [
-   -3.0521,
-   -31.875
+   -3.3185,
+   -32.126
   ],
   [
-   -3.3396,
-   -32.1483
+   -3.5611,
+   -32.455
   ],
   [
-   -3.6241,
-   -32.4278
+   -3.783,
+   -32.4951
   ],
   [
    -3.835,
@@ -70,93 +77,92 @@
   {
    "hours": 0,
    "time_utc": "2026-12-27T10:00:00Z",
-   "lat": -1.3996,
-   "lon": -29.8181,
-   "wind_ms": 5.66,
-   "wind_dir": 94,
-   "gust_ms": 7.6,
-   "temp_c": 26.7,
-   "weather_code": 2,
+   "lat": -1.715,
+   "lon": -30.06,
+   "wind_ms": 5.75,
+   "wind_dir": 88,
+   "gust_ms": 8.2,
+   "temp_c": 26.1,
+   "weather_code": 80,
    "wave_m": 1.78,
-   "wave_dir": 3,
-   "wave_period_s": 10.4,
+   "wave_dir": 9,
+   "wave_period_s": 10.2,
    "where": "sea"
   },
   {
    "hours": 6,
    "time_utc": "2026-12-27T16:00:00Z",
-   "lat": -1.8131,
-   "lon": -30.2813,
-   "wind_ms": 5.04,
-   "wind_dir": 113,
-   "gust_ms": 6.7,
-   "temp_c": 27.5,
-   "weather_code": 51,
-   "wave_m": 1.76,
-   "wave_dir": 33,
-   "wave_period_s": 9.4,
+   "lat": -2.1642,
+   "lon": -30.5813,
+   "wind_ms": 4.96,
+   "wind_dir": 112,
+   "gust_ms": 6.6,
+   "temp_c": 27.7,
+   "weather_code": 2,
+   "wave_m": 1.78,
+   "wave_dir": 39,
+   "wave_period_s": 9.35,
    "where": "sea"
   },
   {
    "hours": 12,
    "time_utc": "2026-12-27T22:00:00Z",
-   "lat": -2.173,
-   "lon": -30.7901,
-   "wind_ms": 6.02,
-   "wind_dir": 105,
+   "lat": -2.5258,
+   "lon": -31.0758,
+   "wind_ms": 5.98,
+   "wind_dir": 109,
    "gust_ms": 7.6,
    "temp_c": 27.8,
-   "weather_code": 51,
-   "wave_m": 1.72,
-   "wave_dir": 60,
-   "wave_period_s": 8.9,
+   "weather_code": 1,
+   "wave_m": 1.74,
+   "wave_dir": 62,
+   "wave_period_s": 8.85,
    "where": "sea"
   },
   {
    "hours": 24,
    "time_utc": "2026-12-28T10:00:00Z",
-   "lat": -2.9587,
-   "lon": -31.7527,
-   "wind_ms": 7.75,
-   "wind_dir": 107,
-   "gust_ms": 10.2,
+   "lat": -3.0602,
+   "lon": -31.7806,
+   "wind_ms": 7.78,
+   "wind_dir": 109,
+   "gust_ms": 10.3,
    "temp_c": 26.9,
    "weather_code": 1,
    "wave_m": 1.66,
-   "wave_dir": 80,
+   "wave_dir": 79,
    "wave_period_s": 8.0,
    "where": "sea"
   },
   {
    "hours": 36,
    "time_utc": "2026-12-28T22:00:00Z",
-   "lat": -3.598,
-   "lon": -32.4022,
-   "wind_ms": 7.2,
-   "wind_dir": 116,
-   "gust_ms": 9.3,
-   "temp_c": 27.8,
-   "weather_code": 3,
-   "wave_m": 1.56,
-   "wave_dir": 78,
+   "lat": -3.4302,
+   "lon": -32.2774,
+   "wind_ms": 7.04,
+   "wind_dir": 117,
+   "gust_ms": 9.1,
+   "temp_c": 27.9,
+   "weather_code": 51,
+   "wave_m": 1.6,
+   "wave_dir": 84,
    "wave_period_s": 7.9,
    "where": "sea"
   },
   {
    "hours": 48,
    "time_utc": "2026-12-29T10:00:00Z",
-   "lat": -3.835,
-   "lon": -32.41,
-   "wind_ms": 9.0,
-   "wind_dir": 114,
-   "gust_ms": 11.7,
+   "lat": -3.8023,
+   "lon": -32.4635,
+   "wind_ms": 9.07,
+   "wind_dir": 113,
+   "gust_ms": 11.8,
    "temp_c": 27.3,
    "weather_code": 1,
-   "wave_m": 1.62,
-   "wave_dir": 100,
-   "wave_period_s": 7.55,
-   "where": "port",
-   "port": "Fernando de Noronha"
+   "wave_m": 1.64,
+   "wave_dir": 75,
+   "wave_period_s": 8.2,
+   "where": "sea"
   },
   {
    "hours": 72,
@@ -225,8 +231,8 @@
   {
    "hours": 168,
    "time_utc": "2027-01-03T10:00:00Z",
-   "lat": -3.0411,
-   "lon": -34.2803,
+   "lat": -3.0367,
+   "lon": -34.2906,
    "wind_ms": 4.97,
    "wind_dir": 95,
    "gust_ms": 7.6,
@@ -240,6 +246,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-27T10:09:18Z",
+ "wind_fetched_utc": "2026-12-27T10:16:38Z",
  "wind_held": false
 }
