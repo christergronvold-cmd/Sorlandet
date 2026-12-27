@@ -1,4 +1,4 @@
-"""The time zones ashore: borders where clocks differ, and each zone's own time.
+"""The time zones ashore: borders where clocks differ, and the time there on a tap.
 
 Asked for on 27 December 2026: a parent needs the time in the country the children ring from.
 The file carries only zone names; the page reads offset and summer time from the browser.
@@ -26,12 +26,11 @@ def check(label, ok, detail=""):
 
 data = json.loads((ROOT / "data" / "landzones.json").read_text())
 check("there are borders", len(data["borders"]) > 10)
-check("there are zones", len(data["zones"]) > 5)
+check("there are zones", len(data["areas"]) > 5)
 check("no offsets are stored, only zone names",
-      all(set(z) <= {"tz", "at", "area", "port"} for z in data["zones"]))
-ports = {q["name"] for q in json.loads((ROOT / "data" / "ports.json").read_text())["ports"]}
-named = {z.get("port") for z in data["zones"] if z.get("port")}
-check("most ports lie in a labelled zone", len(named) >= len(ports) // 2, f"({sorted(named)})")
+      all(set(a) == {"tz", "rings"} for a in data["areas"]))
+check("each port's tooltip carries its local time",
+      "Local time ${portClock(q.tz)}" in (ROOT / "index.html").read_text())
 check("the file is small enough for a phone",
       (ROOT / "data" / "landzones.json").stat().st_size < 120_000)
 
@@ -58,22 +57,32 @@ with sync_playwright() as pw:
     pg.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="load")
     pg.wait_for_timeout(2500)
     check("the borders are on the map", pg.evaluate("() => !!landZones.borders && map.hasLayer(landZones.borders)"))
-    # Western Europe at zoom 5: Britain and the continent each show their own clock.
+    # No clocks standing on the map: on 27 December they ended up out on the water.
     pg.evaluate("() => { map.setView([52, 0], 5, { animate: false }); }")
-    pg.wait_for_timeout(500)
-    texts = pg.evaluate("() => [...document.querySelectorAll('.land-zone')].map(e => e.innerText)")
-    check("clocks ashore are shown", len(texts) >= 2, f"({texts})")
-    check("each reads UTC offset and time", all(re.match(r"UTC[+−]\d+(:30)? · \d\d:\d\d$", t) for t in texts),
-          f"({texts})")
-    # The offset is the zone's own today: London and Paris an hour apart, whatever the season.
-    lon = pg.evaluate("() => landZoneText('Europe/London')")
-    par = pg.evaluate("() => landZoneText('Europe/Paris')")
+    pg.wait_for_timeout(300)
+    check("no clocks standing on the map",
+          pg.evaluate("() => document.querySelectorAll('.land-zone, .port-clock').length") == 0)
+    # Each port lies in its own zone, by the zone file - so a tap there gives its clock.
+    plan = json.loads((ROOT / "data" / "ports.json").read_text())["ports"]
+    for q in plan:
+        got = pg.evaluate("([a, b]) => landZoneAt(a, b)", [q["lat"], q["lon"]])
+        same = pg.evaluate("([a, b]) => landClock(a) === landClock(b)", [got or "UTC", q["tz"]]) if got else False
+        check(f"{q['name']} is in a zone with its own clock", same, f"(zone {got}, port {q['tz']})")
+    # London and Paris an hour apart, whatever the season.
+    lon = pg.evaluate("() => landClock('Europe/London')")
+    par = pg.evaluate("() => landClock('Europe/Paris')")
     off = lambda t: float(re.search(r"UTC([+−])(\d+)", t).group(2)) * (-1 if "−" in t else 1)
     check("London and Paris are an hour apart", off(par) - off(lon) == 1, f"({lon} / {par})")
-    # Zoomed right out, no clocks: they would be a cloud of labels over the ocean.
-    pg.evaluate("() => { map.setView([30, -30], 3, { animate: false }); }")
+    # A tap on land brings the time there up in the tip.
+    pg.evaluate("() => { map.setView([50.5, 3.0], 7, { animate: false }); }")
     pg.wait_for_timeout(300)
-    check("none when zoomed right out", pg.evaluate("() => document.querySelectorAll('.land-zone').length") == 0)
+    box = pg.locator("#map").bounding_box()
+    pg.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    pg.wait_for_timeout(200)
+    tip = pg.evaluate("() => { const t = document.querySelector('.glyphtip, #glyphtip');"
+                      " return t ? t.innerText : ''; }")
+    check("a tap on land shows the local time", re.search(r"Local time \d\d:\d\d \(UTC\+1\)", tip),
+          f"({tip!r})")
     check("no script errors", not errs, f"({errs[:2]})")
     b.close()
 

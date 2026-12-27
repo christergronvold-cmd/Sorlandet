@@ -20,7 +20,7 @@ Needs shapely (pip install shapely); the job itself does not use this script.
 Only the zone NAMES go to the page, never an offset: the browser reads the offset out of the
 zone name itself, which is what carries summer time. What is drawn:
   borders - only the lines where two zones meet, not the coasts (the map has those already)
-  zones   - one label point per sizeable piece of each zone near the route
+  areas   - the zones themselves, coarsely, so a tap on the map can say whose clock it is
 """
 import json
 import sys
@@ -32,7 +32,7 @@ from shapely.ops import unary_union, linemerge
 ROOT = Path(__file__).resolve().parent.parent
 REACH_DEG = 9.0          # how far either side of the plan a zone is kept
 SIMPLIFY_DEG = 0.02      # about a kilometre; borders are drawn at country scale
-MIN_LABEL_AREA = 0.15    # square degrees; smaller pieces get a label only if a port is in them
+AREA_SIMPLIFY_DEG = 0.03 # the zones for answering a tap: a tap is a fingertip, not a survey
 
 
 def region():
@@ -42,8 +42,7 @@ def region():
         pts.append((q["lon"], q["lat"]))
         pts += [(w[1], w[0]) for w in q.get("waypoints") or []]
     line = LineString(pts)
-    ports = [(q["name"], Point(q["lon"], q["lat"])) for q in plan["ports"]]
-    return line.buffer(REACH_DEG), ports
+    return line.buffer(REACH_DEG)
 
 
 def lines_of(geom):
@@ -62,7 +61,7 @@ def lines_of(geom):
 
 
 def main(src):
-    area, ports = region()
+    area = region()
     data = json.loads(Path(src).read_text())
     zones = []
     for f in data["features"]:
@@ -93,23 +92,26 @@ def main(src):
         if len(coords) >= 2:
             out_borders.append(coords)
 
-    # Labels: a point inside each sizeable piece, plus every piece a port lies in.
-    labels = []
+    # The zones themselves, coarsely, so a tap can be answered with the clock where it lands.
+    areas = []
     for tz, g in zones:
-        parts = list(g.geoms) if hasattr(g, "geoms") else [g]
-        for part in parts:
-            port = next((n for n, p in ports if part.buffer(0.1).contains(p)), None)
-            if part.area < MIN_LABEL_AREA and not port:
+        rings = []
+        for part in (list(g.geoms) if hasattr(g, "geoms") else [g]):
+            part = part.simplify(AREA_SIMPLIFY_DEG)
+            if part.is_empty or part.geom_type != "Polygon" or part.area < 0.0005:
                 continue
-            at = part.representative_point()
-            labels.append({"tz": tz, "at": [round(at.y, 2), round(at.x, 2)],
-                           "area": round(part.area, 2), **({"port": port} if port else {})})
+            for ring in [part.exterior, *part.interiors]:
+                pts = [[round(y, 2), round(x, 2)] for x, y in ring.coords]
+                if len(pts) >= 4:
+                    rings.append(pts)
+        if rings:
+            areas.append({"tz": tz, "rings": rings})
 
     out = {"source": "timezone-boundary-builder, timezones-now (OpenStreetMap)",
-           "zones": labels, "borders": out_borders}
+           "areas": areas, "borders": out_borders}
     path = ROOT / "data" / "landzones.json"
     path.write_text(json.dumps(out, separators=(",", ":")))
-    print(f"{len(labels)} labels, {len(out_borders)} border lines, "
+    print(f"{len(areas)} zones, {len(out_borders)} border lines, "
           f"{sum(len(b) for b in out_borders)} points, {path.stat().st_size / 1024:.0f} KB")
 
 
