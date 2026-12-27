@@ -613,7 +613,11 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
                           "engine": engine, "stw": stw})
             here = len(nodes) - 1
             frontier.append(here)
-            if nm_between(pos, goal) <= arrive_within_nm:
+            # Near enough AND with open water between her and the goal. Without the second
+            # test "arrived" meant within twelve miles in any direction, and on 27 December
+            # 2026 she was arriving south-east of Fernando de Noronha with the anchorage on
+            # the north side: the run in from there was drawn straight over the island.
+            if nm_between(pos, goal) <= arrive_within_nm and leg_clear(pos, goal, is_sea):
                 if arrived is None or hours < nodes[arrived]["h"]:
                     arrived = here
 

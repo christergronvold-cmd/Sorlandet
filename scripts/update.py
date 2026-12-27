@@ -4801,7 +4801,13 @@ def build_course(lat: float, lon: float, points: list | None = None,
 
         # Sail to the sea entrance, then walk the rest in. See _unwind in sailrouter.
         router_goal = approach[0] if approach else goal
-        run_in = (approach[1:] + [goal]) if approach else None
+        # The run in starts AT the sea entrance. It used to start at the waypoint after it,
+        # on the reasoning that the search had been aimed there - but the search stops
+        # anywhere within twelve miles of it, and on 27 December 2026 that was north-east
+        # of Fernando de Noronha with the anchorage south-west: skipping the entrance drew
+        # the last miles straight over Ilha Rata. _unwind drops a leg shorter than 0.3 nm,
+        # so when the search did end on the entrance this costs nothing.
+        run_in = (approach + [goal]) if approach else None
         # Her course over ground now, so the router starts her on the side she is on
         # rather than wearing round at once. Only while she is under way at sea: in port,
         # or drifting, a cog says nothing about which tack she will leave on.
