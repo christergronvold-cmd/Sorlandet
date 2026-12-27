@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "7169dc1c66";
+const BUILD = "007fa6cd71";
 
 async function checkForNewBuild() {
   try {
@@ -4040,8 +4040,7 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
         kpiRun = toRun;
         kpiTo = nextPort.name;
         kpiBasis = onCourse ? "along the expected course" : "along the planned track";
-        rows += row(onward ? "That passage" : "Distance", `${N(toRun, 0)} nm to run <span
-          style="color:var(--muted)">· ${kpiBasis}</span>`);
+        rows += row(onward ? "That passage" : "Distance", `${N(toRun, 0)} nm to run`);
       }
       if (nextPort.events) rows += row("Programme", nextPort.events.join("<br>"));
     } else {
@@ -4100,25 +4099,14 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
       const log = voy.log || [];
       const changed = log.length ? new Date(log[log.length - 1].t) : null;
       const crewCurrent = !!etaAt && !(changed && etaAt < changed);
-      const heard = voy.heard_utc ? `, last heard ${ago(voy.heard_utc)}` : "";
       const planPort = nextPort && nextPort.arrive ? nextPort : null;
-      const crewTitle = "From AIS message 5 - the voyage record the crew fill in on the"
-        + " bridge. It is what MarineTraffic shows as ETA. Set by hand, in UTC, and it stands"
-        + " until somebody changes it.";
+      // Just the time, no commentary: "Dropp teksten med their own eta. Bare rotete."
       if (crewCurrent) {
-        rows += row("ETA", `${pretty} UTC <span style="color:var(--muted)" title="${crewTitle}">`
-          + `· as the crew set it${etaAt < new Date() ? ", already past" : ""}${heard}</span>`);
+        rows += row("ETA", `${pretty} UTC`);
       } else if (planPort) {
-        const [y, mo, dd] = planPort.arrive.split("-").map(Number);
+        const [, mo, dd] = planPort.arrive.split("-").map(Number);
         const hhmm = /^\d{2}:\d{2}$/.test(planPort.arrive_time || "") ? planPort.arrive_time : "10:00";
-        rows += row("ETA", `${dd} ${MON[mo]} ${hhmm} <span style="color:var(--muted)"
-          title="The voyage plan's date for ${planPort.name}, at ${hhmm} local time there${
-            planPort.arrive_time ? "" : " - the plan gives no time, so 10:00 is assumed"}. It is\
- replaced by the crew's own ETA as soon as they set one for this port.">· local time, from the voyage plan${
-            m ? ` · the crew's AIS still says ${pretty}, left from the previous port` : ""}</span>`);
-      } else if (pretty) {
-        rows += row("ETA", `<s>${pretty}</s> <span style="color:var(--muted)" title="${crewTitle}">`
-          + `· not updated since the destination changed${heard}</span>`);
+        rows += row("ETA", `${dd} ${MON[mo]} ${hhmm} local time`);
       }
       // Local time took the draught's place on 23 December, when "Time & daylight" went:
       // "Ta vekk hele time&daylight seksjonen. Legg inn lokal time i Voyage plan der du kan

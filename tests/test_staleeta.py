@@ -79,9 +79,9 @@ want = f"{dd} {MON[mo]} {nxt.get('arrive_time', '10:00')}"
 old = row_text({"destination": "BR FEN", "eta_text": fmt(now - timedelta(days=14)),
                 "heard_utc": iso(now - timedelta(hours=8)),
                 "log": [{"t": iso(now - timedelta(days=9)), "said": "BR FEN"}]})
-check("with a leftover crew ETA, the plan's is shown", want in old and "voyage plan" in old,
-      f"({old!r}, wanted {want})")
-check("...and the leftover is named as such", "previous port" in old, f"({old!r})")
+check("with a leftover crew ETA, the plan's is shown", want in old and "13 Dec" not in old
+      and "local time" in old, f"({old!r}, wanted {want})")
+check("...with no commentary", "previous port" not in old and "crew" not in old, f"({old!r})")
 
 none = row_text({"destination": "BR FEN", "heard_utc": iso(now - timedelta(hours=1)),
                  "log": [{"t": iso(now - timedelta(days=9)), "said": "BR FEN"}]})
@@ -92,8 +92,8 @@ crew_t = now + timedelta(days=2)
 fresh = row_text({"destination": "BR FEN", "eta_text": fmt(crew_t),
                   "heard_utc": iso(now - timedelta(hours=1)),
                   "log": [{"t": iso(now - timedelta(days=9)), "said": "BR FEN"}]})
-check("once the crew set one, theirs is shown", "as the crew set it" in fresh
-      and "voyage plan" not in fresh and crew_t.strftime("%H:%M") in fresh, f"({fresh!r})")
+check("once the crew set one, theirs is shown, in UTC", crew_t.strftime("%H:%M") in fresh
+      and "UTC" in fresh and "local time" not in fresh, f"({fresh!r})")
 
 httpd.shutdown()
 if fails:
