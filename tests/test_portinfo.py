@@ -174,7 +174,9 @@ with sync_playwright() as pw:
           (True, False))
     check("and the clock runs", bool(__import__("re").fullmatch(
         r"\d\d:\d\d:\d\d", pg.inner_text("#shipclock"))), True)
-    check("at sea it is her own zone (30 W is UTC-2), not the port's", "UTC-2 ·" in plan, True)
+    # The zone moved from the row's text into the clock's tooltip on 27 December 2026.
+    check("at sea it is her own zone (30 W is UTC-2), not the port's",
+          (pg.get_attribute("#shipclock", "title") or "").startswith("UTC-2 ·"), True)
     folded = lambda: pg.evaluate("document.body.classList.contains('mapfolded')")
     check("at sea the map is there", (folded(), pg.is_visible("#map"),
                                       pg.is_visible("#mapfold")), (False, True, False))

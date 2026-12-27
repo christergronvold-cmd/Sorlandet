@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "007fa6cd71";
+const BUILD = "f2ed700fc1";
 
 async function checkForNewBuild() {
   try {
@@ -4065,49 +4065,10 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
             transponder sends every three minutes instead of every ten seconds, and out
             here only satellites can hear it, so a gap of half a day is ordinary. She is
             not going anywhere.</span>` : ""}`);
-      rows += row("Speed", `${N(p.sog_kn)} knots${p.sog_derived ? ' <span title="This position came from a feed that sends no speed, so it is worked out from the step between two fixes - a curve reads low.">(worked out from her track)</span>' : ""}`);
+      // Speed, the reported destination and the ETA went on 27 December 2026: "Trenger ikke
+      // både scheduled arrival og ETA. Ta vekk ETA og reported destination og speed. Det
+      // ligger andre steder." Speed is in the strip at the top; the destination is the leg.
       rows += row("Course", `${N(p.cog_deg, 0)}° <span class="arrow" style="transform:rotate(${p.cog_deg || 0}deg);display:inline-block">↑</span> ${compass(p.cog_deg)}`);
-      // What the crew typed into the AIS set - destination, and the ETA that tracking
-      // sites show as "ETA". It is not a computed figure and it is not always fresh: a
-      // mate sets it on departure and it stands until somebody changes it. So it is
-      // labelled as theirs, and dated, and it sits apart from anything this page works
-      // out for itself.
-      const voy = d.voyage || {};
-      if (voy.destination) rows += row("Reported destination", voy.destination);
-      // The ETA. Christer, 27 December 2026: it follows the voyage plan - the ports and
-      // dates under it all - at 10:00 local time unless the plan gives a time
-      // (arrive_time in ports.json), until the crew set an ETA of their own.
-      //
-      // The crew's comes from AIS message 5, typed by hand on the bridge, in UTC, and it
-      // stands until somebody changes it. It carries no year, and nobody has to touch it when
-      // the destination changes: on 27 December it still said 13 Dec 10:00 - her arrival at
-      // Mindelo - nine days after the destination became BR FEN. So it counts only if it
-      // falls after the destination was last changed; before that it belongs to the
-      // previous leg. heard_utc is when the record was last HEARD, not when anyone set it.
-      let etaAt = null, pretty = null;
-      const MON = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                   "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
-      const m = voy.eta_text ? /^(\d{2})\.(\d{2}) (\d{2}):(\d{2})$/.exec(voy.eta_text) : null;
-      if (m) {
-        pretty = `${+m[1]} ${MON[+m[2]] || m[2]} ${m[3]}:${m[4]}`;
-        const now = new Date();
-        etaAt = new Date(Date.UTC(now.getUTCFullYear(), +m[2] - 1, +m[1], +m[3], +m[4]));
-        const halfYear = 182 * 864e5;
-        if (etaAt - now > halfYear) etaAt.setUTCFullYear(etaAt.getUTCFullYear() - 1);
-        if (now - etaAt > halfYear) etaAt.setUTCFullYear(etaAt.getUTCFullYear() + 1);
-      }
-      const log = voy.log || [];
-      const changed = log.length ? new Date(log[log.length - 1].t) : null;
-      const crewCurrent = !!etaAt && !(changed && etaAt < changed);
-      const planPort = nextPort && nextPort.arrive ? nextPort : null;
-      // Just the time, no commentary: "Dropp teksten med their own eta. Bare rotete."
-      if (crewCurrent) {
-        rows += row("ETA", `${pretty} UTC`);
-      } else if (planPort) {
-        const [, mo, dd] = planPort.arrive.split("-").map(Number);
-        const hhmm = /^\d{2}:\d{2}$/.test(planPort.arrive_time || "") ? planPort.arrive_time : "10:00";
-        rows += row("ETA", `${dd} ${MON[mo]} ${hhmm} local time`);
-      }
       // Local time took the draught's place on 23 December, when "Time & daylight" went:
       // "Ta vekk hele time&daylight seksjonen. Legg inn lokal time i Voyage plan der du kan
       // erstatte den med Reported Draught." The row itself is built with the clock further
@@ -4123,10 +4084,9 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
     const checkedMs = d.updated_utc ? new Date(d.updated_utc).getTime() : 0;
     const heardMs = (!waiting && p && p.seen_utc) ? new Date(p.seen_utc).getTime() : 0;
     const heardNothing = checkedMs && heardMs && checkedMs - heardMs > 10 * 6e4;
-    rows += row("Last checked", `${ago(d.updated_utc)}${heardNothing
-      ? ` <span style="color:var(--muted)" title="The page rebuilds itself every few minutes\
- whether or not there is anything new. She has not been heard since the time above.">\
-· nothing new heard</span>` : ""}`);
+    rows += row("Last checked", `<span title="${heardNothing ? "The page rebuilds itself every\
+ few minutes whether or not there is anything new. She has not been heard since Last seen."
+      : ""}">${ago(d.updated_utc)}</span>`);
     planCard = shell("card plan", "Voyage plan", rows, {
       key: "plan", open: true,
       // Shut, the title line still has to earn its place, so it keeps the one fact the
@@ -4411,8 +4371,10 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
 
     localTimeRow = row(`<em style="font-style:normal" title="${tz ? `The time ashore in ${shorePort.name}`
         : "The time zone she is sailing in, from her longitude: ships keep nautical zones of fifteen degrees each. The master may hold a zone a while or change the clocks at a convenient hour, so it can be an hour out."}">Local time</em>`,
-        `<b id="shipclock">--:--</b><span style="color:var(--muted)"> · ${
-          tz ? `${sLabel} · ${sVsYou}` : `${label} · ${vsYou}`}</span>`);
+        // Just the clock: "Ta også vekk forklarende tekst på local time og last checked så
+        // har vi alt på 1 linje" (27 December 2026). The zone and the difference to the
+        // reader's own clock stay in the label's tooltip.
+        `<b id="shipclock" title="${tz ? `${sLabel} · ${sVsYou}` : `${label} · ${vsYou}`}">--:--</b>`);
 
 
     clearInterval(window.__clock);
