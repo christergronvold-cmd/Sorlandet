@@ -503,6 +503,11 @@
 .port-clock span { display: inline-block; transform: translate(10px, -50%); white-space: nowrap;
   font: 600 11px/1.2 system-ui, sans-serif; color: #0b3d5c; background: rgba(255,255,255,.85);
   border-radius: 4px; padding: 2px 5px; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+/* A clock ashore: the zone's offset and its time now, centred on its label point. */
+.land-zone { pointer-events: none; }
+.land-zone span { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap;
+  font: 600 10.5px/1.2 system-ui, sans-serif; color: #6b4320;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }
 </style>
 </head>
 <body>
@@ -1437,7 +1442,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "bb1f472e76";
+const BUILD = "d29cd0e4f5";
 
 async function checkForNewBuild() {
   try {
@@ -1545,6 +1550,57 @@ const placeZoneLabels = () => {
 };
 map.on("move resize", placeZoneLabels);
 placeZoneLabels();
+
+// The zones ASHORE, asked for on 27 December 2026: what a parent wants when the children ring
+// from port is the time in that country, and that follows borders and summer time, not
+// longitude. data/landzones.json (scripts/build_landzones.py, from OpenStreetMap) carries the
+// borders where two clocks meet and a label point per piece of land - and only zone NAMES,
+// never offsets: the offset is read out of the zone by the browser, so summer time is right
+// on whatever day the page is opened.
+const landZones = { borders: null, labels: [] };
+const zoneOffset = (tz, now) => {
+  const there = new Date(now.toLocaleString("en-US", { timeZone: tz }));
+  const utc = new Date(now.toLocaleString("en-US", { timeZone: "UTC" }));
+  const off = Math.round((there - utc) / 36e5 * 2) / 2;
+  return (off < 0 ? "−" : "+") + (Number.isInteger(off) ? Math.abs(off)
+    : `${Math.trunc(Math.abs(off))}:30`);
+};
+const landZoneText = tz => {
+  const now = new Date();
+  const hm = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit",
+                                                minute: "2-digit", hour12: false }).format(now);
+  return `<span>UTC${zoneOffset(tz, now)} · <b>${hm}</b></span>`;
+};
+const placeLandZones = () => {
+  if (!landZones.borders) return;
+  const z = map.getZoom(), view = map.getBounds().pad(0.1);
+  // Zoomed out, only the big pieces get a clock; closer in, the islands too.
+  const minArea = z <= 3 ? Infinity : z === 4 ? 20 : z === 5 ? 3 : z === 6 ? 0.5 : 0;
+  for (const l of landZones.labels) {
+    const want = (l.z.area >= minArea || (l.z.port && z >= 5)) && view.contains(l.marker.getLatLng())
+      && l.z.port !== window.__clockPortName;          // that port has its own clock already
+    if (want && !map.hasLayer(l.marker)) l.marker.addTo(map);
+    if (!want && map.hasLayer(l.marker)) l.marker.remove();
+  }
+};
+fetch("data/landzones.json").then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  landZones.borders = L.polyline(d.borders, {
+    color: "#8a5a2b", weight: 1.2, opacity: .6, interactive: false
+  }).addTo(map);
+  landZones.labels = (d.zones || []).map(z => ({ z, marker: L.marker(z.at, {
+    interactive: false, keyboard: false,
+    icon: L.divIcon({ className: "land-zone", iconSize: null, html: landZoneText(z.tz) })
+  }) }));
+  placeLandZones();
+  setInterval(() => {
+    for (const l of landZones.labels) {
+      const el = l.marker.getElement();
+      if (el) el.innerHTML = landZoneText(l.z.tz);
+    }
+  }, 30000);
+}).catch(() => { /* no zones ashore is no reason to break the map */ });
+map.on("moveend zoomend", placeLandZones);
 
 // They are simply ON, with no control. They began behind a button, and the button turned
 // out to be one that usually did nothing you could see: the marks are drawn at CHART
@@ -3819,6 +3875,8 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
     // read from the port's own zone (its tz in ports.json) and carries summer time with it.
     // One port only, so the map does not fill with clocks; every port's tooltip has its own.
     const clockPort = leg.inPort || leg.to;
+    window.__clockPortName = clockPort ? clockPort.name : null;
+    if (typeof placeLandZones === "function") placeLandZones();
     clearInterval(window.__portClock);
     if (clockPort && clockPort.tz) {
       const clockMark = L.marker([clockPort.lat, clockPort.lon], {
