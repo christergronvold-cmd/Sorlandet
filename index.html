@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "ce530a384f";
+const BUILD = "da2b2917fc";
 
 async function checkForNewBuild() {
   try {
@@ -4034,11 +4034,22 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
         // by seven miles and read as a contradiction. So when they disagree by enough to
         // notice, both are shown here, once, each saying what it is.
         const crow = nm([p.lat, p.lon], [nextPort.lat, nextPort.lon]);
+        // ...and a third, the expected sailing course in "On the way to", which on 27 December
+        // 2026 said 191 nm under this card's 171 with nothing to say why: the course goes
+        // with the wind and the current and round to the anchorage, and is longer. When it
+        // differs by enough to notice, it is named here too, so the two cards agree.
+        const courseNm = (!onward && ahead && ahead.to === nextPort.name
+                          && Number.isFinite(ahead.distance_nm)) ? ahead.distance_nm : null;
+        const extra = [];
+        if (Math.abs(toRun - crow) >= 3) extra.push(`${N(crow, 0)} nm straight line`);
+        if (courseNm != null && Math.abs(courseNm - toRun) >= 3)
+          extra.push(`${N(courseNm, 0)} nm along the expected course`);
         rows += row(onward ? "That passage" : "Distance", `${N(toRun, 0)} nm to run${
-          Math.abs(toRun - crow) >= 3
+          extra.length
             ? ` <span style="color:var(--muted)" title="The first figure follows the planned\
- track, round the waypoints. The second is the direct distance from where she is now.">·\
- ${N(crow, 0)} nm straight line</span>`
+ track, round the waypoints. The straight line is the direct distance from where she is now.\
+ The expected course is the one drawn on the map: with the wind and the current, and round to\
+ the anchorage.">· ${extra.join(" · ")}</span>`
             : ""}`);
       }
       if (nextPort.events) rows += row("Programme", nextPort.events.join("<br>"));
@@ -4336,7 +4347,8 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     `On the way to ${ahead.to}`,
     `<div style="font-size:13px;color:var(--muted);margin:-4px 0 9px">
        ${Number.isFinite(ahead.distance_nm)
-           ? `${Math.round(ahead.distance_nm)} nm to run${paceNote(ahead)} · ` : ""}forecast
+           ? `${Math.round(ahead.distance_nm)} nm to run along the expected course${
+               paceNote(ahead)} · ` : ""}forecast
        for where she will be, not where she is — including the days she is alongside${
          (ahead.points || []).some(x => x.hours > 120)
            ? " · beyond five days it is an outlook, not a forecast" : ""}

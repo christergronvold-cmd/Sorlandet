@@ -24,6 +24,11 @@ def check(label, ok, detail=""):
         fails.append(f"{label} {detail}".strip())
 
 
+# 27 December 2026: 171 nm in the voyage plan, 191 nm in "On the way to", unexplained.
+check("the voyage plan names the expected course's distance when it differs",
+      "nm along the expected course`" in SRC)
+check("the way-to card says its distance is along the expected course",
+      "nm to run along the expected course" in SRC)
 check("the map draws only the points on the way there",
       '.filter(pt => !pt.where || pt.where === "sea")' in SRC)
 
