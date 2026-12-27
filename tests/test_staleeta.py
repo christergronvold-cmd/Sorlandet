@@ -1,4 +1,7 @@
-"""The crew's own ETA is marked when it is a leftover from the previous leg.
+"""The ETA follows the voyage plan (10:00 local unless a time is set) until the crew set one.
+
+Christer, 27 December 2026: "ETA skal være etter planen som ligger i bunn med havner og datoer.
+Hvis ikke klokkeslett er satt bruk 10:00 frem til eventuelt mannskapet endrer."
 
 27 December 2026: the AIS voyage record still said ETA 13 Dec 10:00 - her arrival at Mindelo -
 nine days after the destination had been changed to BR FEN, and the page showed it as theirs
@@ -56,7 +59,7 @@ def row_text(voyage):
         pg.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="load")
         pg.wait_for_timeout(2000)
         t = pg.evaluate("""() => { const r = [...document.querySelectorAll('*')].find(e =>
-            e.children.length === 0 && e.textContent.trim() === 'Their own ETA');
+            e.children.length === 0 && e.textContent.trim() === 'ETA');
             return r ? r.parentElement.innerText : ''; }""")
         b.close()
     return t
@@ -67,18 +70,30 @@ now = datetime.now(timezone.utc)
 fmt = lambda t: t.strftime("%d.%m %H:%M")
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+plan = json.loads((ROOT / "data" / "ports.json").read_text())["ports"]
+nxt = next(q for q in plan if q["name"] == "Fernando de Noronha")
+MON = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
+y, mo, dd = map(int, nxt["arrive"].split("-"))
+want = f"{dd} {MON[mo]} {nxt.get('arrive_time', '10:00')}"
+
 old = row_text({"destination": "BR FEN", "eta_text": fmt(now - timedelta(days=14)),
                 "heard_utc": iso(now - timedelta(hours=8)),
                 "log": [{"t": iso(now - timedelta(days=9)), "said": "BR FEN"}]})
-check("a leftover ETA says it was for the previous port", "previous port" in old, f"({old!r})")
-check("...and does not claim it was just set", "8 hours ago" not in old or "last heard" in old,
-      f"({old!r})")
+check("with a leftover crew ETA, the plan's is shown", want in old and "voyage plan" in old,
+      f"({old!r}, wanted {want})")
+check("...and the leftover is named as such", "previous port" in old, f"({old!r})")
 
-fresh = row_text({"destination": "BR FEN", "eta_text": fmt(now + timedelta(days=2)),
+none = row_text({"destination": "BR FEN", "heard_utc": iso(now - timedelta(hours=1)),
+                 "log": [{"t": iso(now - timedelta(days=9)), "said": "BR FEN"}]})
+check("with no crew ETA, the plan's at 10:00", want in none and "previous port" not in none,
+      f"({none!r})")
+
+crew_t = now + timedelta(days=2)
+fresh = row_text({"destination": "BR FEN", "eta_text": fmt(crew_t),
                   "heard_utc": iso(now - timedelta(hours=1)),
                   "log": [{"t": iso(now - timedelta(days=9)), "said": "BR FEN"}]})
-check("a current ETA is shown as theirs", "as the crew set it" in fresh
-      and "previous port" not in fresh, f"({fresh!r})")
+check("once the crew set one, theirs is shown", "as the crew set it" in fresh
+      and "voyage plan" not in fresh and crew_t.strftime("%H:%M") in fresh, f"({fresh!r})")
 
 httpd.shutdown()
 if fails:

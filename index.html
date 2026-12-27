@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "da2b2917fc";
+const BUILD = "b2dd354436";
 
 async function checkForNewBuild() {
   try {
@@ -4084,40 +4084,50 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
       // out for itself.
       const voy = d.voyage || {};
       if (voy.destination) rows += row("Reported destination", voy.destination);
-      if (voy.eta_text) {
-        const m = /^(\d{2})\.(\d{2}) (\d{2}):(\d{2})$/.exec(voy.eta_text);
-        const MON = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                     "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
-        const pretty = m ? `${+m[1]} ${MON[+m[2]] || m[2]} ${m[3]}:${m[4]}` : voy.eta_text;
-        // The field carries no year, and nobody has to touch it when the destination
-        // changes. On 27 December 2026 it still said 13 Dec 10:00 - her arrival at Mindelo -
-        // nine days after the crew set the destination to BR FEN: a leftover, shown as if it
-        // were the plan for Fernando de Noronha. So: put it in the year that makes it
-        // nearest to now, and if it falls before the destination was last changed, say it
-        // belongs to the previous leg. heard_utc is when the record was last HEARD, not
-        // when anyone set it, and the label says so.
-        let etaAt = null;
-        if (m) {
-          const now = new Date();
-          etaAt = new Date(Date.UTC(now.getUTCFullYear(), +m[2] - 1, +m[1], +m[3], +m[4]));
-          const halfYear = 182 * 864e5;
-          if (etaAt - now > halfYear) etaAt.setUTCFullYear(etaAt.getUTCFullYear() - 1);
-          if (now - etaAt > halfYear) etaAt.setUTCFullYear(etaAt.getUTCFullYear() + 1);
-        }
-        const log = voy.log || [];
-        const changed = log.length ? new Date(log[log.length - 1].t) : null;
-        const leftover = etaAt && changed && etaAt < changed;
-        const passed = etaAt && !leftover && etaAt < new Date();
-        const heard = voy.heard_utc ? `, last heard ${ago(voy.heard_utc)}` : "";
-        const note = leftover
-          ? `· not updated - that was the ETA for the previous port. The crew changed the`
-            + ` destination ${fmtTime(log[log.length - 1].t)} and left this as it was`
-          : passed ? `· already past, and not updated since${heard}`
-          : `· as the crew set it${heard}`;
-        rows += row("Their own ETA", `${leftover ? `<s>${pretty}</s>` : pretty} <span style="color:var(--muted)"
-          title="From AIS message 5 - the voyage record the crew fill in on the bridge. It\
- is what MarineTraffic shows as ETA. Set by hand, in UTC, and it stands until somebody\
- changes it.">${note}</span>`);
+      // The ETA. Christer, 27 December 2026: it follows the voyage plan - the ports and
+      // dates under it all - at 10:00 local time unless the plan gives a time
+      // (arrive_time in ports.json), until the crew set an ETA of their own.
+      //
+      // The crew's comes from AIS message 5, typed by hand on the bridge, in UTC, and it
+      // stands until somebody changes it. It carries no year, and nobody has to touch it when
+      // the destination changes: on 27 December it still said 13 Dec 10:00 - her arrival at
+      // Mindelo - nine days after the destination became BR FEN. So it counts only if it
+      // falls after the destination was last changed; before that it belongs to the
+      // previous leg. heard_utc is when the record was last HEARD, not when anyone set it.
+      let etaAt = null, pretty = null;
+      const MON = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                   "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+      const m = voy.eta_text ? /^(\d{2})\.(\d{2}) (\d{2}):(\d{2})$/.exec(voy.eta_text) : null;
+      if (m) {
+        pretty = `${+m[1]} ${MON[+m[2]] || m[2]} ${m[3]}:${m[4]}`;
+        const now = new Date();
+        etaAt = new Date(Date.UTC(now.getUTCFullYear(), +m[2] - 1, +m[1], +m[3], +m[4]));
+        const halfYear = 182 * 864e5;
+        if (etaAt - now > halfYear) etaAt.setUTCFullYear(etaAt.getUTCFullYear() - 1);
+        if (now - etaAt > halfYear) etaAt.setUTCFullYear(etaAt.getUTCFullYear() + 1);
+      }
+      const log = voy.log || [];
+      const changed = log.length ? new Date(log[log.length - 1].t) : null;
+      const crewCurrent = !!etaAt && !(changed && etaAt < changed);
+      const heard = voy.heard_utc ? `, last heard ${ago(voy.heard_utc)}` : "";
+      const planPort = nextPort && nextPort.arrive ? nextPort : null;
+      const crewTitle = "From AIS message 5 - the voyage record the crew fill in on the"
+        + " bridge. It is what MarineTraffic shows as ETA. Set by hand, in UTC, and it stands"
+        + " until somebody changes it.";
+      if (crewCurrent) {
+        rows += row("ETA", `${pretty} UTC <span style="color:var(--muted)" title="${crewTitle}">`
+          + `· as the crew set it${etaAt < new Date() ? ", already past" : ""}${heard}</span>`);
+      } else if (planPort) {
+        const [y, mo, dd] = planPort.arrive.split("-").map(Number);
+        const hhmm = /^\d{2}:\d{2}$/.test(planPort.arrive_time || "") ? planPort.arrive_time : "10:00";
+        rows += row("ETA", `${dd} ${MON[mo]} ${hhmm} <span style="color:var(--muted)"
+          title="The voyage plan's date for ${planPort.name}, at ${hhmm} local time there${
+            planPort.arrive_time ? "" : " - the plan gives no time, so 10:00 is assumed"}. It is\
+ replaced by the crew's own ETA as soon as they set one for this port.">· local time, from the voyage plan${
+            m ? ` · the crew's AIS still says ${pretty}, left from the previous port` : ""}</span>`);
+      } else if (pretty) {
+        rows += row("ETA", `<s>${pretty}</s> <span style="color:var(--muted)" title="${crewTitle}">`
+          + `· not updated since the destination changed${heard}</span>`);
       }
       // Local time took the draught's place on 23 December, when "Time & daylight" went:
       // "Ta vekk hele time&daylight seksjonen. Legg inn lokal time i Voyage plan der du kan
