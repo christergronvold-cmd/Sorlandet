@@ -1,37 +1,40 @@
 {
- "generated_utc": "2026-12-28T06:00:13Z",
+ "generated_utc": "2026-12-28T06:34:04Z",
  "to": "Fernando de Noronha",
  "country": "Brazil",
- "distance_nm": 88.2,
- "direct_nm": 83.8,
+ "distance_nm": 69.1,
+ "direct_nm": 57.1,
  "route_basis": "course",
  "under_engine": false,
- "winding": 1.05,
+ "winding": 1.21,
  "tacks": [],
- "speed_kn": 7.3,
- "vmg_kn": 6.97,
+ "speed_kn": 7.6,
+ "vmg_kn": 6.9,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
- "pace_basis": "made good",
- "reported": null,
+ "pace_basis": "reported easing to the plan",
+ "reported": {
+  "kn": 7.6,
+  "sog": 8.6,
+  "cog": 224,
+  "t": "2026-12-28T05:54:00Z",
+  "by": "ais",
+  "hold_h": 6.0
+ },
  "due_utc": "2026-12-29T12:00:00Z",
- "eta_utc": "2026-12-28T19:00:13Z",
+ "eta_utc": "2026-12-28T16:34:04Z",
  "route": [
   [
-   -2.9555,
-   -31.3244
+   -3.2602,
+   -31.6503
   ],
   [
-   -3.1787,
-   -31.6176
+   -3.3881,
+   -32.0341
   ],
   [
-   -3.4207,
-   -31.9431
-  ],
-  [
-   -3.6629,
-   -32.275
+   -3.5214,
+   -32.4443
   ],
   [
    -3.7,
@@ -46,38 +49,38 @@
   {
    "hours": 0,
    "time_utc": "2026-12-28T06:00:00Z",
-   "lat": -2.9555,
-   "lon": -31.3244,
-   "wind_ms": 6.98,
-   "wind_dir": 118,
-   "gust_ms": 8.9,
-   "temp_c": 27.2,
+   "lat": -3.2602,
+   "lon": -31.6503,
+   "wind_ms": 7.11,
+   "wind_dir": 119,
+   "gust_ms": 9.0,
+   "temp_c": 27.3,
    "weather_code": 2,
    "wave_m": 1.7,
-   "wave_dir": 69,
-   "wave_period_s": 8.6,
+   "wave_dir": 74,
+   "wave_period_s": 8.4,
    "where": "sea"
   },
   {
    "hours": 6,
    "time_utc": "2026-12-28T12:00:00Z",
-   "lat": -3.3965,
-   "lon": -31.9106,
-   "wind_ms": 8.03,
-   "wind_dir": 118,
-   "gust_ms": 10.3,
+   "lat": -3.499,
+   "lon": -32.3752,
+   "wind_ms": 8.0,
+   "wind_dir": 122,
+   "gust_ms": 10.4,
    "temp_c": 27.4,
-   "weather_code": 3,
+   "weather_code": 51,
    "wave_m": 1.7,
-   "wave_dir": 83,
-   "wave_period_s": 7.9,
+   "wave_dir": 84,
+   "wave_period_s": 7.75,
    "where": "sea"
   },
   {
    "hours": 12,
    "time_utc": "2026-12-28T18:00:00Z",
-   "lat": -3.8323,
-   "lon": -32.4102,
+   "lat": -3.835,
+   "lon": -32.41,
    "wind_ms": 6.98,
    "wind_dir": 126,
    "gust_ms": 9.0,
@@ -86,7 +89,8 @@
    "wave_m": 1.56,
    "wave_dir": 83,
    "wave_period_s": 7.6,
-   "where": "sea"
+   "where": "port",
+   "port": "Fernando de Noronha"
   },
   {
    "hours": 24,
@@ -187,15 +191,15 @@
   {
    "hours": 144,
    "time_utc": "2027-01-03T06:00:00Z",
-   "lat": -3.1899,
-   "lon": -33.9298,
-   "wind_ms": 4.2,
-   "wind_dir": 91,
-   "gust_ms": 8.1,
+   "lat": -3.1696,
+   "lon": -33.9774,
+   "wind_ms": 4.25,
+   "wind_dir": 90,
+   "gust_ms": 8.0,
    "temp_c": 27.1,
    "weather_code": 0,
    "wave_m": 1.14,
-   "wave_dir": 62,
+   "wave_dir": 63,
    "wave_period_s": 7.9,
    "where": "onward",
    "port": "Paramaribo"
@@ -203,21 +207,21 @@
   {
    "hours": 168,
    "time_utc": "2027-01-04T06:00:00Z",
-   "lat": -2.3298,
-   "lon": -35.9558,
-   "wind_ms": 5.76,
-   "wind_dir": 82,
-   "gust_ms": 7.9,
-   "temp_c": 27.8,
-   "weather_code": 1,
+   "lat": -2.3096,
+   "lon": -36.0035,
+   "wind_ms": 5.73,
+   "wind_dir": 84,
+   "gust_ms": 7.8,
+   "temp_c": 27.7,
+   "weather_code": 51,
    "wave_m": 1.24,
    "wave_dir": 47,
-   "wave_period_s": 8.3,
+   "wave_period_s": 8.25,
    "where": "onward",
    "port": "Paramaribo"
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-28T06:00:13Z",
+ "wind_fetched_utc": "2026-12-28T06:34:04Z",
  "wind_held": false
 }
