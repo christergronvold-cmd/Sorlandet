@@ -34,19 +34,40 @@ class Wind:
         return 7.0, self.frm
 
 
-for start, frm in [((-3.0, -31.2), 110), ((-3.9, -31.6), 90), ((-3.3, -31.9), 120)]:
+# 28 December 2026: from fifteen miles east the approach was dropped as a detour, the goal
+# became the quay inside the mask, and the course wandered for two days without arriving.
+for start, frm in [((-3.0, -31.2), 110), ((-3.9, -31.6), 90), ((-3.3, -31.9), 120),
+                   ((-3.7083, -32.1733), 118), ((-3.9, -31.8), 60)]:
     ap = U.approach_waypoints(port, start)
     r = SR.isochrone_route(start, ap[0] if ap else goal, datetime.now(timezone.utc), Wind(frm),
                            is_sea=is_sea, step_h=3,
                            approach=(ap + [goal]) if ap else None)
     pts = [(p["lat"], p["lon"]) for p in r["points"]]
-    # Every leg but the last is open water; the last is the harbour itself, inside the mask.
-    for a, b in zip(pts[:-2], pts[1:-1]):
+    # Every leg the router chose is open water, up to and including the leg to the sea
+    # entrance. From there in it is the port's own fixed pilotage, which lies inside the
+    # coarse mask by design.
+    final = [i for i, p in enumerate(r["points"]) if p.get("final")]
+    sea_part = pts[:final[0] + 1] if final else pts[:-1]
+    for a, b in zip(sea_part, sea_part[1:]):
         if not SR.leg_clear(a, b, is_sea):
             fails.append(f"from {start}: the leg {a} -> {b} crosses the island")
-    if pts[-2][0] < ISLAND[1]:
-        fails.append(f"from {start}: the last leg to the anchorage starts at {pts[-2]}, "
-                     f"not from the north of the island")
+    if [tuple(p) for p in pts[-len(ap) - 1:]] != [tuple(round(x, 4) for x in w)
+                                                    for w in ap + [goal]]:
+        fails.append(f"from {start}: the run in does not follow the approach {ap}: {pts}")
+    if not r.get("reached"):
+        fails.append(f"from {start}: never arrived")
+    sailed = sum(SR.nm_between(a, b) for a, b in zip(pts, pts[1:]))
+    shortest = SR.nm_between(start, ap[0]) + sum(SR.nm_between(a, b) for a, b in
+                                                 zip(ap + [goal], (ap + [goal])[1:]))
+    if sailed > shortest * 1.35 + 4:
+        fails.append(f"from {start}: {sailed:.0f} nm sailed for {shortest:.0f} nm of way - "
+                     f"it is wandering: {pts}")
+
+# A quay inside the land mask, with no approach at all, is still reached.
+r = SR.isochrone_route((-3.6, -31.9), goal, datetime.now(timezone.utc), Wind(110),
+                       is_sea=is_sea, step_h=3)
+if not r.get("reached") or (r["points"][-1]["lat"], r["points"][-1]["lon"]) != goal:
+    fails.append(f"a quay inside the mask was never reached: {r.get('reached')}")
 
 if fails:
     print("FAILURES")

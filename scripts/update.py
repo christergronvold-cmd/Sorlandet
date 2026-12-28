@@ -4691,6 +4691,12 @@ def approach_waypoints(port: dict, frm: tuple) -> list:
     if not near:
         return []
 
+    # ...unless the port says its approach is the only way in. Fernando de Noronha's
+    # anchorage is on the north side with Ilha Rata off the north-east tip: from the east,
+    # where she comes from, the short way is over the island, so the run in round the north
+    # will always look like a detour, and dropping it drew her across the land.
+    if port.get("approach_always"):
+        return near
     direct = nm_between(frm, goal)
     allowed = max(direct * DETOUR_MAX, direct + DETOUR_SLACK_NM)
     kept = [p for p in near if nm_between(frm, p) + nm_between(p, goal) <= allowed]

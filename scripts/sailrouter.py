@@ -507,6 +507,22 @@ def leg_clear(a, b, is_sea, free_from=None, free_nm=6.0, sample_nm=2.0) -> bool:
     return True
 
 
+def _nearest_on_leg(a, b, goal, sample_nm=0.5):
+    """The point of the leg a->b nearest goal, and how far along the leg it is (0..1)."""
+    d = nm_between(a, b)
+    if d <= 0:
+        return b, 1.0
+    n = max(1, int(d / sample_nm))
+    brg = bearing(a, b)
+    best, best_f, best_d = b, 1.0, nm_between(b, goal)
+    for i in range(1, n):
+        p = step_from(a, brg, d * i / n)
+        dd = nm_between(p, goal)
+        if dd < best_d - 1e-9:
+            best, best_f, best_d = p, i / n, dd
+    return best, best_f
+
+
 def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
                     depart: datetime, field: WindField,
                     is_sea=None, step_h: float = 3.0, max_hours: float = 240.0,
@@ -535,9 +551,22 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
     Returns {"points": [{lat, lon, t, twa, tws, sog, course}], "hours": float,
              "tacks": [indices into points]}
     """
-    if nm_between(start, goal) <= arrive_within_nm:
-        return {"points": [{"lat": start[0], "lon": start[1], "t": depart}], "hours": 0.0,
-                "tacks": []}
+    # Open water between a position and the goal. A goal that is itself inside the land
+    # mask - a quay, which the mask's six-kilometre clearance swallows - would fail that
+    # for every position there is, and the search would never arrive: on 28 December 2026
+    # it wandered up and down off Fernando de Noronha for two days of forecast. So the
+    # mask's own clearance round such a goal does not count.
+    goal_free_nm = 0.0 if (not is_sea or is_sea(goal[0], goal[1])) else 6.0
+
+    def clear_to_goal(pos):
+        return leg_clear(pos, goal, is_sea, free_from=goal, free_nm=goal_free_nm)
+
+    if nm_between(start, goal) <= arrive_within_nm and clear_to_goal(start):
+        # Already there - but the run in still has to be drawn, or a ship ten miles off
+        # gets a course that is one point long.
+        node = {"lat": start[0], "lon": start[1], "h": 0.0, "parent": None,
+                "course": None, "tws": None, "twa": None, "sog": None}
+        return _unwind([node], 0, depart, goal, approach)
 
     # frontier entries: (lat, lon, hours, parent index, course steered, tws, twa, sog)
     # The start carries the side she has the wind on now, so that leaving it is a
@@ -605,7 +634,7 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
                 best[sector] = (gain, cand)
 
         frontier = []
-        arrived = None
+        arrived, arrived_eta = None, None
         for _, cand in best.values():
             pos, hours, parent, course, tws, twa, sog, engine, stw = cand
             nodes.append({"lat": pos[0], "lon": pos[1], "h": hours, "parent": parent,
@@ -617,9 +646,25 @@ def isochrone_route(start: tuple[float, float], goal: tuple[float, float],
             # test "arrived" meant within twelve miles in any direction, and on 27 December
             # 2026 she was arriving south-east of Fernando de Noronha with the anchorage on
             # the north side: the run in from there was drawn straight over the island.
-            if nm_between(pos, goal) <= arrive_within_nm and leg_clear(pos, goal, is_sea):
-                if arrived is None or hours < nodes[arrived]["h"]:
-                    arrived = here
+            #
+            # And at the point of the leg nearest the goal, not at its end. A three-hour leg
+            # is twenty miles: on 28 December 2026 she was fifteen miles off and the course
+            # sailed seven miles past the sea entrance before turning back to it.
+            pn = nodes[parent]
+            near, frac = _nearest_on_leg((pn["lat"], pn["lon"]), pos, goal)
+            if nm_between(near, goal) <= arrive_within_nm and clear_to_goal(near):
+                h_near = pn["h"] + frac * (hours - pn["h"])
+                # Judged by when she would be AT the goal, the rest at this leg's speed -
+                # not by when she first comes within twelve miles of it, which rewarded a
+                # short leg the wrong way that just happened to cross the circle soonest.
+                eta = h_near + nm_between(near, goal) / max(sog or 6.0, 1.0)
+                if arrived is None or eta < arrived_eta:
+                    arrived_eta = eta
+                    if frac < 1.0:
+                        nodes.append(dict(nodes[here], lat=near[0], lon=near[1], h=h_near))
+                        arrived = len(nodes) - 1
+                    else:
+                        arrived = here
 
         if arrived is not None:
             return _unwind(nodes, arrived, depart, goal, approach)
