@@ -1,20 +1,20 @@
 {
- "generated_utc": "2026-12-28T07:07:04Z",
+ "generated_utc": "2026-12-28T07:40:03Z",
  "to": "Fernando de Noronha",
  "country": "Brazil",
- "distance_nm": 67.5,
+ "distance_nm": 62.7,
  "direct_nm": 54.5,
  "route_basis": "course",
  "under_engine": false,
- "winding": 1.24,
+ "winding": 1.15,
  "tacks": [],
- "speed_kn": 8.2,
+ "speed_kn": 7.6,
  "vmg_kn": 6.86,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
  "pace_basis": "reported easing to the plan",
  "reported": {
-  "kn": 8.2,
+  "kn": 7.6,
   "sog": 8.6,
   "cog": 224,
   "t": "2026-12-28T05:54:00Z",
@@ -22,19 +22,19 @@
   "hold_h": 6.0
  },
  "due_utc": "2026-12-29T12:00:00Z",
- "eta_utc": "2026-12-28T16:07:04Z",
+ "eta_utc": "2026-12-28T16:40:03Z",
  "route": [
   [
    -3.2904,
    -31.6827
   ],
   [
-   -3.4775,
-   -32.0361
+   -3.4155,
+   -32.0596
   ],
   [
-   -3.5405,
-   -32.4585
+   -3.6049,
+   -32.4314
   ],
   [
    -3.7,
@@ -64,15 +64,15 @@
   {
    "hours": 6,
    "time_utc": "2026-12-28T13:00:00Z",
-   "lat": -3.5392,
-   "lon": -32.4501,
-   "wind_ms": 7.74,
-   "wind_dir": 119,
+   "lat": -3.5815,
+   "lon": -32.3855,
+   "wind_ms": 7.76,
+   "wind_dir": 118,
    "gust_ms": 10.2,
    "temp_c": 27.5,
-   "weather_code": 2,
+   "weather_code": 51,
    "wave_m": 1.7,
-   "wave_dir": 85,
+   "wave_dir": 83,
    "wave_period_s": 7.7,
    "where": "sea"
   },
@@ -191,8 +191,8 @@
   {
    "hours": 144,
    "time_utc": "2027-01-03T07:00:00Z",
-   "lat": -3.1499,
-   "lon": -34.0239,
+   "lat": -3.1302,
+   "lon": -34.0703,
    "wind_ms": 5.43,
    "wind_dir": 84,
    "gust_ms": 7.8,
@@ -207,12 +207,12 @@
   {
    "hours": 168,
    "time_utc": "2027-01-04T07:00:00Z",
-   "lat": -2.2899,
-   "lon": -36.0499,
-   "wind_ms": 5.73,
-   "wind_dir": 84,
-   "gust_ms": 7.6,
-   "temp_c": 27.5,
+   "lat": -2.2702,
+   "lon": -36.0963,
+   "wind_ms": 5.74,
+   "wind_dir": 83,
+   "gust_ms": 7.8,
+   "temp_c": 27.6,
    "weather_code": 51,
    "wave_m": 1.24,
    "wave_dir": 46,
@@ -222,6 +222,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-28T07:07:04Z",
+ "wind_fetched_utc": "2026-12-28T07:40:03Z",
  "wind_held": false
 }
