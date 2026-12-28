@@ -2,26 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-28T13:09:15Z",
+ "updated_utc": "2026-12-28T13:17:25Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
   "lat": -3.7828283333333332,
   "lon": -32.36242333333333,
   "sog_kn": 5.3,
-  "cog_deg": 248,
-  "heading_deg": null,
+  "cog_deg": 242.2,
+  "heading_deg": 228,
   "seen_utc": "2026-12-28T12:42:21Z",
   "source": "foundation",
-  "sog_derived": true,
   "nav_status": 8,
-  "nav_status_utc": "2026-12-28T07:59:21Z"
+  "destination": "BR FEN",
+  "draught_m": 4.1,
+  "ais_src": "SAT",
+  "nav_status_utc": "2026-12-28T12:42:21Z"
  },
  "voyage": {
   "destination": "BR FEN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-28T09:23:00Z",
+  "heard_utc": "2026-12-28T12:42:21Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -46,30 +48,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-28T13:07:44Z",
+  "fetched_utc": "2026-12-28T13:15:52Z",
   "sea": {
    "wave_height_m": 1.66,
    "wave_direction_deg": 86,
    "wave_period_s": 7.75,
    "swell_height_m": 0.98,
-   "swell_period_s": 6.8,
-   "wind_wave_height_m": 0.84,
+   "swell_period_s": 6.65,
+   "wind_wave_height_m": 0.82,
    "sea_temp_c": 28.3,
-   "time_utc": "2026-12-28T13:00"
+   "time_utc": "2026-12-28T13:15"
   },
   "air": {
-   "temp_c": 27.6,
+   "temp_c": 27.4,
    "feels_c": 30.5,
-   "wind_ms": 7.95,
+   "wind_ms": 7.88,
    "gust_ms": 10.3,
    "wind_direction_deg": 120,
    "pressure_hpa": 1013.2,
-   "cloud_pct": 61,
+   "cloud_pct": 42,
    "precip_mm": 0.0,
-   "weather_code": 2,
-   "time_utc": "2026-12-28T13:00",
+   "weather_code": 1,
+   "time_utc": "2026-12-28T13:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-28T13:07:44Z"
+   "fetched_utc": "2026-12-28T13:15:52Z"
   }
  },
  "approach": {
@@ -92,8 +94,8 @@
   "daylight_hours": 12.3
  },
  "stats": {
-  "points": 1155,
-  "distance_nm": 6654.7,
+  "points": 1153,
+  "distance_nm": 6654.0,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
