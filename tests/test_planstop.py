@@ -54,7 +54,8 @@ def plan_points(lat, lon):
         pg.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="load")
         pg.wait_for_timeout(2500)
         pts = pg.evaluate("""() => { const out = [];
-            map.eachLayer(l => { if (l.getLatLngs && l.options.dashArray === "2,6")
+            map.eachLayer(l => { if (l.getLatLngs && (l.options.dashArray === "2,6"
+              || l.options.dashArray === "7,5"))
               out.push(...l.getLatLngs().flat(3).map(x => [x.lat, x.lng])); });
             return out; }""")
         b.close()
@@ -68,6 +69,12 @@ def has(pts, w):
 
 far = plan_points(-2.0, -30.3)
 near = plan_points(-3.725, -32.22)
+# 28 December 2026, 8.7 nm out and already "at" the port: the dashed run in and the plan
+# line's last approach point were both still drawn.
+inside = plan_points(-3.7548, -32.2894)
+for w in fen["waypoints"][1:] + [[fen["lat"], fen["lon"]]]:
+    if has(inside, w):
+        fails.append(f"8.7 nm out a line still runs to {w}")
 if not has(far, entry):
     fails.append(f"60 nm out the leg into Fernando de Noronha should be on the plan line")
 if has(near, entry):

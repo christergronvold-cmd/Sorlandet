@@ -1431,7 +1431,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "cc3de34f06";
+const BUILD = "67f494eed6";
 
 async function checkForNewBuild() {
   try {
@@ -3835,20 +3835,22 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   // update.py). Christer, 28 December 2026: "Tenker at vi også kan stoppe planlinjen
   // samtidig." Close in, the overview line is only something else drawn over the approach.
   const PLAN_STOP_NM = 15;
-  const closingOn = (!leg.inPort && leg.to && p.lat !== undefined
-                     && nm([p.lat, p.lon], [leg.to.lat, leg.to.lon]) < PLAN_STOP_NM)
-    ? leg.to : null;
+  // The port she is at counts too: inside its radius the page has her "at" it well before
+  // she is in, and that leg was still drawn (28 December 2026, under way at Noronha).
+  const legPort = leg.inPort || leg.to;
+  const closingOn = (legPort && p.lat !== undefined
+                     && nm([p.lat, p.lon], [legPort.lat, legPort.lon]) < PLAN_STOP_NM)
+    ? legPort : null;
   const routeLines = [[]];
   let routeLine = routeLines[0];
   const nearSame = (a, b) => a && b && Math.abs(a[0] - b[0]) < 1e-6
                                     && Math.abs(a[1] - b[1]) < 1e-6;
   ports.forEach(q => {
     if (q === closingOn) {
-      // Break the line here; the next leg starts from this port's last approach point.
-      const wps = q.waypoints || [];
+      // Break the line here; the next leg starts at its own first waypoint, so no stub
+      // runs from it back to this port's approach.
       routeLine = [];
       routeLines.push(routeLine);
-      if (wps.length) routeLine.push(wps[wps.length - 1]);
       return;
     }
     (q.waypoints || []).forEach(wp => {
@@ -3906,11 +3908,17 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
   // Measured to the end of the route itself rather than to a port object: the last point
   // of the route IS where it runs to, and it is available here, where the plan's leg is
   // not yet worked out.
-  const AHEAD_MIN_NM = 4.0;
+  //
+  // 15 nm since 28 December 2026, the distance the job stops working out a sailing course
+  // and the plan line drops the leg (PLAN_STOP_NM): "jeg ser fortsatt linjen inn til
+  // havnen?" Inside it the route is only the approach drawn on top of the port. The
+  // distance still comes from it (aheadFresh), only the line goes.
+  const AHEAD_MIN_NM = 15.0;
   const aheadEnd = ahead?.route?.length ? ahead.route[ahead.route.length - 1] : null;
   const aheadNearNm = (aheadEnd && p.lat !== undefined)
     ? nm([p.lat, p.lon], [aheadEnd[0], aheadEnd[1]]) : 999;
-  const drawAhead = ahead?.route?.length > 1 && aheadAgeH <= 6 && aheadNearNm > AHEAD_MIN_NM;
+  const aheadFresh = ahead?.route?.length > 1 && aheadAgeH <= 6;
+  const drawAhead = aheadFresh && aheadNearNm > AHEAD_MIN_NM;
   if (drawAhead) {
     const sailed = ahead.route_basis === "course";
     // She transmits whether she is under sail or under engine, and it changes what this
@@ -4048,7 +4056,7 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
         const planRun = legToRun([[legStart.lat, legStart.lon], ...(nextPort.waypoints || []),
                                   [nextPort.lat, nextPort.lon]], [p.lat, p.lon]);
         // One distance only, along the expected course when there is one (runAlongCourse).
-        const onCourse = !onward && drawAhead && ahead.to === nextPort.name
+        const onCourse = !onward && aheadFresh && ahead.to === nextPort.name
                          && runAlongCourse() != null;
         const toRun = onCourse ? runAlongCourse() : planRun;
         // The strip at the top shows this same figure. One computation, so the headline and
@@ -4937,7 +4945,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
                ? ` <span style="color:var(--muted)">(From ${declaredAnchor.lying_off.source}
                    — her satellite positions out here are hours apart and cannot show
                    it.)</span>` : ""}`
-          : `She has ${Math.round(drawAhead && ahead.to === camPort.name && runAlongCourse() != null
+          : `She has ${Math.round(aheadFresh && ahead.to === camPort.name && runAlongCourse() != null
                ? runAlongCourse() : off)} nm to run to ${camPort.name}, closing at
              ${N(closing)} knots${!timedFix() || minsOut > APPROACH_MIN
                ? ` — <b>near enough to be in shot</b>${timedFix() && isFinite(minsOut) && minsOut > 120
