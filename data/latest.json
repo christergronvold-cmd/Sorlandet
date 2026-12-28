@@ -2,21 +2,19 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-28T01:00:48Z",
+ "updated_utc": "2026-12-28T01:33:46Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "ais_src": "SAT",
-  "lat": -2.87731,
-  "lon": -31.23512,
+  "lat": -2.885745,
+  "lon": -31.245438333333333,
   "sog_kn": 5.5,
-  "cog_deg": 228.1,
-  "heading_deg": 219,
+  "cog_deg": 231,
+  "heading_deg": null,
+  "seen_utc": "2026-12-28T00:57:41Z",
+  "source": "foundation",
+  "sog_derived": true,
   "nav_status": 8,
-  "destination": "BR FEN",
-  "draught_m": 4.1,
-  "seen_utc": "2026-12-28T00:48:41Z",
-  "source": "vesselfinder",
   "nav_status_utc": "2026-12-28T00:48:41Z"
  },
  "voyage": {
@@ -48,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-28T00:57:15Z",
+  "fetched_utc": "2026-12-28T01:30:14Z",
   "sea": {
    "wave_height_m": 1.74,
-   "wave_direction_deg": 63,
+   "wave_direction_deg": 64,
    "wave_period_s": 8.85,
-   "swell_height_m": 0.92,
-   "swell_period_s": 11.3,
-   "wind_wave_height_m": 0.52,
+   "swell_height_m": 1.0,
+   "swell_period_s": 10.05,
+   "wind_wave_height_m": 0.5,
    "sea_temp_c": 28.3,
-   "time_utc": "2026-12-28T00:45"
+   "time_utc": "2026-12-28T01:30"
   },
   "air": {
-   "temp_c": 27.6,
+   "temp_c": 27.7,
    "feels_c": 30.2,
-   "wind_ms": 6.32,
-   "gust_ms": 8.4,
-   "wind_direction_deg": 112,
-   "pressure_hpa": 1012.7,
-   "cloud_pct": 86,
-   "precip_mm": 0.0,
-   "weather_code": 3,
-   "time_utc": "2026-12-28T00:45",
+   "wind_ms": 6.29,
+   "gust_ms": 8.3,
+   "wind_direction_deg": 115,
+   "pressure_hpa": 1012.4,
+   "cloud_pct": 89,
+   "precip_mm": 0.05,
+   "weather_code": 51,
+   "time_utc": "2026-12-28T01:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-28T00:57:15Z"
+   "fetched_utc": "2026-12-28T01:30:14Z"
   }
  },
  "approach": {
@@ -91,8 +89,8 @@
   "daylight_hours": 12.3
  },
  "stats": {
-  "points": 1141,
-  "distance_nm": 6567.2,
+  "points": 1143,
+  "distance_nm": 6568.0,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
