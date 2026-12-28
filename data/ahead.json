@@ -1,20 +1,20 @@
 {
- "generated_utc": "2026-12-28T12:20:33Z",
+ "generated_utc": "2026-12-28T12:28:41Z",
  "to": "Fernando de Noronha",
  "country": "Brazil",
- "distance_nm": 13.0,
- "direct_nm": 8.7,
+ "distance_nm": 11.8,
+ "direct_nm": 6.8,
  "route_basis": "direct",
  "under_engine": null,
- "winding": 1.5,
+ "winding": 1.72,
  "tacks": null,
- "speed_kn": 6.2,
- "vmg_kn": 6.94,
+ "speed_kn": 6.1,
+ "vmg_kn": 6.96,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
  "pace_basis": "reported",
  "reported": {
-  "kn": 6.2,
+  "kn": 6.1,
   "sog": 6.2,
   "cog": 245,
   "t": "2026-12-28T11:50:00Z",
@@ -22,11 +22,11 @@
   "hold_h": 6.0
  },
  "due_utc": "2026-12-29T12:00:00Z",
- "eta_utc": "2026-12-28T15:20:33Z",
+ "eta_utc": "2026-12-28T14:28:41Z",
  "route": [
   [
-   -3.7548,
-   -32.2894
+   -3.7656,
+   -32.3197
   ],
   [
    -3.72,
@@ -45,8 +45,8 @@
   {
    "hours": 0,
    "time_utc": "2026-12-28T12:00:00Z",
-   "lat": -3.7548,
-   "lon": -32.2894,
+   "lat": -3.7656,
+   "lon": -32.3197,
    "wind_ms": 8.14,
    "wind_dir": 118,
    "gust_ms": 10.5,
@@ -54,7 +54,7 @@
    "weather_code": 3,
    "wave_m": 1.68,
    "wave_dir": 86,
-   "wave_period_s": 7.75,
+   "wave_period_s": 7.8,
    "where": "sea"
   },
   {
@@ -172,8 +172,8 @@
   {
    "hours": 120,
    "time_utc": "2027-01-02T12:00:00Z",
-   "lat": -3.8227,
-   "lon": -32.4389,
+   "lat": -3.8179,
+   "lon": -32.4503,
    "wind_ms": 4.32,
    "wind_dir": 106,
    "gust_ms": 7.3,
@@ -188,24 +188,24 @@
   {
    "hours": 144,
    "time_utc": "2027-01-03T12:00:00Z",
-   "lat": -2.9627,
-   "lon": -34.4649,
+   "lat": -2.9578,
+   "lon": -34.4764,
    "wind_ms": 4.67,
    "wind_dir": 95,
    "gust_ms": 8.0,
    "temp_c": 27.2,
    "weather_code": 53,
-   "wave_m": 1.18,
-   "wave_dir": 64,
-   "wave_period_s": 7.95,
+   "wave_m": 1.16,
+   "wave_dir": 63,
+   "wave_period_s": 8.0,
    "where": "onward",
    "port": "Paramaribo"
   },
   {
    "hours": 168,
    "time_utc": "2027-01-04T12:00:00Z",
-   "lat": -2.1027,
-   "lon": -36.491,
+   "lat": -2.0978,
+   "lon": -36.5024,
    "wind_ms": 5.65,
    "wind_dir": 79,
    "gust_ms": 8.4,
@@ -219,6 +219,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-28T12:20:33Z",
+ "wind_fetched_utc": "2026-12-28T12:28:41Z",
  "wind_held": false
 }
