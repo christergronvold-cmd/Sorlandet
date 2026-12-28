@@ -1,102 +1,111 @@
 {
- "generated_utc": "2026-12-28T11:08:21Z",
+ "generated_utc": "2026-12-28T11:16:30Z",
  "to": "Fernando de Noronha",
  "country": "Brazil",
- "distance_nm": 198.3,
+ "distance_nm": 193.5,
  "direct_nm": 16.1,
  "route_basis": "course",
  "under_engine": false,
  "winding": 3.0,
  "tacks": [
   2,
-  3,
   4,
   5,
   6,
+  7,
   8,
+  9,
   10,
+  11,
   12,
   13,
   14,
   15,
   16
  ],
- "speed_kn": 20.6,
+ "speed_kn": 4.0,
  "vmg_kn": 6.86,
  "vmg_window_h": 24,
  "vmg_hold_h": 24.0,
- "pace_basis": "made good",
- "reported": null,
+ "pace_basis": "reported easing to the plan",
+ "reported": {
+  "kn": 4.0,
+  "sog": 6.0,
+  "cog": 256,
+  "t": "2026-12-28T10:47:00Z",
+  "by": "marinetraffic",
+  "hold_h": 6.0
+ },
  "due_utc": "2026-12-29T12:00:00Z",
- "eta_utc": "2026-12-28T21:08:21Z",
+ "eta_utc": "2026-12-29T12:16:30Z",
  "route": [
   [
    -3.7083,
    -32.1733
   ],
   [
-   -3.8635,
-   -32.209
+   -3.9586,
+   -32.3028
   ],
   [
-   -3.756,
-   -32.1276
+   -3.7976,
+   -32.2139
   ],
   [
-   -3.893,
-   -32.1978
+   -3.5967,
+   -32.0982
   ],
   [
-   -3.6704,
-   -32.1237
+   -3.6958,
+   -32.1447
   ],
   [
-   -3.8841,
-   -32.3006
+   -3.6283,
+   -32.0949
   ],
   [
-   -3.6626,
-   -32.2226
+   -3.8018,
+   -32.1697
   ],
   [
-   -3.5328,
-   -32.1175
+   -3.6408,
+   -32.0813
   ],
   [
-   -3.6864,
-   -32.162
+   -3.839,
+   -32.1622
   ],
   [
-   -3.8783,
-   -32.2084
+   -3.6133,
+   -32.0824
   ],
   [
-   -3.7653,
-   -32.134
+   -3.7995,
+   -32.1657
   ],
   [
-   -3.6216,
-   -32.0303
+   -3.6237,
+   -32.0826
   ],
   [
-   -3.8214,
-   -32.1626
+   -3.7363,
+   -32.1381
   ],
   [
-   -3.688,
-   -32.0732
+   -3.6589,
+   -32.079
   ],
   [
-   -3.8986,
-   -32.309
+   -3.8766,
+   -32.261
   ],
   [
-   -3.6246,
-   -32.2614
+   -3.6033,
+   -32.2135
   ],
   [
-   -3.8198,
-   -32.3476
+   -3.8301,
+   -32.3488
   ],
   [
    -3.835,
@@ -122,49 +131,47 @@
   {
    "hours": 6,
    "time_utc": "2026-12-28T17:00:00Z",
-   "lat": -3.6427,
-   "lon": -32.0443,
-   "wind_ms": 6.85,
-   "wind_dir": 122,
+   "lat": -3.8587,
+   "lon": -32.2476,
+   "wind_ms": 6.96,
+   "wind_dir": 125,
    "gust_ms": 9.1,
-   "temp_c": 27.8,
-   "weather_code": 1,
-   "wave_m": 1.64,
-   "wave_dir": 86,
-   "wave_period_s": 7.85,
+   "temp_c": 27.9,
+   "weather_code": 2,
+   "wave_m": 1.6,
+   "wave_dir": 89,
+   "wave_period_s": 7.6,
    "where": "sea"
   },
   {
    "hours": 12,
    "time_utc": "2026-12-28T23:00:00Z",
-   "lat": -3.835,
-   "lon": -32.41,
-   "wind_ms": 7.81,
-   "wind_dir": 120,
-   "gust_ms": 9.8,
-   "temp_c": 28.1,
+   "lat": -3.7227,
+   "lon": -32.1356,
+   "wind_ms": 7.87,
+   "wind_dir": 121,
+   "gust_ms": 9.9,
+   "temp_c": 28.3,
    "weather_code": 3,
-   "wave_m": 1.5,
-   "wave_dir": 85,
-   "wave_period_s": 7.65,
-   "where": "port",
-   "port": "Fernando de Noronha"
+   "wave_m": 1.56,
+   "wave_dir": 90,
+   "wave_period_s": 7.85,
+   "where": "sea"
   },
   {
    "hours": 24,
    "time_utc": "2026-12-29T11:00:00Z",
-   "lat": -3.835,
-   "lon": -32.41,
-   "wind_ms": 8.63,
-   "wind_dir": 115,
-   "gust_ms": 10.8,
+   "lat": -3.7521,
+   "lon": -32.3023,
+   "wind_ms": 8.62,
+   "wind_dir": 114,
+   "gust_ms": 10.9,
    "temp_c": 27.9,
    "weather_code": 3,
-   "wave_m": 1.66,
-   "wave_dir": 81,
-   "wave_period_s": 8.05,
-   "where": "port",
-   "port": "Fernando de Noronha"
+   "wave_m": 1.7,
+   "wave_dir": 87,
+   "wave_period_s": 8.25,
+   "where": "sea"
   },
   {
    "hours": 36,
@@ -249,8 +256,8 @@
   {
    "hours": 144,
    "time_utc": "2027-01-03T11:00:00Z",
-   "lat": -3.0058,
-   "lon": -34.3634,
+   "lat": -3.001,
+   "lon": -34.3748,
    "wind_ms": 4.62,
    "wind_dir": 95,
    "gust_ms": 8.0,
@@ -265,8 +272,8 @@
   {
    "hours": 168,
    "time_utc": "2027-01-04T11:00:00Z",
-   "lat": -2.1458,
-   "lon": -36.3894,
+   "lat": -2.1409,
+   "lon": -36.4009,
    "wind_ms": 5.87,
    "wind_dir": 81,
    "gust_ms": 8.1,
@@ -280,6 +287,6 @@
   }
  ],
  "wind_source": "open-meteo",
- "wind_fetched_utc": "2026-12-28T11:08:21Z",
+ "wind_fetched_utc": "2026-12-28T11:16:30Z",
  "wind_held": false
 }
