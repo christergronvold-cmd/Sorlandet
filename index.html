@@ -286,6 +286,7 @@
   @media (min-width:900px){
     .grid{grid-template-columns:repeat(4,1fr)}
     .card.plan, .card.board{grid-column:span 2}
+    .card.plan.wide{grid-column:1/-1}
   }
   /* Folding cards. <details> does this natively - keyboard, screen readers and find-in-page
      all work, and it needs no script to open and close. The script only remembers the
@@ -1431,7 +1432,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "67f494eed6";
+const BUILD = "c603f8b368";
 
 async function checkForNewBuild() {
   try {
@@ -5454,6 +5455,12 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
   // sunrise, sunset, daylight and moon went with the card. The in-port weather credit it
   // carried goes at the foot of the plan instead.
   planCard = planCard.replace(LOCAL_TIME_SLOT, localTimeRow);
+  // The plan takes half the row and "How rough is it?" the other half. In port there is no
+  // rough card, and the plan stood alone on the left half of the page (29 December 2026):
+  // alone, it takes the whole row like the cards around it.
+  const rough = roughCard(waiting ? null : air, sea, history, ahead,
+                          { lat: p.lat, lon: p.lon }, leg.inPort, airNote);
+  if (!rough) planCard = planCard.replace('class="card plan', 'class="card plan wide');
   if (noteHere) planCard = planCard.replace(/<\/div>(<\/details>)?$/, m => noteHere + m);
 
   // ---- the five figures, above the map
@@ -5523,8 +5530,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
     cameraCard,
     portInfoCard,
     planCard,
-    roughCard(waiting ? null : air, sea, history, ahead,
-              { lat: p.lat, lon: p.lon }, leg.inPort, airNote),
+    rough,
     keelCard(keel),
 
     progressCard,
