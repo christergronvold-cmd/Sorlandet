@@ -12,12 +12,16 @@ import http.server
 import json
 import shutil
 import socketserver
+import sys
 import tempfile
 import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mapopen import open_map  # noqa: E402
 
 LOCAL = ("http://127.0.0.1", "http://localhost")
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,6 +57,7 @@ errors = []
 with sync_playwright() as pw:
     br = pw.chromium.launch(args=["--no-sandbox"])
     pg = br.new_context(viewport={"width": 1280, "height": 1400}).new_page()
+    open_map(pg)
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
     pg.goto(URL, wait_until="load")

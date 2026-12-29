@@ -11,6 +11,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mapopen import open_map  # noqa: E402
+
 LOCAL = ("http://127.0.0.1", "http://localhost")
 ROOT = Path(__file__).resolve().parent.parent
 fails = []
@@ -37,6 +40,7 @@ threading.Thread(target=httpd.serve_forever, daemon=True).start()
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=["--no-sandbox"])
     pg = b.new_page(viewport={"width": 430, "height": 900})
+    open_map(pg)
     pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
     pg.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="load")
     pg.wait_for_timeout(2000)

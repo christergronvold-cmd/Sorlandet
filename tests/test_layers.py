@@ -15,6 +15,9 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mapopen import open_map  # noqa: E402
 LOCAL = ("http://127.0.0.1", "http://localhost")
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +47,7 @@ threading.Thread(target=httpd.serve_forever, daemon=True).start()
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=["--no-sandbox"])
     pg = b.new_page(viewport={"width": 1280, "height": 1000})
+    open_map(pg)
     # Tiles and the weather API are unreachable from here and irrelevant to this.
     # Nothing leaves the machine (as in test_lens): a live camera stream never lets
     # the page go idle on a slow line, and the tiles are beside the point.

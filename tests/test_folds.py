@@ -88,6 +88,12 @@ with sync_playwright() as pw:
     URL = f"http://127.0.0.1:{PORT}/index.html"
     pg.goto(URL, wait_until="networkidle")
     pg.wait_for_timeout(2500)
+    # In port there is no "How rough is it?" (roughCard leaves it out), and the page then
+    # shows the button that folds the map: from 29 December 2026 she lay at Noronha and
+    # this test, on the real data, asked for a card that is rightly not there.
+    in_port = pg.evaluate("() => !document.getElementById('mapfold').hidden")
+    if in_port:
+        MUST.pop("rough", None)
 
     cards = pg.evaluate("""() => [...document.querySelectorAll('#cards > *')]
         .filter(el => (el.querySelector('h2') || {}).textContent)
@@ -98,7 +104,7 @@ with sync_playwright() as pw:
     # Shut two of them, by the summary a reader would actually click, then come back.
     # Only the ones that are there: when a card does not fold at all the check below says
     # so in words, which is more use than a click that times out.
-    for key in ("rough", "progress"):
+    for key in [k for k in ("rough", "progress") if k in MUST]:
         where = f'details[data-fold="{key}"] > summary'
         if pg.locator(where).count():
             pg.click(where)
@@ -133,7 +139,7 @@ if early:
     fails.append(f"shut on a first visit, with nobody having asked: {early}")
 
 # The choice is per card, kept, and does not spill onto the others.
-for key in ("rough", "progress"):
+for key in [k for k in ("rough", "progress") if k in MUST]:
     if after.get(key) is not False:
         fails.append(f"{key} did not stay shut when the reader came back")
 for key in ("plan", "ahead"):

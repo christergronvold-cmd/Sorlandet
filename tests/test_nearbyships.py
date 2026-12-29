@@ -24,6 +24,9 @@ from datetime import timedelta
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mapopen import open_map  # noqa: E402
 LOCAL = ("http://127.0.0.1", "http://localhost")
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -334,6 +337,7 @@ with sync_playwright() as pw:
     br = pw.chromium.launch(args=["--no-sandbox"])
     ctx = br.new_context(viewport={"width": 1280, "height": 1400})
     pg = ctx.new_page()
+    open_map(pg)
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.on("request", lambda r: asked.append(r.url) if "nearby_ships" in r.url else None)
     # Nothing leaves the machine (as in test_lens): a live camera stream never lets
@@ -398,10 +402,12 @@ with sync_playwright() as pw:
     pg.evaluate("() => document.querySelectorAll('.nearby-ship')[0].dispatchEvent(new MouseEvent('click', {bubbles: true}))")
     pg.wait_for_timeout(300)
     popup = pg.evaluate("() => (document.querySelector('.leaflet-popup-content') || {}).textContent || ''")
-    for words in ("VOLCAN DE TAMASITE", "passenger", "14.0 kn", "course 272°", "12 min ago",
-                  "VesselFinder"):
+    for words in ("VOLCAN DE TAMASITE", "passenger", "14.0 kn", "course 272°", "VesselFinder"):
         if words not in popup:
             fails.append(f"the popup does not say {words!r}: {popup!r}")
+    # Twelve minutes old when the data was written; a slow run reads it a minute later.
+    if "12 min ago" not in popup and "13 min ago" not in popup:
+        fails.append(f"the popup does not say '12 min ago': {popup!r}")
     link = pg.evaluate("() => (document.querySelector('.leaflet-popup-content a') || {}).href || ''")
     if link != "https://www.vesselfinder.com/vessels/details/224000001":
         fails.append(f"the VesselFinder link is not to this ship's page: {link!r}")
@@ -454,12 +460,17 @@ with sync_playwright() as pw:
     c2 = br.new_context(viewport={"width": 1280, "height": 1400})
     c2.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });")
     p2 = c2.new_page()
+    open_map(p2)
     p2.on("pageerror", lambda e: errors.append("(no storage) " + str(e)))
     # Nothing leaves the machine (as in test_lens): a live camera stream never lets
     # the page go idle on a slow line, and the tiles are beside the point.
     p2.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
     p2.goto(URL, wait_until="load")
     p2.wait_for_timeout(2000)
+    # Without storage the map cannot be remembered open; in port, open it by its button.
+    if p2.is_visible("#mapfold"):
+        p2.click("#mapfold")
+        p2.wait_for_timeout(300)
     p2.click("#shipstoggle")
     p2.wait_for_timeout(600)
     if len(p2.evaluate(STATE)["markers"]) != 3:
@@ -469,6 +480,7 @@ with sync_playwright() as pw:
     # A phone: the bar wraps, and the row is still its own line, last, on screen.
     c3 = br.new_context(viewport={"width": 375, "height": 800})
     p3 = c3.new_page()
+    open_map(p3)
     # Nothing leaves the machine (as in test_lens): a live camera stream never lets
     # the page go idle on a slow line, and the tiles are beside the point.
     p3.route("**/*", lambda r: r.continue_() if r.request.url.startswith(LOCAL) else r.abort())
