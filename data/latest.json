@@ -2,25 +2,28 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-29T02:10:20Z",
+ "updated_utc": "2026-12-29T02:43:21Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": -3.8286933333333333,
-  "lon": -32.411275,
-  "sog_kn": null,
-  "cog_deg": null,
-  "heading_deg": null,
-  "seen_utc": "2026-12-29T00:57:30Z",
-  "source": "foundation",
+  "ais_src": "SAT",
+  "lat": -3.82869,
+  "lon": -32.41127,
+  "sog_kn": 0.7,
+  "cog_deg": 235.5,
+  "heading_deg": 140,
   "nav_status": 1,
-  "nav_status_utc": "2026-12-28T19:26:36Z"
+  "destination": "BR FEN",
+  "draught_m": 4.1,
+  "seen_utc": "2026-12-29T00:57:30Z",
+  "source": "vesselfinder",
+  "nav_status_utc": "2026-12-29T00:57:30Z"
  },
  "voyage": {
   "destination": "BR FEN",
   "eta_text": "13.12 10:00",
   "draught_m": 4.1,
-  "heard_utc": "2026-12-28T19:26:36Z",
+  "heard_utc": "2026-12-29T00:57:30Z",
   "log": [
    {
     "t": "2026-11-12T03:53:33Z",
@@ -45,30 +48,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-29T02:06:46Z",
+  "fetched_utc": "2026-12-29T02:39:49Z",
   "sea": {
    "wave_height_m": 1.4,
    "wave_direction_deg": 79,
-   "wave_period_s": 7.6,
+   "wave_period_s": 7.65,
    "swell_height_m": 0.92,
    "swell_period_s": 6.4,
-   "wind_wave_height_m": 0.68,
+   "wind_wave_height_m": 0.66,
    "sea_temp_c": 28.3,
-   "time_utc": "2026-12-29T02:00"
+   "time_utc": "2026-12-29T02:30"
   },
   "air": {
-   "temp_c": 27.8,
-   "feels_c": 30.0,
-   "wind_ms": 6.83,
-   "gust_ms": 8.9,
-   "wind_direction_deg": 113,
-   "pressure_hpa": 1013.3,
+   "temp_c": 27.9,
+   "feels_c": 30.1,
+   "wind_ms": 6.74,
+   "gust_ms": 8.8,
+   "wind_direction_deg": 114,
+   "pressure_hpa": 1013.0,
    "cloud_pct": 98,
    "precip_mm": 0.0,
    "weather_code": 3,
-   "time_utc": "2026-12-29T02:00",
+   "time_utc": "2026-12-29T02:30",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-29T02:06:46Z"
+   "fetched_utc": "2026-12-29T02:39:49Z"
   }
  },
  "approach": {
@@ -76,7 +79,7 @@
  },
  "sun": {
   "moon": {
-   "age_days": 19.6,
+   "age_days": 19.7,
    "illumination": 0.75,
    "phase": "waning gibbous"
   },
