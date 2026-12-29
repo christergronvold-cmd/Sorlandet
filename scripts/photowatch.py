@@ -4,7 +4,8 @@ Only tells. Nothing goes into the app, nothing is committed, nothing is download
 pupils are minors and the photos belong to whoever took them, so a person looks at each
 find and decides; at most the page links to a post, never copies it.
 
-Run by hand on the Mac (python3 is enough, no venv):
+Runs by itself on the Mac every three hours (see load_ports), or by hand (python3 is
+enough, no venv):
 
     python3 scripts/photowatch.py            # new finds since last run, with a Mac notification
     python3 scripts/photowatch.py --all      # everything that matches, seen or not
@@ -204,11 +205,24 @@ def notify(n, port):
                    check=False)
 
 
+# The Mac runs this every three hours from ~/Library/LaunchAgents/no.sorlandet.photowatch.plist,
+# from a copy in ~/Library/Application Support/SorlandetPhotowatch: macOS does not let a
+# background job read ~/Documents, where the repo is. That copy reads the ports from GitHub.
+PORTS_URL = "https://raw.githubusercontent.com/christergronvold-cmd/Sorlandet/main/data/ports.json"
+
+
+def load_ports():
+    try:
+        return json.loads((ROOT / "data" / "ports.json").read_text())
+    except OSError:
+        return get(PORTS_URL)
+
+
 def main(argv):
     show_all = "--all" in argv
     quiet = "--quiet" in argv
     now = datetime.now(timezone.utc)
-    ports = active_ports(json.loads((ROOT / "data" / "ports.json").read_text())["ports"], now.date())
+    ports = active_ports(load_ports()["ports"], now.date())
     if not ports:
         print("Hun er ikke i nærheten av noen havn nå, så det er ingenting å lete etter.")
         return 0
