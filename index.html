@@ -235,6 +235,16 @@
   .big .sky{font-size:23px; vertical-align:-1px}
   .arrow{display:inline-block; color:var(--accent)}
   .card.wide{grid-column:1/-1}
+  /* The key for the wind and rain colours, in the bottom-left corner of the map. */
+  #heatkey{position:absolute; left:8px; bottom:8px; z-index:500; pointer-events:none;
+    background:rgba(255,255,255,.88); color:#223; border-radius:8px; padding:5px 8px;
+    font-size:11px; line-height:1.3; box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  #heatkey[hidden]{display:none}
+  #heatkey .hk{display:flex; align-items:center; gap:6px}
+  #heatkey .hk + .hk{margin-top:5px}
+  #heatkey .hk b{width:30px}
+  #heatkey i{display:block; width:120px; height:8px; border-radius:4px}
+  #heatkey p{display:flex; justify-content:space-between; margin:1px 0 0; color:#556; font-size:10px}
   /* The port fact card: the photo beside the text where there is room, above it on a phone. */
   .portinfo{display:grid; grid-template-columns:minmax(0,240px) 1fr; gap:14px; align-items:start}
   .portinfo figure{margin:0}
@@ -387,10 +397,8 @@
     padding:0; margin:0; border-radius:0; box-shadow:none}
   /* An empty list must not pass for a fault: say it plainly, in a colour that is read. */
   .windbar .barhead .note.empty{color:#9a5b00; font-weight:600; font-size:12.5px}
-  .ships-empty{max-width:240px; font-size:13px; line-height:1.4}
   .ship-photo{display:block; margin:0 0 6px}
   .ship-photo img{display:block; width:220px; height:165px; object-fit:cover; border-radius:6px; background:#dde6ec}
-  .nearby-ship svg{overflow:visible; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
   /* Now sits to the LEFT of the slider and is always present. It used to appear only once
      you had moved away from now, which both hid the way back and reflowed the whole bar at
      the moment you were trying to aim at. */
@@ -508,15 +516,15 @@
   <div id="map"></div>
 
   <div class="windbar" id="windbar" hidden>
-    <!-- One heading over the whole bar, and every layer of the map under it - the ships
-         around her first, then the weather. -->
-    <div class="barhead"><h3>Around her</h3>
-      <span class="note" id="shipsnote" hidden></span></div>
-    <button id="shipstoggle" aria-pressed="false"
-            title="Other ships within about 30 nm of her, as the job last heard them on AIS">Ships</button>
+    <!-- One heading over the whole bar, and every layer of the map under it. The Ships
+         layer was taken off on 29 December 2026: out on the ocean there was never anyone
+         near her to show. -->
+    <div class="barhead"><h3>Around her</h3></div>
     <button id="windtoggle" class="on" title="Show or hide the wind arrows">Wind ✓</button>
+    <button id="windheattoggle" title="Colour the sea by how hard the wind blows">Wind colour</button>
     <button id="wavetoggle" title="Show or hide the wave forecast">Waves</button>
     <button id="weathertoggle" class="on" title="Show or hide sky and temperature">Weather ✓</button>
+    <button id="raintoggle" title="Show where it rains, and how hard" hidden>Rain</button>
     <button id="sattoggle" title="Swap the map for the actual satellite picture of her weather">Satellite</button>
     <button id="playbtn" title="Play the last two days">▶</button>
     <label for="windtime" title="Which hour of weather the arrows show - not when the position last came in">Weather</label>
@@ -1420,7 +1428,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "44c24d5a3e";
+const BUILD = "6fa73481d4";
 
 async function checkForNewBuild() {
   try {
@@ -1651,7 +1659,8 @@ let gridData = { wind: null, waves: null };
 // for where she actually is. The button is still there for whoever wants it.
 // The buttons in the markup must agree with this: `class="on"` and a tick on each one that
 // starts true.
-let gridIndex = 0, show = { wind: true, waves: false, weather: true, sat: false };
+let gridIndex = 0, show = { wind: true, waves: false, weather: true, sat: false,
+                            windheat: false, rain: false };
 
 // ---------------------------------------------------------------- satellite imagery
 // NASA's Global Imagery Browse Services serves the actual pictures, free and without a
@@ -1937,6 +1946,7 @@ const GlyphLayer = L.Layer.extend({
     const ctx = this._c.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size.x, size.y);
+    drawHeat(ctx, this._map, size);
     drawGlyphs(ctx, this._map, size);
   }
 });
@@ -2457,6 +2467,188 @@ function sampleField(grid, lat, lon, i, keys, extras = []) {
   return out;
 }
 
+// ---- colour under the glyphs: wind strength and rain
+//
+// "Kan vi få opp en type heatmap over vind på kartet? som beveger seg med slider vi har
+// med tid? Vind og regn kanskje?" (29 December 2026). The same grid and the same hour as
+// the arrows, read at every few pixels and drawn as a soft wash under them. It is drawn on
+// a canvas a few times smaller than the map and scaled up with smoothing, which both keeps
+// it cheap on a phone and gives the gradual edges a field of weather actually has - the
+// grid is 40 nm a cell, and sharp edges would claim a precision it does not have.
+const HEAT_STEP_PX = 8;
+// m/s. Calm blue, a fresh breeze green, near gale orange, gale red, storm purple - roughly
+// the Beaufort steps a sailor would name.
+const WIND_STOPS = [[0, [69, 117, 180]], [3, [116, 173, 209]], [5.5, [116, 196, 118]],
+                    [8, [254, 224, 104]], [11, [253, 141, 60]], [14, [227, 26, 28]],
+                    [20, [128, 0, 100]]];
+const WIND_ALPHA = 0.55;
+// mm in the hour, in the colours of a rain radar - "kan vi få det til sånn?" with a radar
+// picture beside it (29 December 2026): nothing where it is dry, green for light rain,
+// yellow, orange and red as it gets heavier. It fades in from nothing rather than starting
+// at an edge, so a shower has the soft rim a radar shows.
+const RAIN_STOPS = [[0.05, [60, 170, 60], 0], [0.3, [60, 180, 60], 0.62], [1, [30, 140, 40], 0.72],
+                    [2.5, [235, 220, 60], 0.78], [5, [245, 150, 40], 0.82], [10, [220, 40, 40], 0.86],
+                    [20, [190, 40, 160], 0.9]];
+
+function ramp(stops, v) {
+  if (v <= stops[0][0]) return [...stops[0][1], stops[0][2]];
+  for (let k = 1; k < stops.length; k++) {
+    const [b, cb, ab] = stops[k];
+    if (v <= b) {
+      const [a, ca, aa] = stops[k - 1], f = (v - a) / (b - a);
+      return [0, 1, 2].map(j => ca[j] + (cb[j] - ca[j]) * f)
+        .concat(aa == null ? undefined : aa + (ab - aa) * f);
+    }
+  }
+  const last = stops[stops.length - 1];
+  return [...last[1], last[2]];
+}
+
+// One number at a place and hour, by the same inverse-distance weighting the arrows use,
+// and how far that place is from the nearest cell in cell widths - so the wash can fade out
+// at the edge of the grid instead of stopping in a hard square.
+//
+// The cells are put in buckets a cell wide, so a pixel looks only at the cells round it:
+// the belt along her route has over three hundred, and the wash reads some ten thousand
+// pixels on every pan. `i` may fall between two time steps (the belt is three-hourly
+// under an hourly slider); the two neighbours are then blended.
+function heatLookup(grid) {
+  if (grid.__hlut) return grid.__hlut;
+  const lut = fieldLookup(grid);
+  if (!lut) return null;
+  const step = Math.sqrt(lut.reach2) / 2.5, kx = lut.kx, buckets = new Map();
+  const key = (a, b) => a + "," + b;
+  for (const c of lut.cells) {
+    const k = key(Math.floor(c.lat / step), Math.floor(c.lon * kx / step));
+    if (!buckets.has(k)) buckets.set(k, []);
+    buckets.get(k).push(c);
+  }
+  grid.__hlut = { lut, step, kx, buckets, key };
+  return grid.__hlut;
+}
+
+function sampleScalar(grid, lat, lon, i, key) {
+  const H = heatLookup(grid);
+  if (!H) return null;
+  const { lut, step, kx, buckets } = H;
+  const i0 = Math.floor(i), f = i - i0;
+  const at = c => {
+    const a = c[key]?.[i0];
+    if (f === 0 || a == null) return a;
+    const b = c[key]?.[i0 + 1];
+    return b == null ? a : a + (b - a) * f;
+  };
+  const here = { lat, lon }, near = [];
+  const bi = Math.floor(lat / step), bj = Math.floor(lon * kx / step);
+  for (let di = -3; di <= 3; di++) {
+    for (let dj = -3; dj <= 3; dj++) {
+      for (const c of buckets.get(H.key(bi + di, bj + dj)) || []) {
+        const g = lut.d2(here, c);
+        if (g > lut.reach2) continue;
+        const v = at(c);
+        if (v == null) continue;
+        near.push({ g, v });
+      }
+    }
+  }
+  if (!near.length) return null;
+  near.sort((a, b) => a.g - b.g);
+  let sum = 0, wsum = 0;
+  for (const { g, v } of near.slice(0, 4)) {
+    const w = 1 / Math.max(g, 1e-12);
+    sum += w * v; wsum += w;
+  }
+  return { v: sum / wsum, cells: Math.sqrt(near[0].g) / step };
+}
+
+// The belt along her route (data/routewx.json, see scripts/routewx.py): her wake two days
+// back and the way to the next port, three-hourly. Fetched only once somebody turns the
+// colours on - most readers never do, and it is the biggest file the map has.
+let ROUTEWX = null, routewxAsked = false;
+function wantRouteWx() {
+  if (routewxAsked || !(show.windheat || show.rain)) return;
+  routewxAsked = true;
+  fetch("data/routewx.json?v=" + Date.now()).then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.cells && d.cells.length) { ROUTEWX = d; drawGrids(); } })
+    .catch(() => {});
+}
+
+// Which grid paints the hour the slider is on, and where in it: the belt when it reaches
+// that hour, otherwise the map's own grid.
+function heatSource() {
+  const t = (gridData.wind || gridData.waves)?.times?.[gridIndex];
+  if (ROUTEWX && t) {
+    const ms = Date.parse(t + "Z"), times = ROUTEWX.times;
+    const t0 = Date.parse(times[0] + "Z"), dt = (ROUTEWX.step_hours || 3) * 36e5;
+    const x = (ms - t0) / dt;
+    if (x >= 0 && x <= times.length - 1) return { grid: ROUTEWX, i: x };
+  }
+  return gridData.wind ? { grid: gridData.wind, i: gridIndex } : null;
+}
+
+let heatCanvas = null;
+function drawHeat(ctx, map, size) {
+  const src = heatSource();
+  const grid = src && src.grid, i = src && src.i;
+  const layers = [];
+  if (grid && show.windheat) layers.push({ key: "ws", stops: WIND_STOPS, alpha: WIND_ALPHA });
+  if (grid && show.rain) layers.push({ key: "pr", stops: RAIN_STOPS });
+  heatKey(layers);
+  if (!layers.length) return;
+  const w = Math.ceil(size.x / HEAT_STEP_PX) + 1, h = Math.ceil(size.y / HEAT_STEP_PX) + 1;
+  heatCanvas = heatCanvas || document.createElement("canvas");
+  heatCanvas.width = w; heatCanvas.height = h;
+  const hc = heatCanvas.getContext("2d");
+  const ll = [];
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) ll.push(map.containerPointToLatLng([x * HEAT_STEP_PX, y * HEAT_STEP_PX]));
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  for (const L of layers) {
+    const img = hc.createImageData(w, h), px = img.data;
+    for (let k = 0; k < ll.length; k++) {
+      const s = sampleScalar(grid, ll[k].lat, ll[k].lng, i, L.key);
+      if (!s) continue;
+      if (L.key === "pr" && s.v < 0.05) continue;
+      const [r, g, b, a] = ramp(L.stops, s.v);
+      // Full strength within a cell width of a forecast point, gone by 2.2 - the arrows
+      // reach 2.5 - so the grid's square edge does not show as a hard line.
+      const edge = Math.max(0, Math.min(1, (2.2 - s.cells) / 1.2));
+      px[k * 4] = r; px[k * 4 + 1] = g; px[k * 4 + 2] = b;
+      px[k * 4 + 3] = 255 * (L.alpha ?? a) * edge;
+    }
+    hc.putImageData(img, 0, 0);
+    ctx.drawImage(heatCanvas, 0, 0, w, h, 0, 0, w * HEAT_STEP_PX, h * HEAT_STEP_PX);
+  }
+  ctx.restore();
+}
+
+// The key in the corner of the map, for whichever washes are on.
+function heatKey(layers) {
+  let el = document.getElementById("heatkey");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "heatkey";
+    document.getElementById("map").appendChild(el);
+  }
+  el.hidden = !layers.length;
+  if (!layers.length) return;
+  // Wind on a straight scale, so the marks under it can be evenly spaced; rain's steps are
+  // spread evenly and each one is labelled, since 0.1 and 5 mm on one straight line would
+  // squeeze all the rain anyone sees into the first few pixels.
+  const top = stops => stops[stops.length - 1][0];
+  const bar = (stops, alpha, even) => `linear-gradient(90deg, ${stops.map(([v, c, a], k) =>
+    `rgba(${c.join(",")},${Math.min(1, (alpha ?? a) + 0.25)}) ${
+      Math.round(100 * (even ? k / (stops.length - 1) : v / top(stops)))}%`).join(", ")})`;
+  const row = (name, stops, alpha, marks, even) => `<div class="hk"><b>${name}</b><div>
+      <i style="background:${bar(stops, alpha, even)}"></i>
+      <p>${marks.map(m => `<span>${m}</span>`).join("")}</p></div></div>`;
+  el.innerHTML = layers.map(L => L.key === "ws"
+    ? row("Wind", WIND_STOPS, WIND_ALPHA, ["0", "5", "10", "15", "20 m/s"])
+    : row("Rain", RAIN_STOPS.slice(1), null, ["light", "1", "2.5", "5", "10", "20 mm/h"], true)).join("");
+}
+
 // An even lattice of sample points, so density is a display decision rather than an
 // accident of where the forecast happened to be sampled.
 //
@@ -2625,6 +2817,10 @@ function setupGrids(wind, waves) {
   const slider = document.getElementById("windtime");
   const times = (wind || waves)?.times || [];
   bar.hidden = false;                        // the grid can always be fetched for the map
+  // Rain came into the grid on 29 December 2026; a grid written before that has none, and
+  // neither has met.no's fallback grid. No rain in the file, no Rain button.
+  document.getElementById("raintoggle").hidden =
+    !(wind && (wind.cells || []).some(c => Array.isArray(c.pr)));
   if (!times.length) return;
   slider.max = times.length - 1;
   gridIndex = (gridPinned && selectedTime) ? indexForTime(times, selectedTime)
@@ -2669,12 +2865,24 @@ document.getElementById("windtime").addEventListener("input", e => {
 });
 [["windtoggle", "wind", "Wind"], ["wavetoggle", "waves", "Waves"],
  ["weathertoggle", "weather", "Weather"],
+ ["windheattoggle", "windheat", "Wind colour"], ["raintoggle", "rain", "Rain"],
  ["sattoggle", "sat", "Satellite"]].forEach(([id, key, label]) => {
   document.getElementById(id).addEventListener("click", e => {
     show[key] = !show[key];
     e.target.classList.toggle("on", show[key]);
     e.target.textContent = show[key] ? `${label} ✓` : label;
+    // Wind colour and rain share the greens, so on top of each other neither can be read:
+    // one at a time.
+    const other = { windheat: ["raintoggle", "rain", "Rain"],
+                    rain: ["windheattoggle", "windheat", "Wind colour"] }[key];
+    if (other && show[key] && show[other[1]]) {
+      show[other[1]] = false;
+      const b = document.getElementById(other[0]);
+      b.classList.remove("on");
+      b.textContent = other[2];
+    }
     if (key === "sat") { drawSatellite(); return; }
+    wantRouteWx();
     drawGrids();
   });
 });
@@ -3059,163 +3267,6 @@ function indexForTime(times, isoTime) {
 }
 
 let layers = [];
-// ------------------------------------------------------------------- around her
-// Other ships near her, drawn on the same map. The job listens to aisstream.io for a
-// minute at the end of each round, for everything inside a box about thirty miles round
-// her, and writes what it heard to data/nearby_ships.json; the page only reads that file,
-// and only while the Ships button is on. aisstream hears through shore stations, so in
-// port and along a coast there are many and well out at sea there may be none - the note
-// beside the button says how many, and how long ago.
-//
-// Each ship is drawn where it was heard, turned to its course. A position goes stale: a
-// ship doing twelve knots is six miles on from a fix half an hour old, so the popup says
-// how old each one is, and anything heard more than two hours ago is not drawn at all.
-const SHIPS_KEY = "sorlandet.ships";
-const SHIPS_MAX_AGE_H = 2;
-// A ship lying still is drawn for a day: in Las Palmas aisstream hears a moored ship only
-// now and then, and a ship at a quay is where she was. Older than two hours, she is drawn
-// fainter, and the popup says how long ago she was heard.
-const SHIPS_STILL_MAX_AGE_H = 24;
-const SHIPS_STILL_KN = 0.5;
-const shipStill = x => x.sog != null && x.sog < SHIPS_STILL_KN;
-let shipsOn = false, shipsLayer = null, shipsMem = false;
-try { shipsOn = localStorage.getItem(SHIPS_KEY) === "1"; } catch { shipsOn = shipsMem; }
-
-const SHIPS_CREDIT = 'Ships: <a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a>'
-  + ' · <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'
-  + ' · AIS data from Pelyr (<a href="https://pelyr.com" target="_blank" rel="noopener">pelyr.com</a>), Pelyr Data Licence 2.0';
-
-// Big enough to find and to tap, and a colour nothing else on the map uses. They began
-// at 18 px and grey and sank among the sea marks ("Skipene er veldig små"); at 28 px and
-// dark they were still hard to tell from the cranes and bollards on the quays ("vanskelig
-// å skille de fra land installasjoner"). So: 34 px, and pink like VesselFinder's ships -
-// with a dark outer edge under the white one, because the quays on this map are a pale
-// pink themselves and a pink hull needs a line round it to stand off them. The bow
-// points the way she heads; a ship with no known direction is a plain dot.
-const NEARBY_PX = 34;
-const NEARBY_FILL = "#f0359a";
-const NEARBY_EDGE = "#5a0f36";
-const nearbyIcon = deg => {
-  const known = deg !== null && deg !== undefined && isFinite(deg);
-  const z = NEARBY_PX, c = z / 2;
-  const hull = "M14 2 C18 6 20 10 20 14 L20 25 L8 25 L8 14 C8 10 10 6 14 2 Z";
-  return L.divIcon({
-    className: "nearby-ship",
-    html: `<svg width="${z}" height="${z}" viewBox="0 0 28 28"${
-        known ? ` style="transform:rotate(${deg}deg)"` : ""}>
-      ${known
-        ? `<path d="${hull}" fill="none" stroke="${NEARBY_EDGE}" stroke-width="4" stroke-linejoin="round"/>
-           <path d="${hull}" fill="${NEARBY_FILL}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>`
-        : `<circle cx="14" cy="14" r="7" fill="none" stroke="${NEARBY_EDGE}" stroke-width="4"/>
-           <circle cx="14" cy="14" r="7" fill="${NEARBY_FILL}" stroke="#fff" stroke-width="1.6"/>`}
-    </svg>`,
-    iconSize: [z, z], iconAnchor: [c, c], popupAnchor: [0, -c + 5]
-  });
-};
-
-function shipAge(t) {
-  const m = (Date.now() - Date.parse(t)) / 6e4;
-  if (!isFinite(m)) return "time unknown";
-  if (m < 1) return "just now";
-  if (m < 90) return `${Math.round(m)} min ago`;
-  return `${(m / 60).toFixed(1)} h ago`;
-}
-
-function drawShips(file) {
-  if (shipsLayer) { shipsLayer.remove(); shipsLayer = null; }
-  map.attributionControl.removeAttribution(SHIPS_CREDIT);
-  const note = document.getElementById("shipsnote");
-  if (!shipsOn) { note.hidden = true; return; }
-  map.attributionControl.addAttribution(SHIPS_CREDIT);
-  const fresh = ((file && file.ships) || []).filter(x =>
-    x && x.lat != null && x.lon != null
-      && (Date.now() - Date.parse(x.t)) / 36e5 <= (shipStill(x) ? SHIPS_STILL_MAX_AGE_H : SHIPS_MAX_AGE_H));
-  shipsLayer = L.layerGroup(fresh.map(x => {
-    const deg = x.heading != null ? x.heading : x.cog;
-    return L.marker([x.lat, x.lon], { icon: nearbyIcon(x.sog > 0.5 || x.heading != null ? deg : null),
-                                      zIndexOffset: -200, keyboard: false,
-                                      opacity: (Date.now() - Date.parse(x.t)) / 36e5 > SHIPS_MAX_AGE_H ? 0.55 : 1 })
-      // A ship at the quay still reports a course over ground - 201° for one lying in
-      // Las Palmas at 0.0 kn - and it means nothing. Under half a knot she is lying still.
-      // AIS carries no photograph, so the picture, owner and history are a link away, on
-      // VesselFinder's page for that MMSI.
-      .bindPopup((/^[A-Za-z0-9-]+$/.test(x.pic || "")
-          ? `<a class="ship-photo" href="https://www.vesselfinder.com/vessels/details/${encodeURIComponent(x.mmsi)}"`
-            + ` target="_blank" rel="noopener"><img src="https://static.vesselfinder.net/ship-photo/${x.pic}/1"`
-            + ` alt="" loading="lazy" onerror="this.parentNode.remove()"></a>` : "")
-        + `<b>${x.name || `MMSI ${x.mmsi}`}</b>${x.type ? `<br>${x.type}` : ""}`
-        + `<br>${x.sog == null ? "speed unknown"
-                 : x.sog < 0.5 ? "lying still"
-                 : `${N(x.sog)} kn${x.cog != null ? ` · course ${Math.round(x.cog)}°` : ""}`}`
-        + `<br><span style="color:var(--muted)">position ${shipAge(x.t)} · MMSI ${x.mmsi}</span>`
-        + `<br><a href="https://www.vesselfinder.com/vessels/details/${encodeURIComponent(x.mmsi)}"`
-        + ` target="_blank" rel="noopener">${x.pic ? "More" : "Photo and details"} on VesselFinder</a>`
-        + `<br><span style="color:var(--muted);font-size:11px">Ships: aisstream.io · Open Waters AIS · Pelyr</span>`);
-  })).addTo(map);
-  note.hidden = false;
-  const when = file && file.generated_utc ? shipAge(file.generated_utc) : null;
-  // None heard is not none there. Out past the islands on 5 December the list went to
-  // nought while VesselFinder showed a dozen ships round her, and at anchor off Mindelo
-  // on 14 December aisstream, Open Waters and Pelyr all answered and none heard a single
-  // ship: the free networks have no receiver there. An empty sea under the button looked
-  // like a fault ("viser fortsatt ingen skip"), so say which networks were asked, that
-  // none of them reaches her here, and where the ships can be seen.
-  const vf = `<a href="https://www.vesselfinder.com/vessels/details/257165000" target="_blank"
-    rel="noopener">VesselFinder</a>`;
-  const asked = file && file.by_source ? Object.keys(file.by_source).map(shipNet) : [];
-  const askedText = asked.length ? asked.join(", ").replace(/, ([^,]*)$/, " and $1") : "the free AIS networks";
-  const empty = !!file && !fresh.length;
-  note.classList.toggle("empty", empty);
-  note.innerHTML = !file ? "no ship list yet"
-    : fresh.length
-      ? `${fresh.length} ship${fresh.length === 1 ? "" : "s"} heard${when ? `, ${when}` : ""}`
-      : `No ships heard here${when ? ` (${when})` : ""} \u2014 none of the free receivers
-         (${askedText}) reaches her where she is now. ${vf} shows the ships round her.`;
-  return empty ? { askedText, vf, when } : null;
-}
-
-// The networks by the names people know them by.
-const shipNet = s => ({ "aisstream.io": "aisstream", "openwaters.io": "Open Waters",
-                        "pelyr.com": "Pelyr" })[s] || s;
-
-// Said once on the map too, when someone turns the ships on and there are none, so the
-// answer is where they are looking rather than in small print under the map.
-function sayNoShips(e) {
-  if (!e || !map) return;
-  L.popup({ className: "ships-empty", autoClose: true, closeOnClick: true })
-    .setLatLng(map.getCenter())
-    .setContent(`<b>No other ships heard here</b><br>None of the free AIS receivers
-      (${e.askedText}) reaches her where she is now${e.when ? `; last asked ${e.when}` : ""}.
-      ${e.vf} shows the ships round her.`)
-    .openOn(map);
-}
-
-async function refreshShips(clicked = false) {
-  if (!shipsOn) { drawShips(null); return; }
-  const file = await fetch("data/nearby_ships.json?t=" + Date.now())
-    .then(r => r.ok ? r.json() : null).catch(() => null);
-  if (!shipsOn) return;
-  const empty = drawShips(file);
-  if (clicked) sayNoShips(empty);
-}
-
-(() => {
-  const btn = document.getElementById("shipstoggle");
-  const paint = () => {
-    btn.classList.toggle("on", shipsOn);
-    btn.setAttribute("aria-pressed", String(shipsOn));
-    btn.textContent = shipsOn ? "Ships ✓" : "Ships";
-  };
-  paint();
-  btn.addEventListener("click", () => {
-    shipsOn = !shipsOn;
-    shipsMem = shipsOn;
-    try { localStorage.setItem(SHIPS_KEY, shipsOn ? "1" : "0"); } catch {}
-    paint();
-    refreshShips(true);
-  });
-})();
-
 // A camera with a "probe" is shown only while the job has found it answering (6 Dec 2026:
 // the Mindelo server was down a week before she was due). No word yet means hidden.
 function hideDownCameras(plan, status) {
@@ -3417,6 +3468,8 @@ async function load() {
   hideDownCameras(plan, camStatus);
   render(latest, track, plan, history, ahead, wakeFile, courseFile, orbitFile, shoreFile,
          pendingFile, movesFile);
+  routewxAsked = false;          // a fresh copy with every reload, if the colours are on
+  wantRouteWx();
   setupGrids(wind, waves);
   setTimeout(checkForNewBuild, 4000);      // and quietly check we are not a stale copy
   // ?countcheck swaps the count for a diagnosis of why it is what it is.
@@ -5420,9 +5473,6 @@ function refreshEvery() {
 (function scheduleLoad() {
   setTimeout(() => load().catch(console.error).finally(scheduleLoad), refreshEvery());
 })();
-// The ship list is its own file, read only while the Ships button is on.
-refreshShips();
-setInterval(() => { if (shipsOn) refreshShips(); }, 5 * 60 * 1000);
 </script>
 </body>
 </html>

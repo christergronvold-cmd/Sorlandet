@@ -2505,7 +2505,7 @@ def _grid_from_open_meteo(lat: float, lon: float, kind: str) -> dict | None:
     lats, lons = grid_around(lat, lon)
     base, fields = (
         ("https://api.open-meteo.com/v1/forecast?",
-         "wind_speed_10m,wind_direction_10m,weather_code,temperature_2m")
+         "wind_speed_10m,wind_direction_10m,weather_code,temperature_2m,precipitation")
         if kind == "wind" else
         ("https://marine-api.open-meteo.com/v1/marine?", "wave_height,wave_direction,wave_period")
     )
@@ -2540,7 +2540,9 @@ def _grid_from_open_meteo(lat: float, lon: float, kind: str) -> dict | None:
                 continue
             cell = {"ws": _series(speed, idx, 1), "wd": _series(direction, idx, None),
                     "wc": _series(h.get("weather_code") or [], idx, None),
-                    "t2": _series(h.get("temperature_2m") or [], idx, 0)}
+                    "t2": _series(h.get("temperature_2m") or [], idx, 0),
+                    # mm in the hour, for the rain colour on the map (29 December 2026)
+                    "pr": _series(h.get("precipitation") or [], idx, 1)}
         else:
             height, direction = h.get("wave_height") or [], h.get("wave_direction") or []
             period = h.get("wave_period") or []
@@ -4906,6 +4908,36 @@ def build_portdays() -> None:
               file=sys.stderr)
 
 
+def build_routewx(lat: float, lon: float, points: list) -> None:
+    """Wind and rain along her wake and on to the next port, for the colours on the map -
+    see routewx.py. Some 300 points every six hours, or at once when the next port changes."""
+    try:
+        import routewx
+        plan = read_json(DATA / "ports.json", {}) or {}
+        port = next_port(plan.get("ports") or [], points)
+        if not port:
+            return
+        since = now_utc() - timedelta(hours=routewx.PAST_H)
+        wake = []
+        for q in points or []:
+            try:
+                if parse_iso(q["t"]) >= since and q.get("lat") is not None:
+                    wake.append((float(q["lat"]), float(q["lon"])))
+            except (KeyError, ValueError, TypeError):
+                continue
+        wake = wake[::max(1, len(wake) // 40)]
+        goal = (float(port["lat"]), float(port["lon"]))
+        ahead = sea_route((lat, lon), goal) or [(lat, lon), goal]
+        path = wake + [(lat, lon)] + [tuple(p) for p in ahead]
+        old = read_json(DATA / "routewx.json", None)
+        new = routewx.refresh(path, port["name"], now_utc(), old, get_json)
+        if new:
+            write_json(DATA / "routewx.json", new, compact=True)
+    except Exception as exc:
+        print(f"  ! route weather failed ({type(exc).__name__}: {exc}) - keeping what we had",
+              file=sys.stderr)
+
+
 def build_orbit(points: list) -> None:
     try:
         import orbithunter
@@ -6884,6 +6916,7 @@ def main() -> int:
     build_ahead(lat, lon, position.get("sog_kn"), points)
     if not demo:
         build_portdays()
+        build_routewx(lat, lon, points)
     build_orbit(points)
     build_shore()
     build_pending(capture_latest())
