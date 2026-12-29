@@ -4894,17 +4894,6 @@ SILENCE_HOURS = float(os.environ.get("SILENCE_HOURS", "6"))
 ORBIT_EVERY_MIN = float(os.environ.get("ORBIT_EVERY_MIN", "55"))
 
 
-def build_keel() -> None:
-    """The seabed along this leg and the nearest Argo robot - see keel.py."""
-    try:
-        import keel
-        keel.DATA = DATA
-        keel.refresh()
-    except Exception as exc:
-        print(f"  ! keel failed ({type(exc).__name__}: {exc}) - keeping what we had",
-              file=sys.stderr)
-
-
 def build_portdays() -> None:
     """Forecast for the stay and the exchange rate, for the port she is nearly at - see
     portdays.py. Two small calls at most, and only in the days around a port call."""
@@ -6894,7 +6883,6 @@ def main() -> int:
     build_course(lat, lon, points, position.get("cog_deg"), position.get("sog_kn"))
     build_ahead(lat, lon, position.get("sog_kn"), points)
     if not demo:
-        build_keel()               # reads the route build_ahead has just written
         build_portdays()
     build_orbit(points)
     build_shore()

@@ -43,7 +43,7 @@ for name in ("collect_from_barentswatch", "collect_from_pelyr", "collect_from_ai
              "capture_frames", "write_source_check", "fetch_normals", "refresh_grids",
              "update_nearby_ships", "probe_cameras", "tell_him_she_moved",
              "tell_him_she_declared", "build_wake", "build_polar", "build_course",
-             "build_ahead", "build_keel", "build_orbit", "build_shore", "build_pending",
+             "build_ahead", "build_orbit", "build_shore", "build_pending",
              "capture_latest", "update_history", "bw_latest_position",
              "poll_vesselfinder_while_empty", "fetch_sun_moon"):
     assert hasattr(U, name), name
