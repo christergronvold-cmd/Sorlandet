@@ -1428,7 +1428,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "1aa2d2447e";
+const BUILD = "6aa1d04c01";
 
 async function checkForNewBuild() {
   try {
@@ -5165,8 +5165,18 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
       }, null);
       // The port she was at most recently comes first, so the pictures somebody is
       // actually looking for are at the top rather than under nine months of older ones.
-      const order = [...groups.entries()].sort((a, b) =>
-        (newest(b[1]) || 0) - (newest(a[1]) || 0));
+      //
+      // ...by the PLAN's order of ports, not by the frames' dates. A frame named
+      // "snapshot (3).jpg" is dated when it was added, and the job re-dates those whenever
+      // the folder is rewritten: on 30 December every Lerwick frame read "added 30 Dec" and
+      // Lerwick, her first port, sat at the top. Christer: "Gjør rekkefølgen i foto album
+      // kronologisk. Så Lerwick må nederst."
+      const portIdx = name => ports.findIndex(q => q.name === name);
+      const order = [...groups.entries()].sort((a, b) => {
+        const ia = portIdx(a[0]), ib = portIdx(b[0]);
+        if (ia !== ib) return (ib < 0 ? -1 : ib) - (ia < 0 ? -1 : ia);
+        return (newest(b[1]) || 0) - (newest(a[1]) || 0);
+      });
       const hosts = [...new Set(frames.map(f => f.by).filter(Boolean))];
       shoreCard = wideCard(`Seen from the shore \u00b7 ${frames.length}`,
         order.map(([port, list]) => `
