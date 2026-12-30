@@ -1428,7 +1428,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "6fa73481d4";
+const BUILD = "436f01569d";
 
 async function checkForNewBuild() {
   try {
@@ -3879,7 +3879,10 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
         : leg.berthed
         ? row("In port now", `<b>${inPort.name}</b>, ${inPort.country}`)
         : row("At anchor off", `<b>${inPort.name}</b>, ${inPort.country}`);
-      if (!leg.berthed && inPort.arrive) {
+      // ...unless the call IS at anchor. Fernando de Noronha has no berth for her: she lies
+      // in the bay for the whole stay and the crew go ashore by boat (Christer, 30 December
+      // 2026), so "Alongside 29 Dec (planned)" promised a quay that never comes.
+      if (!leg.berthed && inPort.arrive && !inPort.anchorage) {
         rows += row("Alongside", `${dayName(inPort.arrive)} (planned)`);
       }
       rows += row("Departs", dayName(inPort.depart));
@@ -4184,7 +4187,7 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
        ${runAlongCourse() != null
            ? `${N(runAlongCourse(), 0)} nm to run along the expected course${
                paceNote(ahead)} · ` : ""}forecast
-       for where she will be, not where she is — including the days she is alongside${
+       for where she will be, not where she is — including the days she is in port${
          (ahead.points || []).some(x => x.hours > 120)
            ? " · beyond five days it is an outlook, not a forecast" : ""}
      </div>${windNote(ahead)}<div class="fc">${aheadStrip}</div>`,
