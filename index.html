@@ -1428,7 +1428,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "fe95d3bebb";
+const BUILD = "1aa2d2447e";
 
 async function checkForNewBuild() {
   try {
@@ -3583,18 +3583,27 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
     return null;
   })();
 
+  // In port - alongside or, as at Fernando de Noronha, at anchor in the bay for the whole
+  // call - and not yet past the day she is due to leave. Hours without an AIS message are
+  // ordinary then: a ship at anchor reports every few minutes and out there only the
+  // satellites hear it. Christer, 30 December 2026: "Vi kan fjerne ais meldingen frem til de
+  // reiser 2. jan ... Sett det som at de er i port."
+  const portSaid = !waiting && leg.inPort
+    && (!leg.inPort.depart || todayISO <= leg.inPort.depart) ? leg.inPort : null;
+
   document.getElementById("sub").textContent = waiting
     ? `${d.ship || "Sørlandet"} · MMSI ${d.mmsi || ""} · waiting for first position`
     : `${d.ship || "Sørlandet"} · MMSI ${d.mmsi || ""} · last seen ${ago(p.seen_utc)}${
-        anchorSaid && hours >= 6 ? " · at anchor, so that is normal" : ""}`;
+        anchorSaid && hours >= 6 ? " · at anchor, so that is normal"
+        : portSaid && hours >= 6 ? " · in port, so that is normal" : ""}`;
 
   const pill = document.getElementById("pill");
   pill.textContent = waiting ? "waiting for AIS"
     : hours < 6 ? "AIS contact"
     // "Out of AIS range" is true of our receivers and quite wrong as a description of a
     // ship swinging on her anchor a mile from a webcam. Say where she is instead.
-    : anchorSaid ? "at anchor" : "out of AIS range";
-  pill.className = "pill " + (waiting ? "" : hours < 6 || anchorSaid ? "live" : "stale");
+    : anchorSaid ? "at anchor" : portSaid ? "in port" : "out of AIS range";
+  pill.className = "pill " + (waiting ? "" : hours < 6 || anchorSaid || portSaid ? "live" : "stale");
 
   const note = document.getElementById("note");
   if (waiting) {
@@ -3605,7 +3614,7 @@ function render(d, track, plan = { ports: [] }, history = { days: [] }, ahead = 
     note.hidden = false;
     note.innerHTML = "<b>Sample data.</b> This is a preview with made-up positions. Add a free aisstream.io " +
       "API key to get real ones — see the README.";
-  } else if (hours >= 6) {
+  } else if (hours >= 6 && !portSaid) {
     note.hidden = false;
     note.innerHTML = `<b>No recent AIS message.</b> The last position was heard ${ago(p.seen_utc)}. ` +
       "Out at sea that is entirely normal — the weather below is for that last known position.";
