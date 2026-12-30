@@ -1428,7 +1428,7 @@ function isSelfHealReload() {
 // phone's home screen can hold on to it far longer than that. The result is a parent
 // looking at a version from days ago, seeing bugs that were fixed, with no way to know.
 // So the page checks its own source for a newer build stamp and heals itself once.
-const BUILD = "436f01569d";
+const BUILD = "fe95d3bebb";
 
 async function checkForNewBuild() {
   try {
@@ -5380,6 +5380,30 @@ pilotage, so the last mile into each port is approximate."><b style="font-size:1
         : tile("—", "", "To go")
     ].join("");
     kpi.hidden = false;
+  }
+
+  // ---- photos from the port, where the camera would be
+  //
+  // Fernando de Noronha has no webcam, and she lies at anchor in the bay for the whole
+  // call. People on the island sent pictures of her instead (Melanie and Kane, 30 December
+  // 2026), and Christer wanted them "der det skulle vært web-kam": at the top, while she is
+  // there. They are the same frames as in "Seen from the shore", which keeps them after.
+  if (!cameraCard && leg.inPort && !waiting) {
+    const here = ((shoreFile && shoreFile.frames) || [])
+      .filter(f => f && f.file && f.port === leg.inPort.name)
+      .sort((a, b) => (b.t || "").localeCompare(a.t || ""));
+    if (here.length) {
+      cameraCard = wideCard(`Photos from ${esc(leg.inPort.name)}`, `
+        <div class="album shore">${here.map(f => `
+          <figure>
+            <a href="${esc(f.file)}" target="_blank" rel="noopener" title="Open the full picture">
+              <img loading="lazy" src="${esc(f.file)}" alt="Sørlandet at ${esc(leg.inPort.name)}">
+            </a>
+            <figcaption>${f.by ? `photo ${esc(f.by)}` : ""}</figcaption>
+          </figure>`).join("")}</div>`,
+        { key: "portphotos", open: true,
+          note: `${here.length} photo${here.length === 1 ? "" : "s"}` });
+    }
   }
 
   document.getElementById("cards").innerHTML = [
