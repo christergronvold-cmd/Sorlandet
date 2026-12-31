@@ -2,7 +2,7 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-31T17:18:20Z",
+ "updated_utc": "2026-12-31T17:51:18Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
@@ -46,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-31T17:14:47Z",
+  "fetched_utc": "2026-12-31T17:47:45Z",
   "sea": {
-   "wave_height_m": 1.54,
+   "wave_height_m": 1.52,
    "wave_direction_deg": 34,
    "wave_period_s": 9.6,
-   "swell_height_m": 1.12,
-   "swell_period_s": 9.6,
+   "swell_height_m": 1.14,
+   "swell_period_s": 9.35,
    "wind_wave_height_m": 0.22,
    "sea_temp_c": 28.5,
-   "time_utc": "2026-12-31T17:00"
+   "time_utc": "2026-12-31T17:45"
   },
   "air": {
    "temp_c": 27.5,
-   "feels_c": 31.1,
-   "wind_ms": 4.63,
-   "gust_ms": 6.2,
-   "wind_direction_deg": 115,
-   "pressure_hpa": 1011.9,
-   "cloud_pct": 40,
+   "feels_c": null,
+   "wind_ms": 4.6,
+   "gust_ms": null,
+   "wind_direction_deg": 114,
+   "pressure_hpa": 1011.8,
+   "cloud_pct": 38.3,
    "precip_mm": 0.0,
-   "weather_code": 1,
+   "weather_code": 2,
    "time_utc": "2026-12-31T17:00",
-   "source": "open-meteo",
-   "fetched_utc": "2026-12-31T17:14:47Z"
+   "source": "met.no",
+   "fetched_utc": "2026-12-31T17:47:47Z"
   }
  },
  "approach": {
@@ -78,15 +78,9 @@
  "sun": {
   "moon": {
    "age_days": 22.3,
-   "illumination": 0.49,
+   "illumination": 0.48,
    "phase": "last quarter"
-  },
-  "civil_timezone": "America/Noronha",
-  "civil_place": "Fernando de Noronha",
-  "civil_country": "Brazil",
-  "sunrise_utc": "2026-12-31T08:02",
-  "sunset_utc": "2026-12-31T20:22",
-  "daylight_hours": 12.3
+  }
  },
  "stats": {
   "points": 1134,
