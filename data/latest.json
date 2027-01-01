@@ -2,16 +2,16 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2026-12-31T23:56:45Z",
+ "updated_utc": "2027-01-01T00:30:34Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": -3.828333333333333,
-  "lon": -32.41166666666667,
-  "sog_kn": 0.0,
-  "cog_deg": 8,
+  "lat": -3.828995,
+  "lon": -32.411638333333336,
+  "sog_kn": 0.1,
+  "cog_deg": 257,
   "heading_deg": null,
-  "seen_utc": "2026-12-31T17:35:20Z",
+  "seen_utc": "2026-12-31T23:36:49Z",
   "source": "foundation",
   "sog_derived": true,
   "nav_status": 1,
@@ -46,30 +46,30 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2026-12-31T23:53:14Z",
+  "fetched_utc": "2027-01-01T00:26:14Z",
   "sea": {
    "wave_height_m": 1.44,
-   "wave_direction_deg": 32,
-   "wave_period_s": 9.6,
-   "swell_height_m": 0.92,
-   "swell_period_s": 9.75,
+   "wave_direction_deg": 24,
+   "wave_period_s": 9.95,
+   "swell_height_m": 0.94,
+   "swell_period_s": 10.2,
    "wind_wave_height_m": 0.14,
    "sea_temp_c": 28.3,
-   "time_utc": "2026-12-31T23:45"
+   "time_utc": "2027-01-01T00:15"
   },
   "air": {
    "temp_c": 27.6,
-   "feels_c": 30.9,
-   "wind_ms": 4.16,
-   "gust_ms": 5.7,
-   "wind_direction_deg": 117,
-   "pressure_hpa": 1013.7,
-   "cloud_pct": 6,
+   "feels_c": 30.8,
+   "wind_ms": 4.01,
+   "gust_ms": 5.4,
+   "wind_direction_deg": 129,
+   "pressure_hpa": 1014.2,
+   "cloud_pct": 1,
    "precip_mm": 0.0,
    "weather_code": 0,
-   "time_utc": "2026-12-31T23:45",
+   "time_utc": "2027-01-01T00:15",
    "source": "open-meteo",
-   "fetched_utc": "2026-12-31T23:53:14Z"
+   "fetched_utc": "2027-01-01T00:26:14Z"
   }
  },
  "approach": {
@@ -77,20 +77,20 @@
  },
  "sun": {
   "moon": {
-   "age_days": 22.5,
-   "illumination": 0.46,
+   "age_days": 22.6,
+   "illumination": 0.45,
    "phase": "last quarter"
   },
   "civil_timezone": "America/Noronha",
   "civil_place": "Fernando de Noronha",
   "civil_country": "Brazil",
-  "sunrise_utc": "2026-12-31T08:02",
-  "sunset_utc": "2026-12-31T20:22",
+  "sunrise_utc": "2027-01-01T08:02",
+  "sunset_utc": "2027-01-01T20:23",
   "daylight_hours": 12.3
  },
  "stats": {
-  "points": 1134,
-  "distance_nm": 6651.5,
+  "points": 1135,
+  "distance_nm": 6651.6,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
 }
