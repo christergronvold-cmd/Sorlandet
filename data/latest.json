@@ -2,19 +2,21 @@
  "ship": "Sørlandet",
  "mmsi": "257165000",
  "imo": "5334561",
- "updated_utc": "2027-01-02T07:21:26Z",
+ "updated_utc": "2027-01-02T07:29:34Z",
  "fresh_fix": true,
  "demo": false,
  "position": {
-  "lat": -3.829101666666667,
-  "lon": -32.41164166666667,
-  "sog_kn": 0.0,
-  "cog_deg": 157,
-  "heading_deg": null,
-  "seen_utc": "2027-01-02T05:18:56Z",
-  "source": "foundation",
-  "sog_derived": true,
+  "ais_src": "SAT",
+  "lat": -3.8291,
+  "lon": -32.41164,
+  "sog_kn": 0.2,
+  "cog_deg": 13.6,
+  "heading_deg": 116,
   "nav_status": 1,
+  "destination": "BR FEN",
+  "draught_m": 4.1,
+  "seen_utc": "2027-01-02T05:18:56Z",
+  "source": "vesselfinder",
   "nav_status_utc": "2027-01-02T05:18:56Z"
  },
  "voyage": {
@@ -46,7 +48,7 @@
   ]
  },
  "weather": {
-  "fetched_utc": "2027-01-02T07:19:55Z",
+  "fetched_utc": "2027-01-02T07:28:03Z",
   "sea": {
    "wave_height_m": 1.26,
    "wave_direction_deg": 44,
@@ -69,7 +71,7 @@
    "weather_code": 2,
    "time_utc": "2027-01-02T07:15",
    "source": "open-meteo",
-   "fetched_utc": "2027-01-02T07:19:55Z"
+   "fetched_utc": "2027-01-02T07:28:03Z"
   }
  },
  "approach": {
@@ -92,7 +94,7 @@
   "daylight_hours": 12.3
  },
  "stats": {
-  "points": 1126,
+  "points": 1125,
   "distance_nm": 6651.4,
   "first_point_utc": "2026-08-24T22:38:16Z"
  }
